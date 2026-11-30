@@ -1649,3 +1649,8 @@ a.giving-method-card:hover{border-color:#C64F3B;transform:translateY(-3px)}
 
 /* Keep the footer social row visually attached to the wordmark. */
 .site-footer .footer-wordmark{margin-bottom:clamp(7px,1.6vw,19px)}
+
+/* Full-bleed footer and safe space for the mission-card arrow. */
+.site-footer{width:100vw;margin-inline:calc(50% - 50vw)}
+.mission-stack-card .stack-card-bottom{padding-bottom:clamp(54px,7vw,100px)}
+@media(max-width:700px){.home-partner-action>.button{width:auto;max-width:100%;align-self:center}.mission-stack-card .stack-card-bottom{padding-bottom:70px;padding-right:24px}}
