@@ -4,6 +4,7 @@ import styles from "./about-story.module.css";
 const story = {
   en: {
     heading: "About Us",
+    coverAlt: "Matei and Larisa beside a stone wall with wooded hills in the background",
     intro: "We’re Matei and Larisa Bumb, a married couple from Romania. Jesus is at the center of our lives. He loved us first, gave His life for us, and rose again. Because of Him, there is forgiveness, new life, and hope. We want people everywhere to hear that good news and come to know Jesus for themselves.",
     ministry: "For us, ministry begins at His feet. We want to stay close to Jesus, listen to Him, and depend on the Holy Spirit in the way we live and serve. Wherever He leads us, our heart is to preach the Gospel and make disciples.",
     discipleship: "The mission doesn’t end when the crowd goes home. We love serving alongside local churches and walking with people as they grow in faith, find a church family, and learn to share the Gospel in their own communities.",
@@ -14,6 +15,7 @@ const story = {
   },
   ro: {
     heading: "Despre noi",
+    coverAlt: "Matei și Larisa lângă un zid de piatră, cu dealuri împădurite în fundal",
     intro: "Suntem Matei și Larisa Bumb, un cuplu din România. Isus este în centrul vieții noastre. El ne-a iubit mai întâi, Și-a dat viața pentru noi și a înviat. Prin El avem iertare, o viață nouă și speranță. Ne dorim ca oamenii de pretutindeni să audă vestea aceasta bună și să-L cunoască personal pe Isus.",
     ministry: "Pentru noi, slujirea începe la picioarele Lui. Vrem să rămânem aproape de Isus, să ascultăm de El și să ne lăsăm călăuziți de Duhul Sfânt în felul în care trăim și slujim. Oriunde ne conduce, dorința noastră este să vestim Evanghelia și să facem ucenici.",
     discipleship: "Misiunea nu se încheie când mulțimea pleacă acasă. Ne bucurăm să slujim alături de bisericile locale și să-i însoțim pe oameni în timp ce cresc în credință, își găsesc locul într-o biserică și învață să împărtășească Evanghelia în propriile comunități.",
@@ -28,7 +30,18 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
   const copy = story[locale];
   return (
     <main className={styles.page} lang={locale} aria-labelledby="about-title">
-      <h1 id="about-title">{copy.heading}</h1>
+      <header className={styles.hero}>
+        <h1 id="about-title">{copy.heading}</h1>
+        <img
+          className={styles.cover}
+          src="/images/about/matei-larisa-cover.webp"
+          width={1440}
+          height={1254}
+          alt={copy.coverAlt}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </header>
       <div className={styles.copy}>
         <p>{copy.intro}</p>
         <p>{copy.ministry}</p>
