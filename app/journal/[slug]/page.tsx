@@ -1,0 +1,28 @@
+import { notFound } from "next/navigation";
+import { BlogArticle } from "@/components/blog-article";
+import { getBlogPost, getBlogPosts } from "@/lib/blog";
+import { journalArticleMetadata } from "@/lib/journal-metadata";
+
+const locale = "en";
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getBlogPosts(locale).map(({ slug }) => ({ slug }));
+}
+
+async function resolvePost(params: Props["params"]) {
+  const { slug } = await params;
+  const post = getBlogPost(slug, locale);
+  if (!post) notFound();
+  return post;
+}
+
+export async function generateMetadata({ params }: Props) {
+  return journalArticleMetadata(await resolvePost(params), locale);
+}
+
+export default async function Page({ params }: Props) {
+  return <BlogArticle post={await resolvePost(params)} locale={locale} />;
+}
