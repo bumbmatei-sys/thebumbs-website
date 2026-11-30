@@ -50,7 +50,7 @@ export function StayConnected({locale = "en"}:{locale?:"en"|"ro"}) {
       <div className="stay-connected-intro">
         <span className="eyebrow">{ro ? "RĂMÂI CONECTAT" : "STAY CONNECTED"}</span>
         <h2 id="stay-connected-title">{ro ? "Fii aproape de misiunea noastră." : "Stay close to the mission."}</h2>
-        <p>{ro ? "Urmărește mărturiile, nevoile de rugăciune și momentele din câmpul de misiune, pe măsură ce vestim Evanghelia." : "Follow the stories, prayer needs, and moments from the field as we share the Gospel."}</p>
+        <p>{ro ? "Primește mărturii din câmpul de misiune, află cum te poți ruga alături de noi și urmărește ceea ce Dumnezeu face prin vestirea Evangheliei." : "Follow the stories, prayer needs, and moments from the field as we share the Gospel."}</p>
       </div>
       <div className="stay-connected-grid">
         <article className="stay-connected-card stay-connected-newsletter">
