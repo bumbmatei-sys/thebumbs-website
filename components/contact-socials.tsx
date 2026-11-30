@@ -6,7 +6,7 @@ const socials = [
 export function ContactSocials({locale="en"}:{locale?:"en"|"ro"}) {
   return <div className="contact-socials">
     <span className="eyebrow">{locale==="ro"?"RĂMÂI CONECTAT":"CONNECT WITH US"}</span>
-    <p className="contact-socials-intro">{locale==="ro"?"Urmărește-ne și rămâi la curent cu ceea ce face Dumnezeu în călătoria noastră.":"Follow our journey and stay connected with what God is doing."}</p>
+    <p className="contact-socials-intro">{locale==="ro"?"Rămâi la curent cu ceea ce Dumnezeu face în călătoria noastră.":"Follow our journey and stay connected with what God is doing."}</p>
     <div className="contact-social-links">
       {socials.map(s=><a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"><img src={s.icon} width="25" height="25" alt="" loading="lazy"/><span>{s.label}</span><span className="contact-social-arrow" aria-hidden="true">↗</span></a>)}
     </div>
