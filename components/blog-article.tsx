@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { journalPath, type BlogPost, type JournalLocale } from "@/lib/blog";
 import { JournalShareBar } from "./journal-share-bar";
 import styles from "./blog-article.module.css";
@@ -9,29 +8,22 @@ const copy = {
     journal: "Journal",
     breadcrumb: "Breadcrumb",
     by: "By",
-    authors: "Matei & Larisa Bumb",
     reading: "min read",
-    aboutAuthors: "About the authors",
+    aboutAuthor: "About the author",
     writtenBy: "Written by",
-    moreAbout: "More about Matei and Larisa",
-    allArticles: "All articles",
   },
   ro: {
     journal: "Jurnal",
     breadcrumb: "Fir de navigare",
     by: "De",
-    authors: "Matei și Larisa Bumb",
     reading: "min de lectură",
-    aboutAuthors: "Despre autori",
+    aboutAuthor: "Despre autor",
     writtenBy: "Scris de",
-    moreAbout: "Mai multe despre Matei și Larisa",
-    allArticles: "Toate articolele",
   },
 } satisfies Record<JournalLocale, Record<string, string>>;
 
 export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: JournalLocale }) {
   const labels = copy[locale];
-  const about = locale === "ro" ? "/ro/about" : "/about";
   const index = journalPath(locale);
   const canonical = new URL(journalPath(locale, post.slug), "https://thebumbs.com").toString();
 
@@ -47,8 +39,8 @@ export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: 
           <h1 id="journal-article-title" className={styles.title}>{post.title}</h1>
           <div className={styles.byline}>
             <span className={styles.bylineName}>
-              <img src="/images/journal/matei-96.webp" alt="" width={28} height={28} decoding="async" />
-              <span>{labels.by} <Link href={about}>{labels.authors}</Link></span>
+              <img src={post.author.avatar} alt="" width={28} height={28} decoding="async" />
+              <span>{labels.by} <strong>{post.author.name}</strong></span>
             </span>
             <span className={styles.bylineItem}><time dateTime={post.dateISO}>{post.date}</time></span>
             <span className={styles.bylineItem}>{post.readingMinutes} {labels.reading}</span>
@@ -76,18 +68,14 @@ export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: 
 
           <JournalShareBar url={canonical} title={post.title} locale={locale} />
 
-          <aside className={styles.author} aria-label={labels.aboutAuthors}>
-            <img src="/images/journal/matei.webp" alt="Matei Bumb" width={56} height={56} loading="lazy" decoding="async" />
+          <aside className={styles.author} aria-label={labels.aboutAuthor}>
+            <img src={post.author.portrait} alt="" width={56} height={56} loading="lazy" decoding="async" />
             <div>
               <p className={styles.kicker}>{labels.writtenBy}</p>
-              <p className={styles.authorName}>{labels.authors}</p>
-              <Link href={about}>{labels.moreAbout} <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <p className={styles.authorName}>{post.author.name}</p>
             </div>
           </aside>
 
-          <footer className={styles.back}>
-            <Link href={index}>{labels.allArticles} <ArrowUpRight size={15} aria-hidden="true" /></Link>
-          </footer>
         </div>
       </article>
     </main>

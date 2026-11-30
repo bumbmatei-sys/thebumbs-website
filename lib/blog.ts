@@ -1,6 +1,8 @@
 /** Only approved stories appear in the exported Journal. */
 export type JournalLocale = "en" | "ro";
+export type BlogAuthor = { name: string; avatar: string; portrait: string };
 export type BlogPost = {
+  author: BlogAuthor;
   slug: string;
   title: string;
   excerpt: string;
@@ -14,12 +16,19 @@ export type BlogPost = {
   body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string }[];
 };
 
+const author = {
+  name: "Matei Bumb",
+  avatar: "/images/journal/matei-96.webp",
+  portrait: "/images/journal/matei.webp",
+} satisfies BlogAuthor;
+
 const slug = "why-were-keeping-a-journal";
 const cover = "/images/journal/why-we-keep-a-journal.webp";
 const dateISO = "2026-11-30";
 const posts: Record<JournalLocale, BlogPost[]> = {
   en: [{
     slug,
+    author,
     title: "Why we’re keeping a journal",
     excerpt: "What stayed with us after Thailand, and why we want to share what God is teaching us along the way.",
     category: "Reflection",
@@ -38,6 +47,7 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   }],
   ro: [{
     slug,
+    author,
     title: "De ce am început acest jurnal",
     excerpt: "Ce ne-a rămas în inimă după Thailanda și de ce vrem să împărtășim ce ne învață Dumnezeu pe parcurs.",
     category: "Reflecție",

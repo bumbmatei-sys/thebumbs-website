@@ -11,7 +11,6 @@ const copy = {
     copy: "Copy link",
     copied: "Link copied.",
     manual: "Article link to copy",
-    x: "Share on X",
     facebook: "Share on Facebook",
     whatsapp: "Share on WhatsApp",
   },
@@ -20,7 +19,6 @@ const copy = {
     copy: "Copiază linkul",
     copied: "Link copiat.",
     manual: "Linkul articolului de copiat",
-    x: "Distribuie pe X",
     facebook: "Distribuie pe Facebook",
     whatsapp: "Distribuie pe WhatsApp",
   },
@@ -39,14 +37,19 @@ export function JournalShareBar({ url, title, locale }: { url: string; title: st
     }
   }
 
+  function shareOnFacebook() {
+    const shareUrl = new URL("https://www.facebook.com/sharer/sharer.php");
+    shareUrl.searchParams.set("u", url);
+    window.open(shareUrl.toString(), "_blank", "noopener,noreferrer");
+  }
+
   return (
     <div className={styles.share} aria-label={labels.share} role="group">
       <span className={styles.kicker}>{labels.share}</span>
       <button type="button" onClick={copyLink}>
         <Share2 size={15} aria-hidden="true" /> {labels.copy}
       </button>
-      <a href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer" aria-label={labels.x}>X</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" aria-label={labels.facebook}>Facebook</a>
+      <button type="button" onClick={shareOnFacebook} aria-label={labels.facebook}>Facebook</button>
       <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${url}`)}`} target="_blank" rel="noopener noreferrer" aria-label={labels.whatsapp}>WhatsApp</a>
       <span role="status" className={styles.status}>{status === "copied" ? labels.copied : status === "manual" ? labels.manual : ""}</span>
       {status === "manual" && (
