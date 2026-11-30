@@ -6,7 +6,7 @@ export function BlogGrid({locale="en"}:{locale?:"en"|"ro"}) {
   const ro=locale==="ro";
   const blogPosts = getBlogPosts(locale);
   return <section className="blog-list" aria-labelledby="blog-list-heading">
-    <div className="blog-list-heading"><div><span className="eyebrow">{ro?"DIN CĂLĂTORIA NOASTRĂ":"FROM THE JOURNEY"}</span><h2 id="blog-list-heading">{ro?"Povești și noutăți.":"Latest from our journal."}</h2></div><span className="blog-count">{String(blogPosts.length).padStart(2,"0")} {ro?"ARTICOLE":"ARTICLES"}</span></div>
+    <div className="blog-list-heading"><div><span className="eyebrow">{ro?"DIN CĂLĂTORIA NOASTRĂ":"FROM THE JOURNEY"}</span><h2 id="blog-list-heading">{ro?"Povești și noutăți.":"Latest from our journal."}</h2></div></div>
     {blogPosts.length ? <div className="blog-grid">{blogPosts.map((post,i)=><Link href={journalPath(locale, post.slug)} className={"blog-card"+(i===0?" blog-card-featured":"")} key={post.slug}>
       <div className="blog-card-media"><img src={post.cover} alt={post.coverAlt}/><span className="blog-card-visit"><ArrowUpRight size={22}/></span></div>
       <div className="blog-card-meta"><span>{post.category}</span><time dateTime={post.dateISO}>{post.date}</time></div>
