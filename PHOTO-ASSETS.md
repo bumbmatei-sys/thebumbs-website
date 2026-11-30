@@ -9,14 +9,13 @@ The active sequence is defined in `components/photo-tunnel.tsx` and shared by bo
 1. `public/images/scroll/01-matei-larisa-portrait.jpg`
 2. `public/images/scroll/02-matei-speaking-approved.jpg` — approved brown-shirt microphone photograph, from `1000139137.jpg`
 3. `public/images/scroll/matei-larisa-city-walk.webp`
-4. `public/images/scroll/05-street-evangelism.jpg`
-5. `public/images/scroll/prayer-at-worship-gathering.webp`
-6. `public/images/scroll/matei-preaching-in-city-square.webp`
-7. `public/images/scroll/matei-worship-hands-raised-edited.webp` — approved retouch; do not restore the original
-8. `public/images/scroll/matei-larisa-evening-outreach.webp`
-9. `public/images/scroll/10-matei-larisa-together.png`
+4. `public/images/scroll/prayer-at-worship-gathering.webp`
+5. `public/images/scroll/matei-preaching-in-city-square.webp`
+6. `public/images/scroll/matei-worship-hands-raised-edited.webp` — approved retouch; do not restore the original
+7. `public/images/scroll/matei-larisa-evening-outreach.webp`
+8. `public/images/scroll/10-matei-larisa-together.png`
 
-New source photographs are from the owners' November 30 update. The three removal references were screenshots, not replacement photographs. The previously used Larisa-speaking, original hands-up worship, and outdoor team images are no longer in the active sequence or the public image library.
+New source photographs are from the owners' November 30 update. The three removal references were screenshots, not replacement photographs. The previously used Larisa-speaking, original hands-up worship, outdoor team, and nighttime street outreach images are no longer in the active sequence or the public image library.
 
 ## Release verification — still required
 

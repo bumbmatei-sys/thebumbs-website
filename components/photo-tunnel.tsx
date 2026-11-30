@@ -6,7 +6,6 @@ const photos = [
   { file: "01-matei-larisa-portrait.jpg", en: "Matei and Larisa together", ro: "Matei și Larisa împreună" },
   { file: "02-matei-speaking-approved.jpg", en: "Matei speaking at the microphone", ro: "Matei vorbind la microfon" },
   { file: "matei-larisa-city-walk.webp", en: "Matei and Larisa walking along a city street", ro: "Matei și Larisa la plimbare pe o stradă din oraș" },
-  { file: "05-street-evangelism.jpg", en: "Sharing the Gospel outdoors", ro: "Vestind Evanghelia în aer liber" },
   { file: "prayer-at-worship-gathering.webp", en: "People praying near a stage lit in blue", ro: "Oameni rugându-se lângă o scenă luminată în albastru" },
   { file: "matei-preaching-in-city-square.webp", en: "Matei speaking into a microphone in a city square", ro: "Matei vorbind la microfon într-o piață din oraș" },
   { file: "matei-worship-hands-raised-edited.webp", en: "Matei worshipping with both hands raised", ro: "Matei închinându-se cu mâinile ridicate" },
