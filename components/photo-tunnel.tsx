@@ -9,6 +9,7 @@ const photos = [
   { file: "05-street-evangelism.jpg", en: "Sharing the Gospel outdoors", ro: "Vestind Evanghelia în aer liber" },
   { file: "prayer-at-worship-gathering.webp", en: "People praying near a stage lit in blue", ro: "Oameni rugându-se lângă o scenă luminată în albastru" },
   { file: "matei-preaching-in-city-square.webp", en: "Matei speaking into a microphone in a city square", ro: "Matei vorbind la microfon într-o piață din oraș" },
+  { file: "matei-worship-hands-raised-edited.webp", en: "Matei worshipping with both hands raised", ro: "Matei închinându-se cu mâinile ridicate" },
   { file: "matei-larisa-evening-outreach.webp", en: "Matei and Larisa in front of a lit outdoor stage", ro: "Matei și Larisa în fața unei scene luminate în aer liber" },
   { file: "10-matei-larisa-together.png", en: "Matei and Larisa together at a gathering", ro: "Matei și Larisa împreună la o întâlnire" },
 ] as const;
