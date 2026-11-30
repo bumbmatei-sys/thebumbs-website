@@ -3,18 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 
 const photos = [
-  { file: "01-matei-larisa-portrait.jpg", alt: "Matei and Larisa together" },
-  { file: "02-matei-speaking-approved.jpg", alt: "Matei speaking at the microphone" },
-  { file: "03-larisa-speaking.jpg", alt: "Larisa speaking at the microphone" },
-  { file: "05-street-evangelism.jpg", alt: "Sharing the Gospel outdoors" },
-  { file: "07-worship-and-prayer.jpg", alt: "Worship and prayer gathering" },
-  { file: "08-outreach-team-outdoors.jpg", alt: "Outreach ministry team" },
-  { file: "10-matei-larisa-together.png", alt: "Matei and Larisa together at a gathering" },
+  { file: "01-matei-larisa-portrait.jpg", en: "Matei and Larisa together", ro: "Matei și Larisa împreună" },
+  { file: "02-matei-speaking-approved.jpg", en: "Matei speaking at the microphone", ro: "Matei vorbind la microfon" },
+  { file: "matei-larisa-city-walk.webp", en: "Matei and Larisa walking along a city street", ro: "Matei și Larisa la plimbare pe o stradă din oraș" },
+  { file: "05-street-evangelism.jpg", en: "Sharing the Gospel outdoors", ro: "Vestind Evanghelia în aer liber" },
+  { file: "prayer-at-worship-gathering.webp", en: "People praying near a stage lit in blue", ro: "Oameni rugându-se lângă o scenă luminată în albastru" },
+  { file: "matei-preaching-in-city-square.webp", en: "Matei speaking into a microphone in a city square", ro: "Matei vorbind la microfon într-o piață din oraș" },
+  { file: "matei-larisa-evening-outreach.webp", en: "Matei and Larisa in front of a lit outdoor stage", ro: "Matei și Larisa în fața unei scene luminate în aer liber" },
+  { file: "10-matei-larisa-together.png", en: "Matei and Larisa together at a gathering", ro: "Matei și Larisa împreună la o întâlnire" },
 ] as const;
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-export function PhotoTunnel() {
+export function PhotoTunnel({ locale = "en" }: { locale?: "en" | "ro" }) {
   const root = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -46,17 +47,18 @@ export function PhotoTunnel() {
     };
   }, []);
 
-  // Move the viewer forward through seven spaced photographs, rather than stacking cards.
-  // Stop the tunnel on the seventh photo. Keep it visible until the sticky
+  // Move the viewer through spaced photographs rather than stacking cards.
+  // Stop the tunnel on the final photo. Keep it visible until the sticky
   // section ends and the next section scrolls directly into view.
   const step = progress * (photos.length - 1);
   const titleOpacity = reducedMotion ? 1 : clamp(1 - progress * 4.5);
 
   return (
-    <section id="intro-tunnel" className="photo-tunnel" ref={root} aria-label="Our journey in seven photographs">
+    <section id="intro-tunnel" className="photo-tunnel" ref={root} aria-label={locale === "ro" ? "Călătoria noastră în fotografii" : "Our journey in photographs"}>
       <div className="photo-tunnel-stage">
         <div className="photo-tunnel-perspective">
-          {photos.map(({ file, alt }, index) => {
+          {photos.map((photo, index) => {
+            const { file } = photo;
             // Photos travel along alternating left/right lanes, rather than
             // appearing in a stack at the center of the screen.
             const passed = step - index;
@@ -80,7 +82,7 @@ export function PhotoTunnel() {
                 key={file}
                 style={{ opacity, transform, zIndex: photos.length - index }}
               >
-                <img src={`/images/scroll/${file}${file === "10-matei-larisa-together.png" ? "?v=10-png" : ""}`} alt={alt} loading="eager" decoding="async" />
+                <img src={`/images/scroll/${file}${file === "10-matei-larisa-together.png" ? "?v=10-png" : ""}`} alt={photo[locale]} loading="eager" decoding="async" />
               </figure>
             );
           })}

@@ -2,25 +2,24 @@
 
 The website owners supplied the original photography. Only approved photographs may be published. **Never use rejected image `1000139135.jpg`.**
 
-## Nine-image scroll tunnel — committed to this branch
+## Home photo tunnel
 
-The following nine paths are present in PR #8 and referenced by `components/photo-tunnel.tsx`:
+The active sequence is defined in `components/photo-tunnel.tsx` and shared by both languages:
 
 1. `public/images/scroll/01-matei-larisa-portrait.jpg`
 2. `public/images/scroll/02-matei-speaking-approved.jpg` — approved brown-shirt microphone photograph, from `1000139137.jpg`
-3. `public/images/scroll/03-larisa-speaking.jpg`
-4. `public/images/scroll/04-matei-larisa-outreach.jpg`
-5. `public/images/scroll/05-street-evangelism.jpg`
-6. `public/images/scroll/06-prayer-ministry.jpg`
-7. `public/images/scroll/07-worship-and-prayer.jpg`
-8. `public/images/scroll/08-outreach-team-outdoors.jpg`
-9. `public/images/scroll/09-matei-preaching-black-white.jpg`
+3. `public/images/scroll/matei-larisa-city-walk.webp`
+4. `public/images/scroll/05-street-evangelism.jpg`
+5. `public/images/scroll/prayer-at-worship-gathering.webp`
+6. `public/images/scroll/matei-preaching-in-city-square.webp`
+7. `public/images/scroll/matei-larisa-evening-outreach.webp`
+8. `public/images/scroll/10-matei-larisa-together.png`
 
-The additional approved photo library is also committed under `public/images/`. No further upload or relocation is required for these assets.
+New source photographs are from the owners' November 30 update. The three removal references were screenshots, not replacement photographs. The previously used Larisa-speaking, hands-up worship, and outdoor team images are no longer in the active sequence or the public image library.
 
 ## Release verification — still required
 
-- [ ] Verify that all nine image files decode and display, not merely that their paths exist.
+- [ ] Verify that all active image files decode and display, not merely that their paths exist.
 - [ ] Run `npm run build` on the current PR head.
 - [ ] Review the scroll animation on desktop and mobile, including reduced-motion behavior.
 - [ ] Confirm the second photo uses the approved brown-shirt microphone image, not the rejected alternative.
