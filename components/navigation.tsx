@@ -23,6 +23,7 @@ export function Navigation() {
   const isPartner = path === "/partner" || path === "/ro/partner";
   const isContact = path === "/contact" || path === "/ro/contact";
   const isJournal = path === "/journal" || path.startsWith("/journal/") || path === "/ro/journal" || path.startsWith("/ro/journal/");
+  const journalPath = isJournal ? (isRomanian ? path.slice(3) : path) : "/journal";
   const [afterTunnel, setAfterTunnel] = useState(!isHome);
 
   useEffect(() => {
@@ -82,8 +83,8 @@ export function Navigation() {
         </nav>
         <div className="header-actions">
           <div className="header-language-flags" aria-label="Website languages">
-            <Link href={isPartner ? "/ro/partner" : isContact ? "/ro/contact" : isJournal ? "/ro/journal" : isAbout ? "/ro/about" : "/ro"} className={`header-language-choice ${isRomanian ? "header-language-current" : ""}`} title="Română" aria-label="Română" aria-current={isRomanian ? "page" : undefined}><RomaniaFlag width={25} decorative /></Link>
-            <Link href={isPartner ? "/partner" : isContact ? "/contact" : isJournal ? "/journal" : isAbout ? "/about" : "/"} className={`header-language-choice ${!isRomanian ? "header-language-current" : ""}`} title="English" aria-label="English" aria-current={!isRomanian ? "page" : undefined}><UnitedKingdomFlag width={25} decorative /></Link>
+            <Link href={isPartner ? "/ro/partner" : isContact ? "/ro/contact" : isJournal ? "/ro" + journalPath : isAbout ? "/ro/about" : "/ro"} className={`header-language-choice ${isRomanian ? "header-language-current" : ""}`} title="Română" aria-label="Română" aria-current={isRomanian ? "page" : undefined}><RomaniaFlag width={25} decorative /></Link>
+            <Link href={isPartner ? "/partner" : isContact ? "/contact" : isJournal ? journalPath : isAbout ? "/about" : "/"} className={`header-language-choice ${!isRomanian ? "header-language-current" : ""}`} title="English" aria-label="English" aria-current={!isRomanian ? "page" : undefined}><UnitedKingdomFlag width={25} decorative /></Link>
           </div>
           <Link className="button header-partner" href={isRomanian ? "/ro/partner" : "/partner"}>{isRomanian ? "Devino Partener" : "Partner With Us"}</Link>
         </div>
