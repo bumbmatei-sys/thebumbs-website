@@ -1,11 +1,11 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ArrowUp, Mail, Globe2 } from "lucide-react";
+import { ArrowUp, Globe2 } from "lucide-react";
 
-const WHATSAPP_LOGO = "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg";
-const INSTAGRAM_LOGO = "https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png";
-const FACEBOOK_LOGO = "https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg";
+const WHATSAPP_LOGO = "/images/social/whatsapp.svg";
+const INSTAGRAM_LOGO = "/images/social/instagram.png";
+const FACEBOOK_LOGO = "/images/social/facebook.svg";
 
 const explore = [
   {href:"/",label:"Home"},
@@ -36,18 +36,16 @@ export function SiteFooter() {
           <div className="site-footer-link-group">
             <h3>{ro ? "Implică-te" : "Get involved"}</h3>
             {participate.map(({href,label})=><Link key={href} href={ro && href === "/partner" ? "/ro/partner" : href}>{ro && label === "Partner with us" ? "Devino Partener" : label}</Link>)}
-            <Link href={ro ? "/ro/contact" : "/contact"}><Mail size={15} aria-hidden="true"/> {ro ? "Trimite un email" : "Send an email"}</Link>
-          </div>
-          <div className="site-footer-link-group">
-            <h3>{ro ? "Rămâi conectat" : "Stay connected"}</h3>
-            <a href="https://whatsapp.com/channel/0029Vb6jl7GEAKW7CeyUOx01" target="_blank" rel="noopener noreferrer"><img className="site-footer-social-icon" src={WHATSAPP_LOGO} alt="" width="18" height="18" /> {ro ? "Canal WhatsApp" : "WhatsApp channel"}</a>
-            <a href="https://instagram.com/mateibumb" target="_blank" rel="noopener noreferrer"><img className="site-footer-social-icon" src={INSTAGRAM_LOGO} alt="" width="18" height="18" /> Instagram</a>
-            <a href="https://www.facebook.com/share/1F3zUkkWkk/" target="_blank" rel="noopener noreferrer"><img className="site-footer-social-icon" src={FACEBOOK_LOGO} alt="" width="18" height="18" /> Facebook</a>
-            <a href="https://calltoreset.site/" target="_blank" rel="noopener noreferrer"><Globe2 size={17} aria-hidden="true" /> Call to Reset</a>
           </div>
         </nav>
       </div>
       <Link className="footer-wordmark" href={ro ? "/ro#intro-tunnel" : "/#intro-tunnel"} aria-label="THEBUMBS — go to homepage">THEBUMBS</Link>
+      <nav id="footer-destinations" className="site-footer-destinations" aria-label={ro ? "Rețele sociale" : "Social links"}>
+        <a href="https://whatsapp.com/channel/0029Vb6jl7GEAKW7CeyUOx01" target="_blank" rel="noopener noreferrer" aria-label={ro ? "Canal WhatsApp" : "WhatsApp channel"}><img className="site-footer-social-icon" src={WHATSAPP_LOGO} alt="" width="24" height="24" /></a>
+        <a href="https://instagram.com/mateibumb" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img className="site-footer-social-icon" src={INSTAGRAM_LOGO} alt="" width="24" height="24" /></a>
+        <a href="https://www.facebook.com/share/1F3zUkkWkk/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img className="site-footer-social-icon" src={FACEBOOK_LOGO} alt="" width="24" height="24" /></a>
+        <a href="https://calltoreset.site/" target="_blank" rel="noopener noreferrer" aria-label="Call to Reset" title="Call to Reset"><Globe2 size={24} aria-hidden="true" /></a>
+      </nav>
       <div className="site-footer-bottom">
         <span>© {new Date().getFullYear()} Matei &amp; Larisa Bumb. {ro ? "Toate drepturile rezervate." : "All rights reserved."}</span>
         <nav aria-label="Legal and site information">
