@@ -10,11 +10,12 @@ export type BlogPost = {
   readingMinutes: number;
   cover: string;
   coverAlt: string;
+  coverPosition?: string;
   body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string }[];
 };
 
 const slug = "why-were-keeping-a-journal";
-const cover = "/images/matei-larisa-portrait.jpg";
+const cover = "/images/journal/why-we-keep-a-journal.webp";
 const dateISO = "2026-11-30";
 const posts: Record<JournalLocale, BlogPost[]> = {
   en: [{
@@ -26,7 +27,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     dateISO,
     readingMinutes: 1,
     cover,
-    coverAlt: "Matei and Larisa Bumb together",
+    coverPosition: "center 29%",
+    coverAlt: "Matei and Larisa Bumb walking with an alpaca along a tree-lined path",
     body: [{ paragraphs: [
       "When we went to Thailand in 2025, we went to preach the Gospel. One of the things that stayed with us was seeing local pastors come together. It reminded us that when an outreach ends, the work of walking with people and helping them follow Jesus is just beginning.",
       "That’s why we’re keeping this journal. We want to share what we’re seeing and learning as we go, from moments on the mission field to the quieter lessons God teaches us in between.",
@@ -43,7 +45,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     dateISO,
     readingMinutes: 1,
     cover,
-    coverAlt: "Matei și Larisa Bumb împreună",
+    coverPosition: "center 29%",
+    coverAlt: "Matei și Larisa Bumb la plimbare cu o alpaca, pe o alee mărginită de copaci",
     body: [{ paragraphs: [
       "În 2025 am mers în Thailanda să vestim Evanghelia. Unul dintre lucrurile care ne-au rămas în inimă a fost să-i vedem pe pastorii locali uniți. Asta ne-a amintit că, atunci când se încheie o evanghelizare, abia începe lucrarea de a le fi alături oamenilor și de a-i ajuta să-L urmeze pe Isus.",
       "De aceea am început acest jurnal. Vrem să împărtășim ce vedem și ce învățăm pe parcurs, de la momentele de pe câmpul de misiune până la lecțiile pe care Dumnezeu ni le dă în perioadele mai liniștite.",

@@ -57,7 +57,7 @@ export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: 
 
         {post.cover && (
           <figure className={styles.cover}>
-            <img src={post.cover} alt={post.coverAlt} fetchPriority="high" decoding="async" />
+            <img src={post.cover} alt={post.coverAlt} style={post.coverPosition ? { objectPosition: post.coverPosition } : undefined} fetchPriority="high" decoding="async" />
           </figure>
         )}
 
