@@ -32,4 +32,19 @@
 .copy p { margin: 0 0 1.25em; }
 .copy p:first-child { color: var(--ink); }
 .copy a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
-.copy .signoff { margin: 1.85em 0 0; color: var(--ink); }
+.signoff {
+  margin-top: 1.85em;
+  color: var(--ink);
+  scroll-margin-top: 96px;
+}
+
+.signoff p { margin: 0; }
+
+.signature {
+  display: block;
+  width: clamp(132px, 18vw, 164px);
+  max-width: 100%;
+  height: auto;
+  margin-top: 0.85em;
+  border-radius: 50%;
+}

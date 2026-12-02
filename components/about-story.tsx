@@ -47,7 +47,18 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
         <p>{copy.ministry}</p>
         <p>{copy.discipleship}</p>
         <p>{copy.invitation}<Link href={locale === "ro" ? "/ro/partner" : "/partner"}>{copy.link}</Link>{copy.thanks}</p>
-        <p className={styles.signoff}><strong>{copy.signoff}</strong></p>
+        <div className={styles.signoff} id="about-signoff">
+          <p><strong>{copy.signoff}</strong></p>
+          <img
+            className={styles.signature}
+            src="/images/about/matei-larisa-signature.webp"
+            width={400}
+            height={400}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     </main>
   );
