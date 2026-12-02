@@ -42,9 +42,8 @@
 
 .signature {
   display: block;
-  width: clamp(132px, 18vw, 164px);
+  width: clamp(86px, 12vw, 106px);
   max-width: 100%;
   height: auto;
   margin-top: 0.85em;
-  border-radius: 50%;
 }
