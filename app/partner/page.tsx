@@ -10,12 +10,10 @@ export default function Partner(){
       <span className="eyebrow">PARTNER WITH US · THE GREAT COMMISSION</span>
       <h1><span className="partner-headline-first">We're not looking for donors,</span><br/><em>but for partners.</em></h1>
       <p className="partner-hero-lead">We believe the Great Commission was never meant to be carried alone.</p>
-      <p className="partner-hero-body">We're looking for people who share our heart for reaching the lost, preaching the Gospel, and making disciples across nations. Not simply giving to a cause, but standing together in faith, prayer, and action.</p>
+      <p className="partner-hero-body">We're looking for people who share our heart for reaching the lost, preaching the Gospel, and making disciples across nations. Not simply giving to a cause, but standing together in faith, prayer, and action. Whether you give once or regularly, your generosity helps us continue the work God has placed on our hearts. <Link style={{textDecoration:"underline",textUnderlineOffset:".18em"}} href="/journal/why-partners-not-donors">Why Partners, Not Donors?</Link></p>
     </section>
     <section className="partner-giving" id="giving" aria-labelledby="partner-giving-title">
-      <span className="eyebrow">WAYS TO GIVE</span>
-      <h2 id="partner-giving-title">Partner in the Gospel.</h2>
-      <p className="partner-giving-lead">Whether once or regularly, your generosity helps us continue the work God has placed on our hearts.</p>
+      <span className="eyebrow" id="partner-giving-title">WAYS TO GIVE</span>
       <GivingMethods/>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">
