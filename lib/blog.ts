@@ -37,9 +37,9 @@ const partnership: BlogPost = {
   date: "December 6, 2026",
   dateISO: "2026-12-06",
   readingMinutes: 3,
-  cover: "/images/journal/why-partners-not-donors-cover.webp",
-  coverAlt: "Two men smiling together, one in a cream hoodie and one in a blue shirt",
-  coverPosition: "center 37%",
+  cover: "/images/journal/why-partners-shared-light.webp",
+  coverAlt: "One candle passing its flame to another",
+  coverPosition: "center",
   body: [{ paragraphs: [
     "Imagine Larisa and I run an orphanage. We have boxes of food ready to go, but no way to get them to the children. You hear about it and give the money for a van. We load the boxes and drive them over. The kids see us carry the food inside. They never see you. But without the van you helped buy, that food wouldn’t have reached them that day.",
     "So who brought the children their food? We drove the van, but we brought them the food together.",
