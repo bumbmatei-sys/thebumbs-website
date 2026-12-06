@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ListenBar } from "./listen-bar";
 import styles from "./about-story.module.css";
 
 const story = {
@@ -32,6 +33,7 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
     <main className={styles.page} lang={locale} aria-labelledby="about-title">
       <header className={styles.hero}>
         <h1 id="about-title">{copy.heading}</h1>
+        <ListenBar src={`/audio/about-${locale}.m4a`} locale={locale} />
         <img
           className={styles.cover}
           src="/images/about/matei-larisa-cover.webp"

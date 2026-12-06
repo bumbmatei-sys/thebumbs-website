@@ -1,0 +1,49 @@
+.bar {
+  margin: 1rem auto 1.4rem;
+  width: min(100%, 35rem);
+  padding: .65rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  text-align: start;
+}
+.heading, .controls, .timeline, .speeds {
+  display: flex;
+  align-items: center;
+}
+.heading {
+  gap: .45rem;
+  font-size: .82rem;
+}
+.voice, .timestamp {
+  color: var(--muted);
+  font-size: .73rem;
+  white-space: nowrap;
+}
+.voice { margin-inline-start: auto; }
+.controls { gap: .55rem; margin-top: .35rem; }
+.timeline { flex: 1; min-width: 0; gap: .45rem; }
+.timeline input { flex: 1; min-width: 2rem; width: 100%; accent-color: #f0a18d; min-height: 36px; }
+.timestamp { font-variant-numeric: tabular-nums; }
+.controls button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  background: transparent;
+  min-height: 36px;
+}
+.play { display: grid; place-items: center; width: 40px; flex: none; }
+.speeds { gap: .2rem; }
+.speeds button { min-width: 37px; padding: .18rem .32rem; font-size: .75rem; }
+.speeds button[aria-pressed="true"], .play:hover { border-color: #f0a18d; }
+.speeds button[aria-pressed="true"] { background: #f0a18d; color: #241613; }
+.bar :is(button, input, a):focus-visible { outline: 2px solid #f0a18d; outline-offset: 3px; }
+.error { margin-top: .5rem; font-size: .82rem; }
+.error a { text-decoration: underline; }
+@media (max-width: 440px) {
+  .controls { flex-wrap: wrap; gap: .3rem .5rem; }
+  .timeline { flex-basis: calc(100% - 52px); }
+  .speeds { margin-inline-start: auto; }
+  .controls button { min-height: 44px; min-width: 44px; }
+}
