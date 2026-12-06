@@ -57,6 +57,30 @@ const partnership: BlogPost = {
   ],
   endLink: { lead: "If you’d like to take part in that with us, here’s", label: "how to partner with us in prayer or through giving", href: "/partner" },
 };
+const partnershipRo: BlogPost = {
+  ...partnership,
+  title: "De ce parteneri, nu susținători?",
+  excerpt: "Ce ne învață o dubă, povestea lui David și scrisoarea lui Pavel către filipeni despre cum luăm parte împreună la lucrarea Evangheliei.",
+  category: "Reflecție",
+  date: "6 decembrie 2026",
+  coverAlt: "O lumânare o aprinde pe cealaltă",
+  body: [{ paragraphs: [
+    "Imaginați-vă că eu și Larisa avem grijă de un orfelinat. Avem cutii pline cu mâncare, dar nu avem cu ce să le ducem copiilor. Aflați de asta și ne dați banii pentru o dubă. Noi încărcăm cutiile și le ducem acolo. Copiii ne văd pe noi intrând cu mâncarea. Pe voi nu vă văd. Dar fără duba pe care ne-ați ajutat s-o cumpărăm, mâncarea n-ar fi ajuns la ei în ziua aceea.",
+    "Atunci cine le-a dus copiilor mâncarea? Noi am condus duba, dar mâncarea le-am dus-o împreună.",
+    "Când David a plecat să-i salveze pe cei luați prizonieri din Țiclag, o parte dintre oamenii lui au rămas să păzească proviziile. La întoarcere, David a avut grijă ca cei care au rămas în urmă să primească aceeași parte ca cei care au luptat.",
+    "Credem că același lucru e valabil și astăzi. Cei care merg și cei care îi ajută să plece au parte de aceeași răsplată în cer. Dumnezeu îi vede la fel de bine pe cei care se roagă acasă sau dăruiesc fără să știe nimeni cum îi vede și pe cei care vorbesc în fața unei mulțimi.",
+    "Eu și Larisa nu avem un orfelinat. Dar lucrurile stau la fel când mergem să vestim Evanghelia. S-ar putea să ajungem în diferite locuri din lume, oriunde ne va călăuzi Dumnezeu. Acolo le putem vorbi oamenilor despre Isus și despre dragostea Tatălui. Unii poate vor auzi Evanghelia pentru prima dată. Alții poate își vor pune credința în Hristos. Ne vor vedea pe noi, dar nu-i vor vedea pe cei care s-au rugat pentru ei sau ne-au ajutat să ajungem acolo. Fără acești parteneri, n-am ajunge în unele locuri și n-am avea ocazia să le vorbim unor oameni despre Isus.",
+    "De aceea spunem parteneri. Pavel le-a mulțumit filipenilor pentru că au luat parte alături de el la lucrarea Evangheliei. Când l-au ajutat cu ce avea nevoie, a vrut ca ei să știe că au și ei parte de rodul acelei lucrări. Așa vedem și noi lucrurile. Suntem recunoscători pentru fiecare dar, dar nu despre noi doi e vorba. Împreună ne dorim același lucru: ca oamenii să audă Evanghelia, să cunoască dragostea Tatălui și să învețe să-L urmeze pe Isus.",
+  ] }],
+  references: [
+    { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/ro/bible/191/1SA.30.VDC" }] },
+    { paragraph: 5, links: [
+      { label: "Filipeni 1:5", href: "https://www.bible.com/ro/bible/191/PHP.1.5.VDC" },
+      { label: "Filipeni 4:14–17", href: "https://www.bible.com/ro/bible/191/PHP.4.14-17.VDC" },
+    ] },
+  ],
+  endLink: { lead: "Dacă vreți să luați parte la lucrarea aceasta, puteți afla", label: "cum să ne fiți alături în rugăciune sau prin dărnicie", href: "/ro/partner" },
+};
 const posts: Record<JournalLocale, BlogPost[]> = {
   en: [partnership, {
     slug,
@@ -78,7 +102,7 @@ const posts: Record<JournalLocale, BlogPost[]> = {
       "Matei & Larisa",
     ] }],
   }],
-  ro: [{
+  ro: [partnershipRo, {
     slug,
     author,
     title: "De ce am început acest jurnal",
