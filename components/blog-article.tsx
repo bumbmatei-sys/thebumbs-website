@@ -81,15 +81,16 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
             <Link href={journalPath("en", next.slug)} hrefLang="en"><span lang="en">{next.title}</span>{locale === "ro" && " (în engleză)"}</Link>
           </nav>}
 
-          <JournalShareBar url={canonical} title={post.title} locale={locale} />
-
-          <aside className={styles.author} aria-label={labels.aboutAuthor}>
-            <img src={post.author.portrait} alt="" width={56} height={56} loading="lazy" decoding="async" />
-            <div>
-              <p className={styles.kicker}>{labels.writtenBy}</p>
-              <p className={styles.authorName}>{post.author.name}</p>
-            </div>
-          </aside>
+          <div className={styles.articleEnd}>
+            <aside className={styles.author} aria-label={labels.aboutAuthor}>
+              <img src={post.author.portrait} alt="" width={56} height={56} loading="lazy" decoding="async" />
+              <div>
+                <p className={styles.kicker}>{labels.writtenBy}</p>
+                <p className={styles.authorName}>{post.author.name}</p>
+              </div>
+            </aside>
+            <JournalShareBar url={canonical} title={post.title} locale={locale} />
+          </div>
 
         </div>
       </article>

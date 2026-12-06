@@ -21,7 +21,7 @@ export function SiteFooter() {
   const path = usePathname();
   const ro = path === "/ro" || path.startsWith("/ro/");
   const normalizedPath = path.replace(/\/$/, "");
-  const hasNarration = normalizedPath === "/about" || normalizedPath === "/journal/why-were-keeping-a-journal";
+  const hasNarration = ["/about", "/journal/why-were-keeping-a-journal", "/journal/why-partners-not-donors"].includes(normalizedPath);
   return (
     <footer className="footer site-footer" aria-label="Website footer">
       <div className="site-footer-grid">
