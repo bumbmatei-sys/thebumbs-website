@@ -72,7 +72,6 @@ export function SiteFooter() {
       <img className={styles.art} src="/images/footer/bible-and-olive-branch.webp" alt="" aria-hidden="true" width={1586} height={992} loading="lazy" decoding="async" />
       <div className={styles.top}>
         <div className={styles.lead}>
-          <Link className={styles.brand} href={home} aria-label={`THEBUMBS · ${labels.home}`}>THEBUMBS</Link>
           <p className={styles.kicker}>Matei &amp; Larisa Bumb</p>
           <p className={styles.tagline}>{labels.tagline}</p>
           <p className={styles.description}>{labels.description}</p>

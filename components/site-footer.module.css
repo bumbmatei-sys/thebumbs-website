@@ -45,16 +45,9 @@
   gap: clamp(20px, 5vw, 86px);
 }
 
-.brand {
-  display: inline-block;
-  font-size: 34px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -.09em;
-}
 
 .kicker {
-  margin: 18px 0 0;
+  margin: 0;
   color: #dd927a;
   font-size: 11px;
   font-weight: 750;
@@ -130,7 +123,6 @@
 
   .top { order: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 12px; }
   .lead { grid-column: 1 / -1; }
-  .brand { font-size: 31px; }
   .description { max-width: 32ch; }
 
   .art {
