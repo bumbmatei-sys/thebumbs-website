@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Headphones, Pause, Play } from "lucide-react";
 import styles from "./listen-bar.module.css";
 
@@ -23,6 +23,14 @@ export function ListenBar({ src, locale }: { src: string; locale: keyof typeof c
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState<(typeof speeds)[number]>(1);
   const [error, setError] = useState(false);
+
+  function syncDuration(player: HTMLAudioElement) {
+    if (Number.isFinite(player.duration) && player.duration > 0) setDuration(player.duration);
+  }
+
+  useEffect(() => {
+    if (audio.current) syncDuration(audio.current);
+  }, [src]);
 
   async function toggle() {
     const player = audio.current;
@@ -75,9 +83,10 @@ export function ListenBar({ src, locale }: { src: string; locale: keyof typeof c
       </div>
       <audio
         src={src} ref={audio} preload="metadata"
-        onDurationChange={(event) => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
+        onLoadedMetadata={(event) => syncDuration(event.currentTarget)}
+        onDurationChange={(event) => syncDuration(event.currentTarget)}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
-        onPlay={() => setPlaying(true)}
+        onPlay={(event) => { syncDuration(event.currentTarget); setPlaying(true); }}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
         onError={() => { setPlaying(false); setError(true); }}
