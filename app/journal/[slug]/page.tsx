@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
   const audioSrc = post.slug === "why-were-keeping-a-journal"
     ? "/audio/why-were-keeping-a-journal-en-cedar.mp3"
     : post.slug === partnershipSlug
-      ? "/audio/why-partners-not-donors-en-cedar.mp3"
+      ? "/audio/why-partners-not-donors-en-cedar.mp3?v=2"
       : undefined;
   return <BlogArticle post={post} locale={locale} audioSrc={audioSrc} />;
 }
