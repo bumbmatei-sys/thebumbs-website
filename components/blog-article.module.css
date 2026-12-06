@@ -215,3 +215,19 @@
     min-height: 44px;
   }
 }
+
+.continueReading {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.continueReading a, .prose a {
+  color: var(--article-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.continueReading a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}

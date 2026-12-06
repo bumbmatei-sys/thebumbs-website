@@ -13,6 +13,8 @@ export type BlogPost = {
   cover: string;
   coverAlt: string;
   coverPosition?: string;
+  references?: { paragraph: number; links: { label: string; href: string }[] }[];
+  endLink?: { lead: string; label: string; href: string };
   body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string }[];
 };
 
@@ -25,8 +27,38 @@ const author = {
 const slug = "why-were-keeping-a-journal";
 const cover = "/images/journal/why-we-keep-a-journal.webp";
 const dateISO = "2026-11-30";
+export const partnershipSlug = "why-partners-not-donors";
+const partnership: BlogPost = {
+  slug: partnershipSlug,
+  author,
+  title: "Why Partners, Not Donors?",
+  excerpt: "What a van, the story of David, and Paul’s letter to the Philippians teach us about sharing in the work of the gospel.",
+  category: "Reflection",
+  date: "December 6, 2026",
+  dateISO: "2026-12-06",
+  readingMinutes: 3,
+  cover: "/images/journal/why-partners-not-donors.jpg",
+  coverPosition: "center 53%",
+  coverAlt: "Two men in blue and cream jackets smile on a city street at night, one holding a sign.",
+  body: [{ paragraphs: [
+    "Imagine Larisa and I run an orphanage. We have boxes of food ready to go, but no way to get them to the children. You hear about it and give the money for a van. We load the boxes and drive them over. The kids see us carry the food inside. They never see you. But without the van you helped buy, that food wouldn’t have reached them that day.",
+    "So who brought the children their food? We drove the van, but we brought them the food together.",
+    "There’s a story about David that makes this point so clearly. When he went to rescue the families taken from Ziklag, four hundred men went with him, and two hundred who were too exhausted to continue stayed behind with the supplies. When David returned, some of the men who had fought didn’t want to share what they’d recovered with those who stayed behind. David reminded them that the Lord had given them the victory. Then he made it clear: those who went and those who stayed would receive the same share.",
+    "We believe that same principle applies today. Those who go and those who help send them share the same reward in heaven. God sees the person praying at home and the person giving quietly just as clearly as He sees the people standing in front of a crowd.",
+    "Larisa and I don’t run an orphanage yet. But the same principle applies when we go to share the gospel. We might travel to a village in Asia or wherever God leads us. There, we get to tell people about Jesus and the love of the Father. Some may hear the gospel for the first time. Some may put their faith in Christ. They’ll see us, but they won’t see the people who prayed for them or helped make the trip possible. Without those partners, there are places we wouldn’t reach and people we wouldn’t get to tell about Jesus.",
+    "That’s why we say partners. Paul thanked the Philippians for their partnership in the gospel. When they sent him practical help, he wanted them to know that the fruit of their giving wasn’t his alone. That’s how we see it, too. We’re grateful for every gift, but the point isn’t to invest in Matei and Larisa. It’s to invest in a shared vision: that people would hear the gospel, know the Father’s love, and learn to follow Jesus.",
+  ] }],
+  references: [
+    { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/bible/59/1SA.30.ESV" }] },
+    { paragraph: 5, links: [
+      { label: "Philippians 1:5", href: "https://www.bible.com/bible/59/PHP.1.ESV" },
+      { label: "Philippians 4:14–17", href: "https://www.bible.com/bible/59/PHP.4.ESV" },
+    ] },
+  ],
+  endLink: { lead: "If you’d like to take part in that with us, here’s", label: "how to partner with us in prayer or through giving", href: "/partner" },
+};
 const posts: Record<JournalLocale, BlogPost[]> = {
-  en: [{
+  en: [partnership, {
     slug,
     author,
     title: "Why we’re keeping a journal",

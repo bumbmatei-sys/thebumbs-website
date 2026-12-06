@@ -1,5 +1,6 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { journalPath, type BlogPost, type JournalLocale } from "@/lib/blog";
+import { getBlogPost, journalPath, partnershipSlug, type BlogPost, type JournalLocale } from "@/lib/blog";
 import { JournalShareBar } from "./journal-share-bar";
 import styles from "./blog-article.module.css";
 
@@ -11,6 +12,7 @@ const copy = {
     reading: "min read",
     aboutAuthor: "About the author",
     writtenBy: "Written by",
+    continueReading: "Continue reading",
   },
   ro: {
     journal: "Jurnal",
@@ -19,11 +21,13 @@ const copy = {
     reading: "min de lectură",
     aboutAuthor: "Despre autor",
     writtenBy: "Scris de",
+    continueReading: "Continuă să citești",
   },
 } satisfies Record<JournalLocale, Record<string, string>>;
 
 export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: JournalLocale }) {
   const labels = copy[locale];
+  const next = post.slug === partnershipSlug ? undefined : getBlogPost(partnershipSlug, "en");
   const index = journalPath(locale);
   const canonical = new URL(journalPath(locale, post.slug), "https://thebumbs.com").toString();
 
@@ -58,13 +62,22 @@ export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: 
             {post.body.map((section, i) => (
               <section key={i}>
                 {section.heading && <h2>{section.heading}</h2>}
-                {section.paragraphs.map((paragraph, j) => <p key={j}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph, j) => {
+                  const links = i === 0 ? post.references?.find((reference) => reference.paragraph === j)?.links : undefined;
+                  return <p key={j}>{paragraph}{links?.length ? <> ({links.map((link, index) => <Fragment key={link.label}>{index > 0 && "; "}<a href={link.href}>{link.label}</a></Fragment>)})</> : null}</p>;
+                })}
                 {section.image && (
                   <figure><img src={section.image} alt={section.imageAlt ?? ""} loading="lazy" decoding="async" /></figure>
                 )}
               </section>
             ))}
+            {post.endLink && <p>{post.endLink.lead} <Link href={post.endLink.href}>{post.endLink.label}</Link>.</p>}
           </div>
+
+          {next && <nav className={styles.continueReading} aria-label={labels.continueReading}>
+            <p className={styles.kicker}>{labels.continueReading}</p>
+            <Link href={journalPath("en", next.slug)} hrefLang="en"><span lang="en">{next.title}</span>{locale === "ro" && " (în engleză)"}</Link>
+          </nav>}
 
           <JournalShareBar url={canonical} title={post.title} locale={locale} />
 
