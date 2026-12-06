@@ -10,7 +10,7 @@ export default function Partner(){
       <span className="eyebrow">PARTNER WITH US · THE GREAT COMMISSION</span>
       <h1><span className="partner-headline-first">We're not looking for donors,</span><br/><em>but for partners.</em></h1>
       <p className="partner-hero-lead">We believe the Great Commission was never meant to be carried alone.</p>
-      <p className="partner-hero-body">We're looking for people who share our heart for reaching the lost, preaching the Gospel, and making disciples across nations. Not simply giving to a cause, but standing together in faith, prayer, and action. Whether once or regularly, your generosity helps us continue the work God has placed on our hearts.</p>
+      <p className="partner-hero-body">We're looking for people who share our heart for reaching the lost, preaching the Gospel, and making disciples across nations. Not simply giving to a cause, but standing together in faith, prayer, and action. Whether you give once or regularly, your generosity helps us continue the work God has placed on our hearts.</p>
     </section>
     <section className="partner-giving" id="giving" aria-labelledby="partner-giving-title">
       <span className="eyebrow" id="partner-giving-title">WAYS TO GIVE</span>
