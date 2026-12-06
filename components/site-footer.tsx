@@ -20,6 +20,8 @@ const participate = [
 export function SiteFooter() {
   const path = usePathname();
   const ro = path === "/ro" || path.startsWith("/ro/");
+  const normalizedPath = path.replace(/\/$/, "");
+  const hasNarration = normalizedPath === "/about" || normalizedPath === "/journal/why-were-keeping-a-journal";
   return (
     <footer className="footer site-footer" aria-label="Website footer">
       <div className="site-footer-grid">
@@ -51,6 +53,7 @@ export function SiteFooter() {
         <nav aria-label="Legal and site information">
           <Link href="/privacy">{ro ? "Confidențialitate" : "Privacy"}</Link>
           <Link href="/terms">{ro ? "Termeni și condiții" : "Terms"}</Link>
+          {hasNarration && <span>Audio narration is AI-generated.</span>}
           <a href="#main-content" className="site-footer-back">{ro ? "Înapoi sus" : "Back to top"} <ArrowUp size={14} aria-hidden="true"/></a>
         </nav>
       </div>

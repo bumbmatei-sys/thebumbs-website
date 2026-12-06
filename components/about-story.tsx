@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ListenBar } from "./listen-bar";
 import styles from "./about-story.module.css";
 
 const story = {
@@ -41,6 +42,7 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
           fetchPriority="high"
           decoding="async"
         />
+        {locale === "en" && <ListenBar src="/audio/about-en-cedar-warm.m4a" locale="en" />}
       </header>
       <div className={styles.copy}>
         <p>{copy.intro}</p>
@@ -51,7 +53,7 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
           <p><strong>{copy.signoff}</strong></p>
           <img
             className={styles.signature}
-            src="/images/about/matei-larisa-signature.svg"
+            src="/images/about/matei-larisa-signature-height.svg"
             width={240}
             height={240}
             alt=""
