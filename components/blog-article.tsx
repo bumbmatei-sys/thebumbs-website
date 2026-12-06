@@ -28,7 +28,8 @@ const copy = {
 
 export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost; locale?: JournalLocale; audioSrc?: string }) {
   const labels = copy[locale];
-  const next = post.slug === partnershipSlug ? undefined : getBlogPost(partnershipSlug, "en");
+  const nextLocale = getBlogPost(partnershipSlug, locale) ? locale : "en";
+  const next = post.slug === partnershipSlug ? undefined : getBlogPost(partnershipSlug, nextLocale);
   const index = journalPath(locale);
   const canonical = new URL(journalPath(locale, post.slug), "https://thebumbs.com").toString();
 
@@ -78,7 +79,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
 
           {next && <nav className={styles.continueReading} aria-label={labels.continueReading}>
             <p className={styles.kicker}>{labels.continueReading}</p>
-            <Link href={journalPath("en", next.slug)} hrefLang="en"><span lang="en">{next.title}</span>{locale === "ro" && " (în engleză)"}</Link>
+            <Link href={journalPath(nextLocale, next.slug)} hrefLang={nextLocale}><span lang={nextLocale}>{next.title}</span>{locale === "ro" && nextLocale === "en" && " (în engleză)"}</Link>
           </nav>}
 
           <div className={styles.articleEnd}>

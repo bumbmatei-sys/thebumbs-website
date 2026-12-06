@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { partnershipSlug } from "@/lib/blog";
 import { House, Users, BookOpen, Mail, HeartHandshake } from "lucide-react";
 import { RomaniaFlag } from "@/components/flags/countries/ro";
 import { UnitedKingdomFlag } from "@/components/flags/countries/gb";
@@ -84,7 +83,7 @@ export function Navigation() {
         </nav>
         <div className="header-actions">
           <div className="header-language-flags" aria-label="Website languages">
-            <Link href={isPartner ? "/ro/partner" : isContact ? "/ro/contact" : isJournal ? (journalPath === "/journal/" + partnershipSlug ? "/ro/journal" : "/ro" + journalPath) : isAbout ? "/ro/about" : "/ro"} className={`header-language-choice ${isRomanian ? "header-language-current" : ""}`} title="Română" aria-label="Română" aria-current={isRomanian ? "page" : undefined}><RomaniaFlag width={25} decorative /></Link>
+            <Link href={isPartner ? "/ro/partner" : isContact ? "/ro/contact" : isJournal ? "/ro" + journalPath : isAbout ? "/ro/about" : "/ro"} className={`header-language-choice ${isRomanian ? "header-language-current" : ""}`} title="Română" aria-label="Română" aria-current={isRomanian ? "page" : undefined}><RomaniaFlag width={25} decorative /></Link>
             <Link href={isPartner ? "/partner" : isContact ? "/contact" : isJournal ? journalPath : isAbout ? "/about" : "/"} className={`header-language-choice ${!isRomanian ? "header-language-current" : ""}`} title="English" aria-label="English" aria-current={!isRomanian ? "page" : undefined}><UnitedKingdomFlag width={25} decorative /></Link>
           </div>
           <Link className="button header-partner" href={isRomanian ? "/ro/partner" : "/partner"}>{isRomanian ? "Devino Partener" : "Partner With Us"}</Link>
