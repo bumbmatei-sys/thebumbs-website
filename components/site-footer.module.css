@@ -43,10 +43,12 @@
 
 .top {
   display: grid;
-  grid-template-columns: minmax(255px, 1.4fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 5vw, 86px);
+  grid-template-columns: minmax(0, 1fr) repeat(3, clamp(104px, 10.2vw, 176px));
+  gap: clamp(15px, 2.2vw, 32px);
 }
 
+
+.lead { max-width: clamp(255px, 24vw, 345px); }
 
 .kicker {
   margin: 0;
@@ -123,7 +125,7 @@
   }
 
   .top { order: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 12px; }
-  .lead { grid-column: 1 / -1; }
+  .lead { grid-column: 1 / -1; max-width: none; }
   .description { max-width: 32ch; }
 
   .art {
