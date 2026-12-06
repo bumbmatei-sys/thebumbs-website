@@ -41,7 +41,7 @@ export function SiteFooter() {
           </div>
         </nav>
       </div>
-      <Link className="footer-wordmark" href={ro ? "/ro#intro-tunnel" : "/#intro-tunnel"} aria-label="THEBUMBS — go to homepage">THEBUMBS</Link>
+      <Link className="footer-wordmark" href={ro ? "/ro#intro-tunnel" : "/#intro-tunnel"} aria-label="THEBUMBS — go to homepage"><span className="footer-wordmark-text" aria-hidden="true">THEBUMB<span className="footer-wordmark-last">S</span></span></Link>
       <nav id="footer-destinations" className="site-footer-destinations" aria-label={ro ? "Rețele sociale" : "Social links"}>
         <a href="https://whatsapp.com/channel/0029Vb6jl7GEAKW7CeyUOx01" target="_blank" rel="noopener noreferrer" aria-label={ro ? "Canal WhatsApp" : "WhatsApp channel"}><img className="site-footer-social-icon" src={WHATSAPP_LOGO} alt="" width="24" height="24" /></a>
         <a href="https://instagram.com/mateibumb" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img className="site-footer-social-icon" src={INSTAGRAM_LOGO} alt="" width="24" height="24" /></a>
