@@ -204,7 +204,8 @@ h1 em{color:var(--gold)}.lead,.body-copy,.panel p,.mission-row p{color:var(--mut
   --section-heading-size:clamp(32px,6.5vw,100px);
 }
 @media(max-width:700px){
-  :root{--section-heading-size:clamp(24px,6.5vw,44px)}
+  /* Major headings remain large on phones, without forcing long lines to overflow. */
+  :root{--section-heading-size:clamp(32px,9.375vw,46px)}
 }
 body{background:var(--cream);color:var(--ink)}
 .panel,.quote-panel,.contact-form{background:#211B17;border-color:var(--line)}
@@ -1335,6 +1336,10 @@ body{background:var(--cream);color:var(--ink)}
   letter-spacing:-.07em;
 }
 .home-partner-heading h2 .commission-line{display:block;white-space:nowrap}
+@media(max-width:700px){
+  .mission-heading-line,
+  .home-partner-heading h2 .commission-line{white-space:normal}
+}
 .home-partner-heading h2 em{display:block;font-style:normal;color:#C64F3B}
 .home-partner-heading>p{
   max-width:690px;
