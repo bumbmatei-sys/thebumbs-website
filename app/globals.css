@@ -413,7 +413,8 @@ body{background:var(--cream);color:var(--ink)}
 .mission-stack-section{padding-top:72px}
 @media(max-width:700px){
   .manifesto{min-height:72svh;padding:80px 0 65px}
-  .manifesto h2{margin:27px 0 0}
+  /* The full Gospel statement needs its own readable mobile scale. */
+  .manifesto h2{font-size:clamp(36px,9vw,60px);margin:27px 0 0}
   .mission-stack-section{padding-top:55px}
 }
 
