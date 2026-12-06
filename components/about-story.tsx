@@ -42,7 +42,7 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
           fetchPriority="high"
           decoding="async"
         />
-        <ListenBar src={`/audio/about-${locale}-v2.m4a`} locale={locale} />
+        {locale === "en" && <ListenBar src="/audio/about-en-cedar.m4a" locale="en" />}
       </header>
       <div className={styles.copy}>
         <p>{copy.intro}</p>

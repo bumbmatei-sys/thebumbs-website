@@ -6,7 +6,7 @@ import styles from "./listen-bar.module.css";
 
 const speeds = [1, 1.5, 2] as const;
 const copy = {
-  en: { label: "Audio controls", play: "Play", pause: "Pause", position: "Playback position", speed: "Playback speed", error: "Couldn’t play the audio. Try again.", download: "Open the audio file" },
+  en: { label: "AI narration controls", play: "Play", pause: "Pause", position: "Playback position", speed: "Playback speed", error: "Couldn’t play the audio. Try again.", download: "Open the audio file" },
   ro: { label: "Comenzi audio", play: "Redă", pause: "Pauză", position: "Poziția în înregistrare", speed: "Viteza de redare", error: "Sunetul nu a putut fi redat. Încearcă din nou.", download: "Deschide fișierul audio" },
 };
 
