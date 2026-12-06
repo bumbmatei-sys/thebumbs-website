@@ -424,6 +424,7 @@ body{background:var(--cream);color:var(--ink)}
   .photo-tunnel + .manifesto{
     position:relative;
     margin-block-start:calc(-1 * clamp(84px,26svh,220px));
+    box-shadow:calc(-1 * var(--site-inline-padding)) 0 var(--cream),var(--site-inline-padding) 0 var(--cream);
   }
 }
 
