@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { getBlogPost, journalPath, partnershipSlug, type BlogPost, type JournalLocale } from "@/lib/blog";
+import { ListenBar } from "./listen-bar";
 import { JournalShareBar } from "./journal-share-bar";
 import styles from "./blog-article.module.css";
 
@@ -25,7 +26,7 @@ const copy = {
   },
 } satisfies Record<JournalLocale, Record<string, string>>;
 
-export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: JournalLocale }) {
+export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost; locale?: JournalLocale; audioSrc?: string }) {
   const labels = copy[locale];
   const next = post.slug === partnershipSlug ? undefined : getBlogPost(partnershipSlug, "en");
   const index = journalPath(locale);
@@ -58,6 +59,7 @@ export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: 
         )}
 
         <div className={styles.reader}>
+          {locale === "en" && audioSrc && <div className={styles.listen}><ListenBar src={audioSrc} locale="en" /></div>}
           <div className={styles.prose}>
             {post.body.map((section, i) => (
               <section key={i}>

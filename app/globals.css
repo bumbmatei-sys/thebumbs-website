@@ -1076,6 +1076,9 @@ body{background:var(--cream);color:var(--ink)}
 .site-footer-back{display:inline-flex;align-items:center;gap:8px}
 .site-footer a:focus-visible{outline:2px solid #F2E9DE;outline-offset:4px}
 #stay-connected{scroll-margin-top:100px}
+@media(min-width:1051px){
+  .site-footer-links{justify-self:end;width:min(100%,400px);justify-items:center}
+}
 @media(max-width:1050px){
   .site-footer-grid{grid-template-columns:1fr;gap:65px}
   .site-footer-links{max-width:740px}
@@ -1603,20 +1606,17 @@ a.giving-method-card:hover{border-color:#C64F3B;transform:translateY(-3px)}
 .blog-hero h1{font-size:clamp(58px,9vw,145px);line-height:.98;letter-spacing:-.085em;font-weight:850;margin:23px 0 32px}
 .blog-hero h1 em{color:var(--gold);font-style:normal}
 .blog-hero>p{font-size:clamp(18px,1.9vw,24px);line-height:1.55;color:var(--muted);max-width:650px}
-.blog-list{border-top:1px solid var(--line);padding:clamp(65px,8vw,110px) 0 clamp(110px,12vw,170px)}
-.blog-list-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:42px}
-.blog-list-heading h2{font-size:clamp(35px,5vw,70px);line-height:1.08;letter-spacing:-.06em;margin:18px 0 0}
+.blog-list{border-top:1px solid var(--line);padding:clamp(32px,5vw,64px) 0 clamp(110px,12vw,170px)}
 .blog-empty-number{font-size:11px;font-weight:800;letter-spacing:.16em;color:#D88977}
-.blog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,4vw,65px) 24px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(35px,4vw,65px) 24px}
+@media(max-width:900px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .blog-card{display:block;min-width:0;color:var(--ink)}
-.blog-card-featured{grid-column:1/-1}
 .blog-card-media{position:relative;aspect-ratio:1.38;overflow:hidden;border-radius:15px;background:#332720}
-.blog-card-featured .blog-card-media{aspect-ratio:2.05}
 .blog-card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .blog-card:hover .blog-card-media img{transform:scale(1.035)}
 .blog-card-visit{position:absolute;right:19px;bottom:19px;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:white}
-.blog-card-meta{display:flex;gap:20px;margin:21px 0 14px;color:#D88977;text-transform:uppercase;font-size:11px;letter-spacing:.13em;font-weight:800}
-.blog-card h3{font-size:clamp(28px,3.1vw,46px);letter-spacing:-.055em;line-height:1.12;margin:0 0 12px}
+.blog-card-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:21px 0 14px;color:#D88977;text-transform:uppercase;font-size:11px;letter-spacing:.13em;font-weight:800}
+.blog-card h3{font-size:clamp(24px,2.1vw,36px);letter-spacing:-.055em;line-height:1.12;margin:0 0 12px}
 .blog-card p{font-size:16px;line-height:1.65;color:var(--muted);max-width:620px}
 .blog-card-read{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;margin-top:12px}
 .blog-empty{border-top:1px solid var(--line);padding:clamp(55px,7vw,100px) 0;max-width:850px}
@@ -1638,7 +1638,7 @@ a.giving-method-card:hover{border-color:#C64F3B;transform:translateY(-3px)}
 .blog-article-body figure{margin:45px 0}.blog-article-body figure img{width:100%;height:auto;border-radius:12px}
 .blog-article-footer{text-align:center;border-top:1px solid var(--line);padding:clamp(80px,10vw,140px) 0}
 .blog-article-footer h2{font-size:clamp(40px,6vw,80px);letter-spacing:-.065em;line-height:1.05;margin:20px auto 35px;max-width:900px}
-@media(max-width:700px){.blog-page,.blog-article-page{padding-top:95px}.blog-hero{padding-bottom:70px}.blog-hero h1{font-size:clamp(45px,11vw,75px)}.blog-list-heading{align-items:flex-start}.blog-grid{grid-template-columns:1fr;gap:44px}.blog-card-featured{grid-column:auto}.blog-card-featured .blog-card-media,.blog-card-media{aspect-ratio:1.35}.blog-card-visit{width:42px;height:42px;right:13px;bottom:13px}.blog-article-header{padding-top:20px}.blog-back{margin-bottom:65px}.blog-article-cover{aspect-ratio:1.15}.blog-article-body{padding:0 0 80px}}
+@media(max-width:700px){.blog-page,.blog-article-page{padding-top:95px}.blog-hero{padding-bottom:70px}.blog-hero h1{font-size:clamp(45px,11vw,75px)}.blog-grid{grid-template-columns:1fr;gap:44px}.blog-card-media{aspect-ratio:1.35}.blog-card-visit{width:42px;height:42px;right:13px;bottom:13px}.blog-article-header{padding-top:20px}.blog-back{margin-bottom:65px}.blog-article-cover{aspect-ratio:1.15}.blog-article-body{padding:0 0 80px}}
 
 /* Journal: welcoming, personal headline with restrained editorial proportions. */
 .journal-page .blog-hero{max-width:1250px}
