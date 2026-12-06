@@ -53,7 +53,7 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
           <p><strong>{copy.signoff}</strong></p>
           <img
             className={styles.signature}
-            src="/images/about/matei-larisa-signature.svg"
+            src="/images/about/matei-larisa-signature-height.svg"
             width={240}
             height={240}
             alt=""

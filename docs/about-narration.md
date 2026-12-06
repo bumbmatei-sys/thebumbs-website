@@ -13,3 +13,12 @@ a visitor presses Play. Romanian About stays text-only.
   verify the full text, pacing, and name pronunciation before release.
 - Asset: mono AAC at `public/audio/about-en-cedar-warm.m4a`. No runtime TTS key or
   model is included in the site.
+
+## First Journal article
+
+Use the warmer Cedar delivery: spoken, personal, not oratorical. Read exactly
+the English title and body of “Why we’re keeping a journal” from `lib/blog.ts`,
+with no added announcement. Use paragraph breaks for natural pauses and say
+“Matei and Larisa” in the sign-off. Pass the finished static audio path as
+`audioSrc` only on the English route for that slug. Leave the Romanian route
+as text and do not render a placeholder player while the recording is pending.

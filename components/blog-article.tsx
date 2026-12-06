@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { journalPath, type BlogPost, type JournalLocale } from "@/lib/blog";
+import { ListenBar } from "./listen-bar";
 import { JournalShareBar } from "./journal-share-bar";
 import styles from "./blog-article.module.css";
 
@@ -22,7 +23,7 @@ const copy = {
   },
 } satisfies Record<JournalLocale, Record<string, string>>;
 
-export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: JournalLocale }) {
+export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost; locale?: JournalLocale; audioSrc?: string }) {
   const labels = copy[locale];
   const index = journalPath(locale);
   const canonical = new URL(journalPath(locale, post.slug), "https://thebumbs.com").toString();
@@ -54,6 +55,7 @@ export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: 
         )}
 
         <div className={styles.reader}>
+          {locale === "en" && audioSrc && <div className={styles.listen}><ListenBar src={audioSrc} locale="en" /></div>}
           <div className={styles.prose}>
             {post.body.map((section, i) => (
               <section key={i}>
