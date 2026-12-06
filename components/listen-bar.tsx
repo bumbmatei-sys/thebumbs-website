@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Headphones, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import styles from "./listen-bar.module.css";
 
 const speeds = [1, 1.5, 2] as const;
 const copy = {
-  en: { label: "Listen to this page", voice: "AI narration", play: "Play", pause: "Pause", position: "Playback position", speed: "Playback speed", error: "Couldn’t play the audio. Try again.", download: "Open the audio file" },
-  ro: { label: "Ascultă această pagină", voice: "Narațiune cu voce AI", play: "Redă", pause: "Pauză", position: "Poziția în înregistrare", speed: "Viteza de redare", error: "Sunetul nu a putut fi redat. Încearcă din nou.", download: "Deschide fișierul audio" },
+  en: { label: "Audio controls", play: "Play", pause: "Pause", position: "Playback position", speed: "Playback speed", error: "Couldn’t play the audio. Try again.", download: "Open the audio file" },
+  ro: { label: "Comenzi audio", play: "Redă", pause: "Pauză", position: "Poziția în înregistrare", speed: "Viteza de redare", error: "Sunetul nu a putut fi redat. Încearcă din nou.", download: "Deschide fișierul audio" },
 };
 
 function stamp(seconds: number) {
@@ -52,7 +52,6 @@ export function ListenBar({ src, locale }: { src: string; locale: keyof typeof c
 
   return (
     <section className={styles.bar} aria-label={label.label}>
-      <div className={styles.heading}><Headphones size={16} aria-hidden="true" /><span>{label.label}</span><span className={styles.voice}>{label.voice}</span></div>
       <div className={styles.controls}>
         <button type="button" className={styles.play} aria-label={playing ? label.pause : label.play} onClick={toggle}>
           {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}

@@ -1,49 +1,63 @@
 .bar {
-  margin: 1rem auto 1.4rem;
-  width: min(100%, 35rem);
-  padding: .65rem .85rem;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  margin: clamp(12px, 2.5vw, 22px) 0 0;
   color: var(--ink);
   text-align: start;
 }
-.heading, .controls, .timeline, .speeds {
+.controls, .timeline, .speeds {
   display: flex;
   align-items: center;
 }
-.heading {
-  gap: .45rem;
-  font-size: .82rem;
-}
-.voice, .timestamp {
-  color: var(--muted);
-  font-size: .73rem;
-  white-space: nowrap;
-}
-.voice { margin-inline-start: auto; }
-.controls { gap: .55rem; margin-top: .35rem; }
-.timeline { flex: 1; min-width: 0; gap: .45rem; }
-.timeline input { flex: 1; min-width: 2rem; width: 100%; accent-color: #f0a18d; min-height: 36px; }
-.timestamp { font-variant-numeric: tabular-nums; }
-.controls button {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
+.controls { gap: clamp(.45rem, 2vw, .9rem); }
+.timeline { flex: 1; min-width: 0; gap: clamp(.25rem, 1.4vw, .6rem); }
+.timeline input {
+  flex: 1;
+  width: 100%;
+  min-width: 1.6rem;
+  min-height: 44px;
+  accent-color: var(--olive);
   cursor: pointer;
-  background: transparent;
-  min-height: 36px;
 }
-.play { display: grid; place-items: center; width: 40px; flex: none; }
-.speeds { gap: .2rem; }
-.speeds button { min-width: 37px; padding: .18rem .32rem; font-size: .75rem; }
-.speeds button[aria-pressed="true"], .play:hover { border-color: #f0a18d; }
-.speeds button[aria-pressed="true"] { background: #f0a18d; color: #241613; }
-.bar :is(button, input, a):focus-visible { outline: 2px solid #f0a18d; outline-offset: 3px; }
+.timeline input:disabled { cursor: default; }
+.timestamp {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+}
+.controls button {
+  border: 0;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.controls .play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: #1c190e;
+}
+.play svg { fill: currentColor; }
+.controls .play:hover { background: color-mix(in srgb, var(--olive), white 12%); }
+.speeds { flex: none; gap: .05rem; }
+.speeds button {
+  min-width: 41px;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: .2rem .3rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: .76rem;
+}
+.speeds button:hover { background: rgba(237, 228, 215, .08); }
+.speeds button[aria-pressed="true"] { background: var(--olive); color: #1c190e; }
+.bar :is(button, input, a):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .error { margin-top: .5rem; font-size: .82rem; }
 .error a { text-decoration: underline; }
-@media (max-width: 440px) {
-  .controls { flex-wrap: wrap; gap: .3rem .5rem; }
-  .timeline { flex-basis: calc(100% - 52px); }
-  .speeds { margin-inline-start: auto; }
-  .controls button { min-height: 44px; min-width: 44px; }
+@media (max-width: 360px) {
+  .controls { gap: .35rem; }
+  .timestamp { font-size: .67rem; }
+  .speeds button { min-width: 38px; }
 }

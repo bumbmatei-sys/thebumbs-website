@@ -33,7 +33,6 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
     <main className={styles.page} lang={locale} aria-labelledby="about-title">
       <header className={styles.hero}>
         <h1 id="about-title">{copy.heading}</h1>
-        <ListenBar src={`/audio/about-${locale}.m4a`} locale={locale} />
         <img
           className={styles.cover}
           src="/images/about/matei-larisa-cover.webp"
@@ -43,6 +42,7 @@ export function AboutStory({ locale }: { locale: keyof typeof story }) {
           fetchPriority="high"
           decoding="async"
         />
+        <ListenBar src={`/audio/about-${locale}-v2.m4a`} locale={locale} />
       </header>
       <div className={styles.copy}>
         <p>{copy.intro}</p>
