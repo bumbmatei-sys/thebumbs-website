@@ -76,7 +76,7 @@ export function ListenBar({ src, locale }: { src: string; locale: keyof typeof c
             <button key={rate} type="button" aria-pressed={speed === rate} onClick={() => {
               setSpeed(rate);
               if (audio.current) audio.current.playbackRate = rate;
-            }}>{locale === "ro" ? String(rate).replace(".", ",") : rate}×</button>
+            }}><span>{locale === "ro" ? String(rate).replace(".", ",") : rate}×</span></button>
           ))}
         </div>
       </div>
