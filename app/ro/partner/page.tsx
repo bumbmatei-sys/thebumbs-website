@@ -10,12 +10,10 @@ export default function Partner(){
       <span className="eyebrow">DEVINO PARTENER · MAREA TRIMITERE</span>
       <h1><span className="partner-headline-first">Nu căutăm suporteri,</span><br/><em>ci parteneri.</em></h1>
       <p className="partner-hero-lead">Credem că Marea Trimitere nu a fost menită să fie împlinită de unul singur.</p>
-      <p className="partner-hero-body">Căutăm oameni care împărtășesc viziunea noastră de a-i câștiga pe cei pierduți, de a vesti Evanghelia și de a face ucenici printre națiuni. Nu doar susținători pentru o cauză, ci parteneri care vor să stea alături de noi în credință, rugăciune și acțiune.</p>
+      <p className="partner-hero-body">Căutăm oameni care împărtășesc viziunea noastră de a-i câștiga pe cei pierduți, de a vesti Evanghelia și de a face ucenici printre națiuni. Nu doar susținători pentru o cauză, ci parteneri care vor să stea alături de noi în credință, rugăciune și acțiune. Fie că alegi să dăruiești o singură dată sau regulat, generozitatea ta ne ajută să continuăm lucrarea pe care Dumnezeu ne-a pus-o pe inimă. <Link style={{textDecoration:"underline",textUnderlineOffset:".18em"}} href="/ro/journal/why-partners-not-donors" hrefLang="ro">De ce parteneri, nu susținători?</Link></p>
     </section>
     <section className="partner-giving" id="giving" aria-labelledby="partner-giving-title">
-      <span className="eyebrow">MODALITĂȚI DE SUSȚINERE</span>
-      <h2 id="partner-giving-title">Fii partener în vestirea Evangheliei.</h2>
-      <p className="partner-giving-lead">Fie că alegi să dăruiești o singură dată sau regulat, generozitatea ta ne ajută să continuăm lucrarea pe care Dumnezeu ne-a pus-o pe inimă.</p>
+      <span className="eyebrow" id="partner-giving-title">MODALITĂȚI DE SUSȚINERE</span>
       <GivingMethods locale="ro"/>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">

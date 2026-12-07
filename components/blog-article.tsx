@@ -1,5 +1,7 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { getBlogPost, journalPath, type BlogPost, type JournalLocale } from "@/lib/blog";
+import { getBlogPost, journalPath, partnershipSlug, type BlogPost, type JournalLocale } from "@/lib/blog";
+import { ListenBar } from "./listen-bar";
 import { JournalShareBar } from "./journal-share-bar";
 import styles from "./blog-article.module.css";
 
@@ -12,7 +14,6 @@ const copy = {
     aboutAuthor: "About the author",
     writtenBy: "Written by",
     continueReading: "Continue reading",
-    partnershipAnchor: "partner with us in the vision",
   },
   ro: {
     journal: "Jurnal",
@@ -22,18 +23,14 @@ const copy = {
     aboutAuthor: "Despre autor",
     writtenBy: "Scris de",
     continueReading: "Continuă să citești",
-    partnershipAnchor: "fie parteneri cu noi în viziunea",
   },
 } satisfies Record<JournalLocale, Record<string, string>>;
 
-export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: JournalLocale }) {
+export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost; locale?: JournalLocale; audioSrc?: string }) {
   const labels = copy[locale];
+  const nextLocale = getBlogPost(partnershipSlug, locale) ? locale : "en";
+  const next = post.slug === partnershipSlug ? undefined : getBlogPost(partnershipSlug, nextLocale);
   const index = journalPath(locale);
-  const partnership = post.slug === "beyond-the-past-redeemed-by-love"
-    ? getBlogPost("why-partners-not-donors", "en")
-    : undefined;
-  const partnershipPath = partnership && journalPath("en", partnership.slug);
-  const linkStyle = { textDecoration: "underline", textUnderlineOffset: ".18em" };
   const canonical = new URL(journalPath(locale, post.slug), "https://thebumbs.com").toString();
 
   return (
@@ -63,41 +60,46 @@ export function BlogArticle({ post, locale = "en" }: { post: BlogPost; locale?: 
         )}
 
         <div className={styles.reader}>
+          {locale === "en" && audioSrc && <div className={styles.listen}><ListenBar src={audioSrc} locale="en" /></div>}
           <div className={styles.prose}>
             {post.body.map((section, i) => (
               <section key={i}>
                 {section.heading && <h2>{section.heading}</h2>}
                 {section.paragraphs.map((paragraph, j) => {
-                  const anchor = labels.partnershipAnchor;
-                  const start = paragraph.indexOf(anchor);
-                  if (!partnershipPath || start < 0) return <p key={j}>{paragraph}</p>;
-                  return <p key={j}>{paragraph.slice(0, start)}<Link href={partnershipPath} hrefLang="en" style={linkStyle}>{anchor}</Link>{paragraph.slice(start + anchor.length)}</p>;
+                  const partnerAnchor = locale === "ro" ? "fie parteneri cu noi în viziunea" : "partners in what God has put on our hearts";
+                  const partnerIndex = post.slug === "beyond-the-past-redeemed-by-love" && next
+                    ? paragraph.indexOf(partnerAnchor)
+                    : -1;
+                  if (partnerIndex !== -1 && next) {
+                    return <p key={j}>{paragraph.slice(0, partnerIndex)}<Link href={journalPath(nextLocale, next.slug)}>{partnerAnchor}</Link>{paragraph.slice(partnerIndex + partnerAnchor.length)}</p>;
+                  }
+                  const links = i === 0 ? post.references?.find((reference) => reference.paragraph === j)?.links : undefined;
+                  return <p key={j}>{paragraph}{links?.length ? <> ({links.map((link, index) => <Fragment key={link.label}>{index > 0 && "; "}<a href={link.href}>{link.label}</a></Fragment>)})</> : null}</p>;
                 })}
                 {section.image && (
                   <figure><img src={section.image} alt={section.imageAlt ?? ""} loading="lazy" decoding="async" /></figure>
                 )}
               </section>
             ))}
+            {post.endLink && <p>{post.endLink.lead} <Link href={post.endLink.href}>{post.endLink.label}</Link>.</p>}
           </div>
 
-          <JournalShareBar url={canonical} title={post.title} locale={locale} />
+          {next && <nav className={styles.continueReading} aria-label={labels.continueReading}>
+            <p className={styles.kicker}>{labels.continueReading}</p>
+            <Link href={journalPath(nextLocale, next.slug)} hrefLang={nextLocale}><span lang={nextLocale}>{next.title}</span>{locale === "ro" && nextLocale === "en" && " (în engleză)"}</Link>
+          </nav>}
 
-          <aside className={styles.author} aria-label={labels.aboutAuthor}>
-            <img src={post.author.portrait} alt="" width={56} height={56} loading="lazy" decoding="async" />
-            <div>
-              <p className={styles.kicker}>{labels.writtenBy}</p>
-              <p className={styles.authorName}>{post.author.name}</p>
-            </div>
-          </aside>
+          <div className={styles.articleEnd}>
+            <aside className={styles.author} aria-label={labels.aboutAuthor}>
+              <img src={post.author.portrait} alt="" width={56} height={56} loading="lazy" decoding="async" />
+              <div>
+                <p className={styles.kicker}>{labels.writtenBy}</p>
+                <p className={styles.authorName}>{post.author.name}</p>
+              </div>
+            </aside>
+            <JournalShareBar url={canonical} title={post.title} locale={locale} />
+          </div>
 
-          {partnership && partnershipPath && (
-            <nav aria-label={labels.continueReading} style={{ marginTop: "2rem" }}>
-              <p className={styles.kicker}>{labels.continueReading}</p>
-              <Link href={partnershipPath} hrefLang="en" style={linkStyle}>
-                <span lang="en">{partnership.title}</span>{locale === "ro" && " (în engleză)"}
-              </Link>
-            </nav>
-          )}
         </div>
       </article>
     </main>

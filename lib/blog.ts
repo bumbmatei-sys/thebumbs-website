@@ -13,6 +13,8 @@ export type BlogPost = {
   cover: string;
   coverAlt: string;
   coverPosition?: string;
+  references?: { paragraph: number; links: { label: string; href: string }[] }[];
+  endLink?: { lead: string; label: string; href: string };
   body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string }[];
 };
 
@@ -25,161 +27,144 @@ const author = {
 const slug = "why-were-keeping-a-journal";
 const cover = "/images/journal/why-we-keep-a-journal.webp";
 const dateISO = "2026-11-30";
+export const partnershipSlug = "why-partners-not-donors";
+const partnership: BlogPost = {
+  slug: partnershipSlug,
+  author,
+  title: "Why Partners, Not Donors?",
+  excerpt: "What a van, the story of David, and Paul’s letter to the Philippians teach us about sharing in the work of the gospel.",
+  category: "Reflection",
+  date: "December 6, 2026",
+  dateISO: "2026-12-06",
+  readingMinutes: 3,
+  cover: "/images/journal/why-partners-shared-light.webp",
+  coverAlt: "One candle passing its flame to another",
+  coverPosition: "center",
+  body: [{ paragraphs: [
+    "Imagine Larisa and I run an orphanage. We have boxes of food ready to go, but no way to get them to the children. You hear about it and give the money for a van. We load the boxes and drive them over. The kids see us carry the food inside. They never see you. But without the van you helped buy, that food wouldn’t have reached them that day.",
+    "So who brought the children their food? We drove the van, but we brought them the food together.",
+    "When David went to rescue the families taken from Ziklag, some of his men stayed behind with the supplies. When he returned, he made sure those who stayed received the same share as those who fought.",
+    "We believe that same principle applies today. Those who go and those who help send them share the same reward in heaven. God sees the person praying at home and the person giving quietly just as clearly as He sees the people standing in front of a crowd.",
+    "Larisa and I don’t run an orphanage. But the same principle applies when we go to share the gospel. We might travel to different parts of the world, wherever God leads us. There, we get to tell people about Jesus and the love of the Father. Some may hear the gospel for the first time. Some may put their faith in Christ. They’ll see us, but they won’t see the people who prayed for them or helped make the trip possible. Without those partners, there are places we wouldn’t reach and people we wouldn’t get to tell about Jesus.",
+    "That’s why we say partners. Paul thanked the Philippians for their partnership in the gospel. When they sent him practical help, he wanted them to know that the fruit of their giving wasn’t his alone. That’s how we see it, too. We’re grateful for every gift, but the point isn’t to invest in Matei and Larisa. It’s to invest in a shared vision: that people would hear the gospel, know the Father’s love, and learn to follow Jesus.",
+  ] }],
+  references: [
+    { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/bible/59/1SA.30.ESV" }] },
+    { paragraph: 5, links: [
+      { label: "Philippians 1:5", href: "https://www.bible.com/bible/59/PHP.1.ESV" },
+      { label: "Philippians 4:14–17", href: "https://www.bible.com/bible/59/PHP.4.ESV" },
+    ] },
+  ],
+  endLink: { lead: "If you’d like to take part in that with us, here’s", label: "how to partner with us in prayer or through giving", href: "/partner" },
+};
+const partnershipRo: BlogPost = {
+  ...partnership,
+  title: "De ce parteneri, nu susținători?",
+  excerpt: "Ce ne învață o dubă, povestea lui David și scrisoarea lui Pavel către filipeni despre cum luăm parte împreună la lucrarea Evangheliei.",
+  category: "Reflecție",
+  date: "6 decembrie 2026",
+  coverAlt: "O lumânare o aprinde pe cealaltă",
+  body: [{ paragraphs: [
+    "Imaginați-vă că eu și Larisa avem grijă de un orfelinat. Avem cutii pline cu mâncare, dar nu avem cu ce să le ducem copiilor. Aflați de asta și ne dați banii pentru o dubă. Noi încărcăm cutiile și le ducem acolo. Copiii ne văd pe noi intrând cu mâncarea. Pe voi nu vă văd. Dar fără duba pe care ne-ați ajutat s-o cumpărăm, mâncarea n-ar fi ajuns la ei în ziua aceea.",
+    "Atunci cine le-a dus copiilor mâncarea? Noi am condus duba, dar mâncarea le-am dus-o împreună.",
+    "Când David a plecat să-i salveze pe cei luați prizonieri din Țiclag, o parte dintre oamenii lui au rămas să păzească proviziile. La întoarcere, David a avut grijă ca cei care au rămas în urmă să primească aceeași parte ca cei care au luptat.",
+    "Credem că același lucru e valabil și astăzi. Cei care merg și cei care îi ajută să plece au parte de aceeași răsplată în cer. Dumnezeu îi vede la fel de bine pe cei care se roagă acasă sau dăruiesc fără să știe nimeni cum îi vede și pe cei care vorbesc în fața unei mulțimi.",
+    "Eu și Larisa nu avem un orfelinat. Dar lucrurile stau la fel când mergem să vestim Evanghelia. S-ar putea să ajungem în diferite locuri din lume, oriunde ne va călăuzi Dumnezeu. Acolo le putem vorbi oamenilor despre Isus și despre dragostea Tatălui. Unii poate vor auzi Evanghelia pentru prima dată. Alții poate își vor pune credința în Hristos. Ne vor vedea pe noi, dar nu-i vor vedea pe cei care s-au rugat pentru ei sau ne-au ajutat să ajungem acolo. Fără acești parteneri, n-am ajunge în unele locuri și n-am avea ocazia să le vorbim unor oameni despre Isus.",
+    "De aceea spunem parteneri. Pavel le-a mulțumit filipenilor pentru că au luat parte alături de el la lucrarea Evangheliei. Când l-au ajutat cu ce avea nevoie, a vrut ca ei să știe că au și ei parte de rodul acelei lucrări. Așa vedem și noi lucrurile. Suntem recunoscători pentru fiecare dar, dar nu despre noi doi e vorba. Împreună ne dorim același lucru: ca oamenii să audă Evanghelia, să cunoască dragostea Tatălui și să învețe să-L urmeze pe Isus.",
+  ] }],
+  references: [
+    { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/ro/bible/191/1SA.30.VDC" }] },
+    { paragraph: 5, links: [
+      { label: "Filipeni 1:5", href: "https://www.bible.com/ro/bible/191/PHP.1.5.VDC" },
+      { label: "Filipeni 4:14–17", href: "https://www.bible.com/ro/bible/191/PHP.4.14-17.VDC" },
+    ] },
+  ],
+  endLink: { lead: "Dacă vreți să luați parte la lucrarea aceasta, puteți afla", label: "cum să ne fiți alături în rugăciune sau prin dărnicie", href: "/ro/partner" },
+};
 const posts: Record<JournalLocale, BlogPost[]> = {
   en: [{ ...{
   "slug": "beyond-the-past-redeemed-by-love",
   "dateISO": "2026-12-06",
-  "readingMinutes": 8,
-  "cover": "/images/journal/why-we-keep-a-journal.webp",
-  "coverPosition": "center 29%",
-  "title": "Beyond the Past, Redeemed by Love: A Teen Challenge Experience",
+  "readingMinutes": 3,
+  "cover": "/images/journal/teen-challenge/cover.webp",
+  "coverPosition": "center 66%",
+  "title": "Redeemed by Love: Two Weeks at Teen Challenge",
   "excerpt": "Two weeks on a farm near the Dutch border, discovering the Father's redeeming love through everyday discipleship.",
   "category": "Ministry",
   "date": "December 6, 2026",
-  "coverAlt": "Matei and Larisa Bumb walking with an alpaca along a tree-lined path",
+  "coverAlt": "A group standing together beside a canal",
   "body": [
     {
       "paragraphs": [
-        "“Accepting Jesus is not the finish line. It is the starting line.”",
-        "These were some of the words we shared one evening with a young man at Teen Challenge who had not yet given his life to Christ.",
-        "As we shared our personal testimonies and how the Gospel had transformed our lives, we wanted him to understand that we were created for fellowship with God.",
-        "We were never meant to carry the burdens of life alone. Whether it is addiction, depression, anxiety or the weight of our past, Jesus invites us to come to Him and find rest.",
-        "The Gospel is not merely an invitation to leave an old life behind, but an invitation to discover an entirely new life in Christ.",
-        "Throughout our two weeks at Teen Challenge, this truth became increasingly precious to us."
+        "“Accepting Jesus is not the finish line. It’s the starting line.”",
+        "That’s what we told a young man one evening who hadn’t yet given his life to Jesus. We shared how Jesus had changed our lives. Whether we’re facing addiction, anxiety, depression, or the weight of our past, we don’t have to carry it alone. Jesus invites us to find rest in him and begin a new life with him."
       ]
     },
     {
-      "heading": "A desire planted years ago",
       "paragraphs": [
-        "Ever since Larisa was young, one of her favorite books has been Run Baby Run by Nicky Cruz.",
-        "His testimony of a life transformed by Jesus inspired her and planted in her heart a desire to serve people struggling with addiction.",
-        "During our last semester of school in Frankfurt, Larisa contacted Teen Challenge to see whether there were any opportunities to volunteer locally. Initially, there were none available.",
-        "However, not long afterward, they contacted her again, sharing that they felt led by the Holy Spirit to invite both of us to serve at their center near the Dutch border.",
-        "We took the invitation before the Lord in prayer, and both of us felt that He was leading us there.",
-        "And so, we went."
+        "As a teenager, Larisa read Run Baby Run by Nicky Cruz. His story gave her a desire to help people struggling with addiction.",
+        "During our last semester in Frankfurt, she asked Teen Challenge if she could volunteer. At first, there wasn’t an opening. But not long after, the team invited both of us to serve on their farm near the Dutch border. We prayed about it and both felt God was leading us there."
+      ],
+      "heading": "How we ended up on the farm"
+    },
+    {
+      "paragraphs": [
+        "There were horses, chickens, and pigs on the farm. Every morning started with breakfast at eight, followed by Bible study. When we led the studies, we talked about the Father’s love and how it shows up even in Old Testament stories that are easy to misunderstand. We also talked about prayer and how to notice God’s presence in everyday life."
+      ],
+      "heading": "Following Jesus in everyday life",
+      "image": "/images/journal/teen-challenge/board.webp",
+      "imageAlt": "Someone writing on a flip chart headed Freiheit, the German word for freedom"
+    },
+    {
+      "paragraphs": [
+        "Afterward, we worked alongside the men. We raked leaves, put up an owl box, assembled a lawn tractor, and gathered natural Christmas decorations in the woods. We worked with wood, baked cookies to give away, and spent some evenings worshipping and praying together."
+      ],
+      "image": "/images/journal/teen-challenge/workshop-solo.webp",
+      "imageAlt": "A man in a light jacket and cap working at a bench in the farm workshop"
+    },
+    {
+      "paragraphs": [
+        "The men didn’t just want to know about Jesus. They wanted to know him personally. Some of our best conversations happened not during Bible study, but in the kitchen or while we worked."
       ]
     },
     {
-      "heading": "A little farm near the Dutch border",
       "paragraphs": [
-        "Separated from the Netherlands by nothing more than an open field, Teen Challenge is situated on a beautiful, traditional farm in the German countryside.",
-        "Horses, chickens, pigs, gardens and workshops surround the property, and there is always something to do.",
-        "But beyond the beauty and simplicity of the surroundings, something far more precious is taking place.",
-        "Lives are being rebuilt, hearts are discovering the love of the Father, and men with very different backgrounds are learning what it means to walk with Jesus.",
-        "One of the first things that amazed us was their hunger for Christ.",
-        "They genuinely wanted to know Him personally, not merely know about Him.",
-        "Their willingness to change, to learn and to find freedom from the things that had held them captive deeply touched us.",
-        "What a privilege it was to share a small part of their journey with Jesus."
+        "When we asked God how to serve the men, we both felt the Holy Spirit leading us toward one-on-one conversations.",
+        "After one Bible study, Matei asked who wanted to experience the Father’s love for themselves. Most of the men responded, and he prayed with each of them individually. Some cried. We hugged, and we saw how deeply God’s love touched them."
+      ],
+      "heading": "Experiencing the Father’s love",
+      "image": "/images/journal/teen-challenge/hug.webp",
+      "imageAlt": "Two people embracing indoors"
+    },
+    {
+      "paragraphs": [
+        "Later, a man asked Larisa in the kitchen how we’d come to know the Father that way. He’d never heard anyone speak about God’s love like that before.",
+        "“There’s nothing special about us,” Larisa told him. “We just want to know Jesus more.” She encouraged him to open his Bible, seek God for himself, and ask the Holy Spirit to show him what the Father is like.",
+        "Another young man asked Matei to pray with him. Afterward, he said it felt as though a burden had been lifted. During our evenings of prayer, the Holy Spirit also gave us words of encouragement and prophetic words. The men told us how closely those words spoke to what they were going through."
       ]
     },
     {
-      "heading": "Discipleship in everyday life",
       "paragraphs": [
-        "Every morning began with breakfast together at eight o'clock, followed by Bible study.",
-        "On several occasions, we had the opportunity to lead these studies, speaking about the love of God and how His character is revealed throughout Scripture.",
-        "We explored different passages from the Old Testament, discovering how even some of God's most misunderstood actions reveal His loving nature.",
-        "We wanted the men to understand that the Father is not distant or reluctant to love them.",
-        "Jesus is the perfect revelation of the Father's heart.",
-        "We also spoke about prayer, intimacy with God and how to cultivate an awareness of His presence in everyday life.",
-        "After Bible study, we would get to work around the farm.",
-        "Some days we gathered autumn leaves, installed an owl house in a tree or assembled a lawn tractor together.",
-        "On another occasion, we went into a forest five kilometers away to collect natural decorations for Christmas.",
-        "There were creative workshops, woodworking and even afternoons spent baking cookies to give away.",
-        "We shared our meals, worked side by side and spent some of our evenings worshipping and praying together.",
-        "The seemingly ordinary moments often became opportunities for meaningful conversations.",
-        "Discipleship does not happen exclusively behind a pulpit or inside a classroom.",
-        "Sometimes, it happens around a kitchen table, while assembling a lawn tractor or simply taking the time to listen to someone."
-      ]
+        "The farm felt like a family. The leaders treated the men as friends. One of the leaders had gone through the program himself. Now he helps people facing some of the same struggles. He received grace, and he helps others discover that same grace in Jesus.",
+        "Matei was reminded that God looks at the heart. Larisa was reminded how precious each person is to Jesus. Others might see the addiction or the mistakes first. Jesus sees the person. No one’s past puts them beyond his reach.",
+        "We learned something practical, too. The men don’t use personal phones or computers during the program. When we started putting our own phones away more often, we found more time to talk, pray, and be present with each other."
+      ],
+      "heading": "What we took home"
     },
     {
-      "heading": "Encountering the Father's love",
       "paragraphs": [
-        "Before ministering to the men, we asked the Lord how He wanted us to serve them.",
-        "Both of us felt that the Holy Spirit was leading us to invest especially in personal, one-to-one conversations.",
-        "Throughout our time there, we witnessed some beautiful moments.",
-        "After one of our Bible studies about the love of God, Matei asked the men who among them wanted to experience the Father's love.",
-        "Most of them responded.",
-        "As Matei prayed with each of them individually, we witnessed how deeply they were touched by the Holy Spirit.",
-        "There were tears, embraces and moments of genuine tenderness as we experienced the love of God together.",
-        "The Father's love is not merely a theological concept to be understood, but a reality we are invited to experience personally.",
-        "On another occasion, while Larisa was helping in the kitchen, one of the men approached her with a question.",
-        "He wanted to understand how we had come to know the Father's heart so clearly, because he had never heard anyone speak about God's love in quite that way before.",
-        "Larisa explained that there was nothing special about us. We simply have a hunger to know Jesus more.",
-        "She encouraged him to open his Bible, seek the Lord personally and allow the Holy Spirit to reveal the Father to him through His Word.",
-        "This was at the heart of everything we wanted to communicate during our time there.",
-        "We can encourage people, pray with them and point them toward Jesus, but we cannot know Him on their behalf.",
-        "Each of us is invited to discover the Father personally through His Word and by His Spirit.",
-        "Another young man approached Matei and asked for prayer concerning some things he was struggling with.",
-        "After praying together, he described feeling as though a burden had been lifted from him. He spoke of feeling lighter and filled with life and light.",
-        "During our worship and prayer evenings, the Holy Spirit also gave us words of encouragement and prophetic words for the men.",
-        "Seeing how deeply they were touched, and hearing them confirm what was being spoken into their lives, reminded us once again of how intimately the Father knows each of His children.",
-        "He knows their stories, their struggles and the deepest places of their hearts."
-      ]
-    },
-    {
-      "heading": "A family, not merely a program",
-      "paragraphs": [
-        "Something that deeply impressed us was the heart of the team and volunteers serving at Teen Challenge.",
-        "Although there is leadership, structure and mutual respect, the leaders do not position themselves above the men.",
-        "Instead, they treat them as friends.",
-        "Whether it was sharing a meal, buying coffee for everyone, working together or simply giving someone a hug, their affection and empathy were evident in the smallest gestures.",
-        "It felt like a family.",
-        "One of the leaders had personally gone through the Teen Challenge program and had afterward decided to dedicate his life to serving others facing similar struggles.",
-        "What a beautiful picture of redemption.",
-        "Someone who has received grace is now dedicating his life to helping others discover that same grace in Christ.",
-        "This is what the Kingdom of God is about.",
-        "Jesus Himself came not to be served, but to serve, and it was beautiful to witness His heart reflected in the people working there."
-      ]
-    },
-    {
-      "heading": "What the Lord taught us",
-      "paragraphs": [
-        "Although we went to Teen Challenge to serve, the Lord also taught us so much through the people we met.",
-        "For Matei, it was a profound reminder that God does not look at people the way the world often does.",
-        "He looks at the heart.",
-        "Each of these men came with a different past, yet none of their stories was beyond God's ability to redeem.",
-        "Experiencing something of the depth of the Father's love for them was incredibly precious.",
-        "For Larisa, it was a reminder of the immense value every person carries in the eyes of Christ.",
-        "The world may look at someone and see their mistakes, addictions or circumstances, but Christ sees them differently.",
-        "Somewhere in the German countryside, on a little farm beside the Dutch border, there are men whose lives are immensely precious to God.",
-        "What is happening there may go unnoticed by much of the world, but it carries eternal significance.",
-        "The seeds of the Word being planted, the lives being transformed and the personal relationships with Jesus being cultivated are treasures of eternal value.",
-        "There was also a surprisingly practical lesson for both of us.",
-        "The men do not have access to personal phones or computers during their time in the program.",
-        "Seeing how they lived challenged us to reconsider how much of our own time we spend on our phones.",
-        "As we intentionally began putting our phones aside, we discovered how much more time there seemed to be in a day.",
-        "More time for conversations, relationships, prayer and simply being present.",
-        "There is so much life beyond our screens."
-      ]
-    },
-    {
-      "heading": "The privilege of serving together",
-      "paragraphs": [
-        "We would also love to thank everyone who has chosen to partner with us in the vision the Lord has placed on our hearts.",
-        "Through your prayers, generosity and encouragement, you have made it possible for us to spend these two weeks serving and investing in the lives of these men.",
-        "Through your partnership, you are helping us reach people with the life-transforming message of the Gospel.",
-        "You are part of what Jesus is doing in their lives, and we are deeply grateful that we get to serve His Kingdom together.",
-        "Thank you for walking alongside us."
-      ]
-    },
-    {
-      "heading": "No one is beyond His redeeming love",
-      "paragraphs": [
-        "If there is one truth we would love for you to take away from our time at Teen Challenge, it is that no person's past places them beyond the reach of Jesus Christ.",
-        "God does not define people by their outward appearance, their achievements or their failures.",
-        "He looks at the heart.",
-        "“People look at the outward appearance, but the LORD looks at the heart.” — 1 Samuel 16:7",
-        "Regardless of where someone comes from, what they have done or what they have struggled with, the invitation of the Gospel remains open to them.",
-        "“Everyone who calls on the name of the Lord will be saved.” — Romans 10:13",
-        "What a privilege it is to carry this message.",
-        "And what a beautiful Savior we have.",
+        "Your prayers, generosity, and encouragement made it possible for us to spend those two weeks with the men. You’re partners in what God has put on our hearts, and you share in what Jesus is doing there.",
+        "“Everyone who calls on the name of the Lord will be saved.” (Romans 10:13)",
         "All glory belongs to Jesus.",
-        "With love,",
+        "With love,  ",
         "Matei & Larisa"
-      ]
+      ],
+      "heading": "Thank you for serving with us",
+      "image": "/images/journal/teen-challenge/christmas.webp",
+      "imageAlt": "A group standing in front of a Christmas tree"
     }
   ]
-}, author }, {
+}, author }, partnership, {
     slug,
     author,
     title: "Why we’re keeping a journal",
@@ -203,13 +188,13 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   "slug": "beyond-the-past-redeemed-by-love",
   "dateISO": "2026-12-06",
   "readingMinutes": 8,
-  "cover": "/images/journal/why-we-keep-a-journal.webp",
-  "coverPosition": "center 29%",
+  "cover": "/images/journal/teen-challenge/cover.webp",
+  "coverPosition": "center 66%",
   "title": "Dincolo de trecut, răscumpărați prin dragoste: O experiență la Teen Challenge",
   "excerpt": "Două săptămâni la o fermă lângă granița cu Olanda, descoperind dragostea răscumpărătoare a Tatălui prin ucenicizarea de zi cu zi.",
   "category": "Slujire",
   "date": "6 decembrie 2026",
-  "coverAlt": "Matei și Larisa Bumb la plimbare cu o alpaca, pe o alee mărginită de copaci",
+  "coverAlt": "Un grup stă împreună lângă un canal",
   "body": [
     {
       "paragraphs": [
@@ -253,12 +238,24 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Am explorat diferite pasaje din Vechiul Testament, descoperind cum chiar și unele dintre acțiunile Lui cel mai greu de înțeles ne arată natura Sa iubitoare.",
         "Ne doream ca băieții să înțeleagă că Tatăl nu este distant și nici nu ezită să-i iubească.",
         "Isus este revelația desăvârșită a inimii Tatălui.",
-        "Am vorbit și despre rugăciune, intimitatea cu Dumnezeu și despre cum putem cultiva conștientizarea prezenței Sale în viața de zi cu zi.",
+        "Am vorbit și despre rugăciune, intimitatea cu Dumnezeu și despre cum putem cultiva conștientizarea prezenței Sale în viața de zi cu zi."
+      ],
+      "image": "/images/journal/teen-challenge/board.webp",
+      "imageAlt": "O persoană scrie pe o planșă cu titlul Freiheit, cuvântul german pentru libertate"
+    },
+    {
+      "paragraphs": [
         "După studiul biblic, mergeam să lucrăm la fermă.",
         "În unele zile adunam frunzele de toamnă, montam o căsuță pentru bufnițe într-un copac sau asamblam împreună un tractor de tuns iarba.",
         "Într-o altă zi am mers într-o pădure aflată la cinci kilometri distanță, pentru a aduna decorațiuni naturale de Crăciun.",
         "Am avut ateliere creative, am lucrat cu lemnul și am petrecut timp pregătind biscuiți pe care să-i dăruim.",
-        "Mâncam împreună, lucram cot la cot, iar unele seri le petreceam în închinare și rugăciune.",
+        "Mâncam împreună, lucram cot la cot, iar unele seri le petreceam în închinare și rugăciune."
+      ],
+      "image": "/images/journal/teen-challenge/workshop-solo.webp",
+      "imageAlt": "Un bărbat în geacă deschisă la culoare lucrează la un banc din atelier"
+    },
+    {
+      "paragraphs": [
         "Momentele aparent obișnuite deveneau adesea ocazii pentru conversații pline de însemnătate.",
         "Ucenicizarea nu are loc doar în spatele unui amvon sau într-o sală de curs.",
         "Uneori se întâmplă în jurul unei mese, în timp ce asamblezi un tractor de tuns iarba sau pur și simplu îți faci timp să asculți pe cineva."
@@ -273,7 +270,13 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "După unul dintre studiile biblice despre dragostea lui Dumnezeu, Matei i-a întrebat pe băieți cine își dorește să experimenteze dragostea Tatălui.",
         "Majoritatea au răspuns afirmativ.",
         "În timp ce Matei se ruga individual pentru fiecare dintre ei, am văzut cât de profund au fost atinși de Duhul Sfânt.",
-        "Au fost lacrimi, îmbrățișări și momente de tandrețe sinceră, în timp ce experimentam împreună dragostea lui Dumnezeu.",
+        "Au fost lacrimi, îmbrățișări și momente de tandrețe sinceră, în timp ce experimentam împreună dragostea lui Dumnezeu."
+      ],
+      "image": "/images/journal/teen-challenge/hug.webp",
+      "imageAlt": "Două persoane se îmbrățișează"
+    },
+    {
+      "paragraphs": [
         "Dragostea Tatălui nu este doar un concept teologic de înțeles, ci o realitate pe care suntem invitați să o experimentăm personal.",
         "Cu altă ocazie, în timp ce Larisa ajuta în bucătărie, unul dintre băieți a venit la ea cu o întrebare.",
         "Voia să înțeleagă cum am ajuns să cunoaștem atât de clar inima Tatălui, pentru că nu mai auzise pe nimeni vorbind astfel despre dragostea lui Dumnezeu.",
@@ -349,10 +352,12 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Toată gloria Îi aparține lui Isus.",
         "Cu drag,",
         "Matei și Larisa"
-      ]
+      ],
+      "image": "/images/journal/teen-challenge/christmas.webp",
+      "imageAlt": "Un grup stă în fața unui brad de Crăciun"
     }
   ]
-}, author }, {
+}, author }, partnershipRo, {
     slug,
     author,
     title: "De ce am început acest jurnal",

@@ -46,11 +46,11 @@ export function JournalShareBar({ url, title, locale }: { url: string; title: st
   return (
     <div className={styles.share} aria-label={labels.share} role="group">
       <span className={styles.kicker}>{labels.share}</span>
-      <button type="button" onClick={copyLink}>
-        <Share2 size={15} aria-hidden="true" /> {labels.copy}
+      <button type="button" onClick={copyLink} aria-label={labels.copy} title={labels.copy}>
+        <Share2 size={15} aria-hidden="true" /> <span className={styles.shareLabel}>{labels.copy}</span>
       </button>
-      <button type="button" onClick={shareOnFacebook} aria-label={labels.facebook}>Facebook</button>
-      <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${url}`)}`} target="_blank" rel="noopener noreferrer" aria-label={labels.whatsapp}>WhatsApp</a>
+      <button type="button" onClick={shareOnFacebook} aria-label={labels.facebook} title={labels.facebook}><img className={styles.shareIcon} src="/images/social/facebook.svg" alt="" width={18} height={18} /><span className={styles.shareLabel}>Facebook</span></button>
+      <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${url}`)}`} target="_blank" rel="noopener noreferrer" aria-label={labels.whatsapp} title={labels.whatsapp}><img className={styles.shareIcon} src="/images/social/whatsapp.svg" alt="" width={18} height={18} /><span className={styles.shareLabel}>WhatsApp</span></a>
       <span role="status" className={styles.status}>{status === "copied" ? labels.copied : status === "manual" ? labels.manual : ""}</span>
       {status === "manual" && (
         <input

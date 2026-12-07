@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { BlogArticle } from "@/components/blog-article";
-import { getBlogPost, getBlogPosts } from "@/lib/blog";
+import { getBlogPost, getBlogPosts, partnershipSlug } from "@/lib/blog";
 import { journalArticleMetadata } from "@/lib/journal-metadata";
 
 const locale = "en";
@@ -24,5 +24,11 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Page({ params }: Props) {
-  return <BlogArticle post={await resolvePost(params)} locale={locale} />;
+  const post = await resolvePost(params);
+  const audioSrc = post.slug === "why-were-keeping-a-journal"
+    ? "/audio/why-were-keeping-a-journal-en-cedar.mp3"
+    : post.slug === partnershipSlug
+      ? "/audio/why-partners-not-donors-en-cedar.mp3?v=4"
+      : undefined;
+  return <BlogArticle post={post} locale={locale} audioSrc={audioSrc} />;
 }
