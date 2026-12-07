@@ -85,7 +85,7 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   en: [{ ...{
   "slug": "beyond-the-past-redeemed-by-love",
   "dateISO": "2026-12-06",
-  "readingMinutes": 3,
+  "readingMinutes": 4,
   "cover": "/images/journal/teen-challenge/cover.webp",
   "coverPosition": "center 66%",
   "title": "Redeemed by Love: Two Weeks at Teen Challenge",
@@ -97,13 +97,14 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     {
       "paragraphs": [
         "“Accepting Jesus is not the finish line. It’s the starting line.”",
-        "That’s what we told a young man one evening who hadn’t yet given his life to Jesus. We shared how Jesus had changed our lives. Whether we’re facing addiction, anxiety, depression, or the weight of our past, we don’t have to carry it alone. Jesus invites us to find rest in him and begin a new life with him."
+        "That’s what we told a young man one evening who hadn’t yet given his life to Jesus. We shared how Jesus had changed our lives. Whether we’re facing addiction, anxiety, depression, or the weight of our past, we don’t have to carry it alone. Jesus invites us to find rest in him and begin a new life with him.",
+        "We wanted him to know that we were made for fellowship with God. The Gospel isn’t just about leaving an old life behind; it’s about discovering what life with Jesus can be."
       ]
     },
     {
       "paragraphs": [
         "As a teenager, Larisa read Run Baby Run by Nicky Cruz. His story gave her a desire to help people struggling with addiction.",
-        "During our last semester in Frankfurt, she asked Teen Challenge if she could volunteer. At first, there wasn’t an opening. But not long after, the team invited both of us to serve on their farm near the Dutch border. We prayed about it and both felt God was leading us there."
+        "During our last semester in Frankfurt, Larisa asked Teen Challenge if she could volunteer nearby. At first, there wasn’t an opening. But not long after, the team got back in touch. They felt the Holy Spirit was leading them to invite both of us to serve at their farm near the Dutch border. We prayed about it and both felt God was leading us there."
       ],
       "heading": "How we ended up on the farm",
       "image": "/images/journal/teen-challenge/farm-selfie.webp",
@@ -111,7 +112,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     },
     {
       "paragraphs": [
-        "There were horses, chickens, and pigs on the farm. Every morning started with breakfast at eight, followed by Bible study. When we led the studies, we talked about the Father’s love and how it shows up even in Old Testament stories that are easy to misunderstand. We also talked about prayer and how to notice God’s presence in everyday life."
+        "There were horses, chickens, and pigs on the farm. Every morning started with breakfast at eight, followed by Bible study. When we led the studies, we talked about the Father’s love and how it shows up even in Old Testament stories that are easy to misunderstand. We also talked about prayer and how to notice God’s presence in everyday life.",
+        "We wanted the men to know that the Father isn’t distant or reluctant to love them. If you want to know what his heart is like, look at Jesus."
       ],
       "heading": "Following Jesus in everyday life",
       "image": "/images/journal/teen-challenge/board.webp",
@@ -119,14 +121,16 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     },
     {
       "paragraphs": [
-        "Afterward, we worked alongside the men. We raked leaves, put up an owl box, assembled a lawn tractor, and gathered natural Christmas decorations in the woods. We worked with wood, baked cookies to give away, and spent some evenings worshipping and praying together."
+        "Afterward, we worked alongside the men. We raked leaves, put up an owl box, assembled a lawn tractor, and gathered natural Christmas decorations in the woods. We worked with wood, baked cookies to give away.",
+        "We ate together and worked side by side. On some evenings, we ended the day singing and praying together."
       ],
       "image": "/images/journal/teen-challenge/workshop-solo.webp",
       "imageAlt": "A man in a light jacket and cap working at a bench in the farm workshop"
     },
     {
       "paragraphs": [
-        "The men didn’t just want to know about Jesus. They wanted to know him personally. Some of our best conversations happened not during Bible study, but in the kitchen or while we worked."
+        "The men didn’t just want to know about Jesus. They wanted to know him personally. Some of our best conversations happened not during Bible study, but in the kitchen or while we worked.",
+        "It reminded us that discipleship doesn’t always look like a lesson. Sometimes it looks like putting a lawn tractor together or stopping long enough to really listen to someone."
       ]
     },
     {
@@ -142,20 +146,25 @@ const posts: Record<JournalLocale, BlogPost[]> = {
       "paragraphs": [
         "Later, a man asked Larisa in the kitchen how we’d come to know the Father that way. He’d never heard anyone speak about God’s love like that before.",
         "“There’s nothing special about us,” Larisa told him. “We just want to know Jesus more.” She encouraged him to open his Bible, seek God for himself, and ask the Holy Spirit to show him what the Father is like.",
-        "Another young man asked Matei to pray with him. Afterward, he said it felt as though a burden had been lifted. During our evenings of prayer, the Holy Spirit also gave us words of encouragement and prophetic words. The men told us how closely those words spoke to what they were going through."
+        "Another young man asked Matei to pray with him. Afterward, he said it felt as though a burden had been lifted. He said he felt lighter and full of life and light.",
+        "During our evenings of worship and prayer, the Holy Spirit also gave us words of encouragement and prophetic words. The men told us how closely those words spoke to what they were going through. It reminded us how well the Father knows each of his children, even the parts of their stories no one else sees."
       ]
     },
     {
       "paragraphs": [
-        "The farm felt like a family. The leaders treated the men as friends. One of the leaders had gone through the program himself. Now he helps people facing some of the same struggles. He received grace, and he helps others discover that same grace in Jesus.",
+        "The farm felt like a family. There was structure and mutual respect, but the leaders didn’t place themselves above the men. They ate and worked alongside them, bought coffee for everyone, and made time for a hug. One leader had gone through the program himself. Now he helps people facing some of the same struggles. He received grace, and he helps others discover that same grace in Jesus.",
+        "Jesus came not to be served, but to serve. We saw what that looks like in the way the team treated people when no one was watching.",
         "Matei was reminded that God looks at the heart. Larisa was reminded how precious each person is to Jesus. Others might see the addiction or the mistakes first. Jesus sees the person. No one’s past puts them beyond his reach.",
-        "We learned something practical, too. The men don’t use personal phones or computers during the program. When we started putting our own phones away more often, we found more time to talk, pray, and be present with each other."
+        "“People look at the outward appearance, but the LORD looks at the heart.” (1 Samuel 16:7)",
+        "We learned something practical, too. The men don’t use personal phones or computers during the program. When we started putting our own phones away more often, we found more time to talk, pray, and be present with each other.",
+        "It’s easy to miss how much room there is in a day for a real conversation until you put the screen down."
       ],
       "heading": "What we took home"
     },
     {
       "paragraphs": [
         "Your prayers, generosity, and encouragement made it possible for us to spend those two weeks with the men. You’re partners in what God has put on our hearts, and you share in what Jesus is doing there.",
+        "Your partnership helps more people hear the Gospel, and we’re grateful we get to serve Jesus together. Thank you for walking alongside us.",
         "“Everyone who calls on the name of the Lord will be saved.” (Romans 10:13)",
         "All glory belongs to Jesus.",
         "With love,  ",
@@ -189,10 +198,10 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   ro: [{ ...{
   "slug": "beyond-the-past-redeemed-by-love",
   "dateISO": "2026-12-06",
-  "readingMinutes": 8,
+  "readingMinutes": 4,
   "cover": "/images/journal/teen-challenge/cover.webp",
   "coverPosition": "center 66%",
-  "title": "Dincolo de trecut, răscumpărați prin dragoste: O experiență la Teen Challenge",
+  "title": "Răscumpărați prin dragoste: Două săptămâni la Teen Challenge",
   "excerpt": "Două săptămâni la o fermă lângă granița cu Olanda, descoperind dragostea răscumpărătoare a Tatălui prin ucenicizarea de zi cu zi.",
   "category": "Slujire",
   "date": "6 decembrie 2026",
@@ -200,163 +209,81 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   "body": [
     {
       "paragraphs": [
-        "„A-L primi pe Isus nu înseamnă a trece linia de sosire, ci linia de start.”",
-        "Acestea au fost câteva dintre cuvintele pe care le-am împărtășit într-o seară cu un tânăr de la Teen Challenge care încă nu își predase viața lui Hristos.",
-        "În timp ce îi povesteam mărturiile noastre și felul în care Evanghelia ne-a transformat viețile, ne doream să înțeleagă că am fost creați pentru părtășie cu Dumnezeu.",
-        "Nu am fost creați să purtăm singuri poverile vieții. Fie că este vorba despre dependență, depresie, anxietate sau povara trecutului nostru, Isus ne invită să venim la El și să găsim odihnă.",
-        "Evanghelia nu este doar o invitație de a lăsa în urmă viața veche, ci de a descoperi o viață cu totul nouă în Hristos.",
-        "Pe parcursul celor două săptămâni petrecute la Teen Challenge, acest adevăr a devenit tot mai prețios pentru noi."
+        "„A-L primi pe Isus nu e linia de sosire. E linia de start.”",
+        "Asta i-am spus într-o seară unui tânăr care încă nu își încredințase viața lui Isus. I-am povestit cum ne-a schimbat Isus viața. Fie că ne luptăm cu dependența, anxietatea, depresia sau povara trecutului, nu trebuie să le ducem singuri. Isus ne cheamă să găsim odihnă în El și să începem o viață nouă cu El.",
+        "Am vrut să știe că am fost creați să trăim aproape de Dumnezeu. Evanghelia nu înseamnă doar să lăsăm în urmă viața veche, ci să descoperim cum arată viața cu Isus."
       ]
     },
     {
-      "heading": "O dorință sădită cu ani în urmă",
       "paragraphs": [
-        "Încă din copilărie, una dintre cărțile preferate ale Larisei a fost Run Baby Run, scrisă de Nicky Cruz.",
-        "Mărturia lui despre o viață transformată de Isus a inspirat-o și a sădit în inima ei dorința de a sluji oamenilor care se confruntă cu dependențe.",
-        "În ultimul nostru semestru de școală la Frankfurt, Larisa a contactat Teen Challenge pentru a afla dacă existau posibilități de voluntariat în oraș. La început, nu erau locuri disponibile.",
-        "Însă, la scurt timp, au contactat-o din nou, spunându-i că au simțit că Duhul Sfânt îi îndeamnă să ne invite pe amândoi să slujim la centrul lor din apropierea graniței cu Olanda.",
-        "Am adus această invitație înaintea Domnului în rugăciune și amândoi am simțit că El ne călăuzea într-acolo.",
-        "Și astfel am plecat."
+        "În adolescență, Larisa a citit Run Baby Run, de Nicky Cruz. Povestea lui i-a trezit dorința de a-i ajuta pe cei care se luptă cu dependența.",
+        "În ultimul nostru semestru la Frankfurt, Larisa a întrebat la Teen Challenge dacă putea să ajute ca voluntar în zonă. La început nu era niciun loc disponibil. Dar echipa a revenit curând. Au simțit că Duhul Sfânt îi îndemna să ne invite pe amândoi să slujim la ferma lor, lângă granița cu Olanda. Ne-am rugat și amândoi am simțit că Dumnezeu ne călăuzea acolo."
       ],
+      "heading": "Cum am ajuns la fermă",
       "image": "/images/journal/teen-challenge/farm-selfie.webp",
       "imageAlt": "Trei persoane zâmbesc într-un selfie în fața unei clădiri de cărămidă de la fermă"
     },
     {
-      "heading": "O mică fermă lângă granița cu Olanda",
       "paragraphs": [
-        "Despărțit de Olanda doar printr-un câmp deschis, centrul Teen Challenge se află la o fermă tradițională frumoasă din zona rurală a Germaniei.",
-        "Acolo sunt cai, găini, porci, grădini și ateliere, iar treabă se găsește mereu.",
-        "Dar dincolo de frumusețea și simplitatea locului se petrece ceva mult mai prețios.",
-        "Vieți sunt reconstruite, inimi descoperă dragostea Tatălui, iar bărbați cu trecuturi foarte diferite învață ce înseamnă să umble cu Isus.",
-        "Unul dintre primele lucruri care ne-au uimit a fost foamea lor după Hristos.",
-        "Își doreau cu adevărat să-L cunoască personal, nu doar să știe lucruri despre El.",
-        "Dorința lor de a se schimba, de a învăța și de a găsi libertate de lucrurile care îi ținuseră captivi ne-a atins profund.",
-        "Ce privilegiu să putem împărtăși o mică parte din călătoria lor cu Isus."
-      ]
-    },
-    {
-      "heading": "Ucenicizarea în viața de zi cu zi",
-      "paragraphs": [
-        "Fiecare dimineață începea cu micul dejun împreună, la ora opt, urmat de studiul biblic.",
-        "De câteva ori am avut ocazia să conducem aceste studii, vorbind despre dragostea lui Dumnezeu și despre felul în care caracterul Lui este descoperit în întreaga Scriptură.",
-        "Am explorat diferite pasaje din Vechiul Testament, descoperind cum chiar și unele dintre acțiunile Lui cel mai greu de înțeles ne arată natura Sa iubitoare.",
-        "Ne doream ca băieții să înțeleagă că Tatăl nu este distant și nici nu ezită să-i iubească.",
-        "Isus este revelația desăvârșită a inimii Tatălui.",
-        "Am vorbit și despre rugăciune, intimitatea cu Dumnezeu și despre cum putem cultiva conștientizarea prezenței Sale în viața de zi cu zi."
+        "La fermă erau cai, găini și porci. În fiecare dimineață luam micul dejun împreună la opt, apoi studiam Biblia. Când am condus noi studiul, am vorbit despre dragostea Tatălui și despre cum o putem vedea chiar și în întâmplări din Vechiul Testament pe care le înțelegem ușor greșit. Am vorbit și despre rugăciune și despre cum putem recunoaște prezența lui Dumnezeu în viața de zi cu zi.",
+        "Am vrut să înțeleagă că Tatăl nu e departe și că nu ezită să-i iubească. Dacă vrem să vedem cum este inima Lui, e de ajuns să ne uităm la Isus."
       ],
+      "heading": "Ucenicizarea în viața de zi cu zi",
       "image": "/images/journal/teen-challenge/board.webp",
       "imageAlt": "O persoană scrie pe o planșă cu titlul Freiheit, cuvântul german pentru libertate"
     },
     {
       "paragraphs": [
-        "După studiul biblic, mergeam să lucrăm la fermă.",
-        "În unele zile adunam frunzele de toamnă, montam o căsuță pentru bufnițe într-un copac sau asamblam împreună un tractor de tuns iarba.",
-        "Într-o altă zi am mers într-o pădure aflată la cinci kilometri distanță, pentru a aduna decorațiuni naturale de Crăciun.",
-        "Am avut ateliere creative, am lucrat cu lemnul și am petrecut timp pregătind biscuiți pe care să-i dăruim.",
-        "Mâncam împreună, lucram cot la cot, iar unele seri le petreceam în închinare și rugăciune."
+        "Apoi lucram cot la cot cu băieții. Am strâns frunze, am montat o căsuță pentru bufnițe, am asamblat un tractor de tuns iarba și am adunat din pădure decorațiuni naturale pentru Crăciun. Am lucrat cu lemnul și am făcut biscuiți pe care să-i dăruim.",
+        "Mâncam și lucram împreună, iar unele seri le încheiam cântând și rugându-ne."
       ],
       "image": "/images/journal/teen-challenge/workshop-solo.webp",
       "imageAlt": "Un bărbat în geacă deschisă la culoare lucrează la un banc din atelier"
     },
     {
       "paragraphs": [
-        "Momentele aparent obișnuite deveneau adesea ocazii pentru conversații pline de însemnătate.",
-        "Ucenicizarea nu are loc doar în spatele unui amvon sau într-o sală de curs.",
-        "Uneori se întâmplă în jurul unei mese, în timp ce asamblezi un tractor de tuns iarba sau pur și simplu îți faci timp să asculți pe cineva."
+        "Băieții nu voiau doar să afle lucruri despre Isus. Voiau să-L cunoască personal. Unele dintre cele mai frumoase conversații nu au avut loc la studiul biblic, ci în bucătărie sau în timp ce lucram.",
+        "Asta ne-a amintit că ucenicizarea nu arată întotdeauna ca o lecție. Uneori se întâmplă când asamblezi un tractor împreună sau când îți faci timp să asculți cu adevărat pe cineva."
       ]
     },
     {
-      "heading": "Întâlnirea cu dragostea Tatălui",
       "paragraphs": [
-        "Înainte de a le sluji băieților, L-am întrebat pe Domnul cum Își dorea să o facem.",
-        "Amândoi am simțit că Duhul Sfânt ne călăuzea să investim în mod special în conversații personale, unu la unu.",
-        "Pe parcursul timpului petrecut acolo, am fost martori la câteva momente frumoase.",
-        "După unul dintre studiile biblice despre dragostea lui Dumnezeu, Matei i-a întrebat pe băieți cine își dorește să experimenteze dragostea Tatălui.",
-        "Majoritatea au răspuns afirmativ.",
-        "În timp ce Matei se ruga individual pentru fiecare dintre ei, am văzut cât de profund au fost atinși de Duhul Sfânt.",
-        "Au fost lacrimi, îmbrățișări și momente de tandrețe sinceră, în timp ce experimentam împreună dragostea lui Dumnezeu."
+        "Când L-am întrebat pe Dumnezeu cum să le slujim, amândoi am simțit că Duhul Sfânt ne călăuzea spre conversații de la om la om.",
+        "După un studiu biblic, Matei i-a întrebat cine și-ar dori să simtă personal dragostea Tatălui. Cei mai mulți au spus că da, iar el s-a rugat cu fiecare în parte. Unii au plâns. Ne-am îmbrățișat și am văzut cât de mult i-a atins dragostea lui Dumnezeu."
       ],
+      "heading": "Cum am trăit dragostea Tatălui",
       "image": "/images/journal/teen-challenge/hug.webp",
       "imageAlt": "Două persoane se îmbrățișează"
     },
     {
       "paragraphs": [
-        "Dragostea Tatălui nu este doar un concept teologic de înțeles, ci o realitate pe care suntem invitați să o experimentăm personal.",
-        "Cu altă ocazie, în timp ce Larisa ajuta în bucătărie, unul dintre băieți a venit la ea cu o întrebare.",
-        "Voia să înțeleagă cum am ajuns să cunoaștem atât de clar inima Tatălui, pentru că nu mai auzise pe nimeni vorbind astfel despre dragostea lui Dumnezeu.",
-        "Larisa i-a explicat că nu este nimic special la noi. Pur și simplu avem o foame de a-L cunoaște mai mult pe Isus.",
-        "L-a încurajat să deschidă Biblia, să-L caute personal pe Domnul și să-I permită Duhului Sfânt să i-L descopere pe Tatăl prin Cuvântul Său.",
-        "Acesta era mesajul central al lucrurilor pe care ne doream să le comunicăm în timpul petrecut acolo.",
-        "Putem să-i încurajăm pe oameni, să ne rugăm cu ei și să le îndreptăm privirea spre Isus, dar nu-L putem cunoaște în locul lor.",
-        "Fiecare dintre noi este invitat să-L descopere personal pe Tatăl, prin Cuvântul Său și prin Duhul Său.",
-        "Un alt tânăr a venit la Matei și i-a cerut să se roage împreună cu el pentru câteva lucruri cu care se confrunta.",
-        "După ce s-au rugat împreună, el a spus că se simțea de parcă i-ar fi fost luată o povară. A descris o stare de ușurare, de viață și de lumină.",
-        "În serile de închinare și rugăciune, Duhul Sfânt ne-a dat și cuvinte de încurajare și cuvinte profetice pentru băieți.",
-        "Văzând cât de profund erau atinși și auzindu-i confirmând lucrurile rostite în viețile lor, ne-am amintit din nou cât de bine îi cunoaște Tatăl pe fiecare dintre copiii Săi.",
-        "El le cunoaște poveștile, luptele și cele mai adânci locuri ale inimilor lor."
+        "Mai târziu, în bucătărie, unul dintre băieți a întrebat-o pe Larisa cum am ajuns să-L cunoaștem așa pe Tatăl. Nu mai auzise pe nimeni vorbind așa despre dragostea lui Dumnezeu.",
+        "„Nu e nimic special la noi”, i-a spus Larisa. „Pur și simplu vrem să-L cunoaștem mai mult pe Isus.” L-a încurajat să deschidă Biblia, să-L caute personal pe Dumnezeu și să-I ceară Duhului Sfânt să-i arate cum este Tatăl.",
+        "Un alt tânăr l-a rugat pe Matei să se roage cu el. După rugăciune, a spus că era ca și cum i s-ar fi luat o povară. Se simțea mai ușor, plin de viață și de lumină.",
+        "În serile de închinare și rugăciune, Duhul Sfânt ne-a dat și cuvinte de încurajare și cuvinte profetice. Băieții ne-au spus cât de bine se potriveau cu lucrurile prin care treceau. Ne-a amintit cât de bine Își cunoaște Tatăl fiecare copil, chiar și acele părți din poveste pe care nu le vede nimeni."
       ]
     },
     {
-      "heading": "O familie, nu doar un program",
       "paragraphs": [
-        "Un lucru care ne-a impresionat profund a fost inima echipei și a voluntarilor care slujesc la Teen Challenge.",
-        "Deși există conducere, structură și respect reciproc, liderii nu se așază mai presus de băieți.",
-        "Dimpotrivă, îi tratează ca pe niște prieteni.",
-        "Fie că mâncau împreună, cumpărau cafea pentru toți, lucrau cot la cot sau pur și simplu ofereau o îmbrățișare, afecțiunea și empatia lor se vedeau în cele mai mici gesturi.",
-        "Ne-am simțit ca într-o familie.",
-        "Unul dintre lideri trecuse el însuși prin programul Teen Challenge și apoi hotărâse să-și dedice viața slujirii celor care se confruntă cu lupte asemănătoare.",
-        "Ce imagine frumoasă a răscumpărării.",
-        "Un om care a primit har își dedică acum viața pentru a-i ajuta pe alții să descopere același har în Hristos.",
-        "Despre asta este Împărăția lui Dumnezeu.",
-        "Isus Însuși nu a venit să fie slujit, ci să slujească, și a fost frumos să vedem inima Lui reflectată în oamenii care lucrează acolo."
-      ]
+        "La fermă ne-am simțit ca într-o familie. Era ordine și respect, dar liderii nu se puneau mai presus de băieți. Mâncau și lucrau cu ei, luau cafea pentru toți și își făceau timp pentru o îmbrățișare. Unul dintre lideri trecuse și el prin program. Acum îi ajută pe cei care duc lupte asemănătoare. A primit har și îi ajută pe alții să descopere același har în Isus.",
+        "Isus n-a venit ca să fie slujit, ci ca să slujească. Am văzut ce înseamnă asta în felul în care echipa se purta cu oamenii chiar și atunci când nu-i privea nimeni.",
+        "Matei și-a amintit din nou că Dumnezeu Se uită la inimă. Larisa a văzut din nou cât de prețios este fiecare om pentru Isus. Alții văd poate mai întâi dependența sau greșelile. Isus îl vede pe om. Nicio poveste nu e atât de grea încât Isus să nu poată ajunge la acel om.",
+        "„Omul se uită la ceea ce izbește ochii, dar Domnul Se uită la inimă.” (1 Samuel 16:7)",
+        "Am învățat și ceva practic. În timpul programului, băieții nu folosesc telefoane sau calculatoare personale. Când am început să lăsăm și noi telefoanele deoparte mai des, am găsit mai mult timp să vorbim, să ne rugăm și să fim prezenți unii pentru alții.",
+        "Abia după ce lași telefonul deoparte îți dai seama cât timp ai într-o zi pentru o conversație adevărată."
+      ],
+      "heading": "Cu ce am plecat de acolo"
     },
     {
-      "heading": "Ce ne-a învățat Domnul",
       "paragraphs": [
-        "Deși am mers la Teen Challenge să slujim, Domnul ne-a învățat și pe noi atât de multe prin oamenii pe care i-am întâlnit.",
-        "Pentru Matei, a fost o amintire profundă a faptului că Dumnezeu nu privește oamenii așa cum îi privește adesea lumea.",
-        "El Se uită la inimă.",
-        "Fiecare dintre acești băieți avea un trecut diferit, dar niciuna dintre poveștile lor nu era dincolo de puterea răscumpărătoare a lui Dumnezeu.",
-        "Să experimentăm ceva din profunzimea dragostei Tatălui pentru ei a fost nespus de prețios.",
-        "Pentru Larisa, a fost o amintire a valorii imense pe care fiecare om o are în ochii lui Hristos.",
-        "Lumea poate privi un om și îi poate vedea greșelile, dependențele sau circumstanțele, dar Hristos îl privește diferit.",
-        "Undeva în zona rurală a Germaniei, la o mică fermă de lângă granița cu Olanda, sunt oameni ale căror vieți sunt nespus de prețioase pentru Dumnezeu.",
-        "Ceea ce se întâmplă acolo poate trece neobservat de o mare parte a lumii, dar are o însemnătate veșnică.",
-        "Semințele Cuvântului care sunt sădite, viețile transformate și relațiile personale cu Isus care cresc sunt comori de valoare veșnică.",
-        "Am avut și o lecție surprinzător de practică pentru amândoi.",
-        "Băieții nu au acces la telefoane sau calculatoare personale în timpul programului.",
-        "Văzând felul în care trăiesc, am fost provocați să ne gândim cât timp petrecem noi înșine pe telefoane.",
-        "Când am început să lăsăm intenționat telefoanele deoparte, am descoperit cât de mult timp părea să fie într-o zi.",
-        "Mai mult timp pentru conversații, relații, rugăciune și pentru a fi cu adevărat prezenți.",
-        "Există atât de multă viață dincolo de ecranele noastre."
-      ]
-    },
-    {
-      "heading": "Privilegiul de a sluji împreună",
-      "paragraphs": [
-        "Dorim să le mulțumim și tuturor celor care au ales să fie parteneri cu noi în viziunea pe care Domnul a pus-o în inimile noastre.",
-        "Prin rugăciunile, generozitatea și încurajările voastre, ați făcut posibil ca noi să petrecem aceste două săptămâni slujind și investind în viețile acestor băieți.",
-        "Prin parteneriatul vostru, ne ajutați să ajungem la oameni cu mesajul Evangheliei care transformă vieți.",
-        "Faceți parte din ceea ce Isus lucrează în viețile lor și suntem profund recunoscători că putem sluji Împărăției Sale împreună.",
-        "Vă mulțumim că umblați alături de noi."
-      ]
-    },
-    {
-      "heading": "Nimeni nu este dincolo de dragostea Lui răscumpărătoare",
-      "paragraphs": [
-        "Dacă ar fi un singur adevăr pe care ne-am dori să-l luați cu voi din experiența noastră la Teen Challenge, acesta ar fi că trecutul niciunui om nu îl așază dincolo de puterea lui Isus Hristos de a-l răscumpăra.",
-        "Dumnezeu nu definește oamenii prin înfățișarea lor, realizările sau eșecurile lor.",
-        "El Se uită la inimă.",
-        "„Omul se uită la ceea ce izbește ochii, dar Domnul Se uită la inimă.” — 1 Samuel 16:7",
-        "Indiferent de unde vine cineva, ce a făcut sau cu ce s-a confruntat, invitația Evangheliei rămâne deschisă.",
-        "„Oricine va chema Numele Domnului va fi mântuit.” — Romani 10:13",
-        "Ce privilegiu să purtăm acest mesaj.",
-        "Și ce Mântuitor minunat avem.",
-        "Toată gloria Îi aparține lui Isus.",
+        "Rugăciunile, generozitatea și încurajările voastre ne-au ajutat să petrecem aceste două săptămâni cu băieții. Sunteți parteneri în lucrarea pe care Dumnezeu ne-a pus-o pe inimă și luați parte la ceea ce face Isus acolo.",
+        "Datorită parteneriatului vostru, mai mulți oameni pot auzi Evanghelia. Suntem recunoscători că Îl putem sluji pe Isus împreună. Vă mulțumim că mergeți alături de noi.",
+        "„Oricine va chema Numele Domnului va fi mântuit.” (Romani 10:13)",
+        "Toată slava Îi aparține lui Isus.",
         "Cu drag,",
         "Matei și Larisa"
       ],
+      "heading": "Vă mulțumim că slujiți împreună cu noi",
       "image": "/images/journal/teen-challenge/christmas.webp",
       "imageAlt": "Un grup stă în fața unui brad de Crăciun"
     }
