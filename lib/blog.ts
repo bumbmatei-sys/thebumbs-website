@@ -105,7 +105,9 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "As a teenager, Larisa read Run Baby Run by Nicky Cruz. His story gave her a desire to help people struggling with addiction.",
         "During our last semester in Frankfurt, she asked Teen Challenge if she could volunteer. At first, there wasn’t an opening. But not long after, the team invited both of us to serve on their farm near the Dutch border. We prayed about it and both felt God was leading us there."
       ],
-      "heading": "How we ended up on the farm"
+      "heading": "How we ended up on the farm",
+      "image": "/images/journal/teen-challenge/farm-selfie.webp",
+      "imageAlt": "Three people smiling for a selfie outside a brick farm building"
     },
     {
       "paragraphs": [
@@ -215,7 +217,9 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Însă, la scurt timp, au contactat-o din nou, spunându-i că au simțit că Duhul Sfânt îi îndeamnă să ne invite pe amândoi să slujim la centrul lor din apropierea graniței cu Olanda.",
         "Am adus această invitație înaintea Domnului în rugăciune și amândoi am simțit că El ne călăuzea într-acolo.",
         "Și astfel am plecat."
-      ]
+      ],
+      "image": "/images/journal/teen-challenge/farm-selfie.webp",
+      "imageAlt": "Trei persoane zâmbesc într-un selfie în fața unei clădiri de cărămidă de la fermă"
     },
     {
       "heading": "O mică fermă lângă granița cu Olanda",
