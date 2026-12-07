@@ -25,10 +25,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Page({ params }: Props) {
   const post = await resolvePost(params);
-  const audioSrc = post.slug === "why-were-keeping-a-journal"
-    ? "/audio/why-were-keeping-a-journal-en-cedar.mp3"
-    : post.slug === partnershipSlug
-      ? "/audio/why-partners-not-donors-en-cedar.mp3?v=4"
-      : undefined;
+  const narration: Record<string, string | undefined> = {
+    "why-were-keeping-a-journal": "/audio/why-were-keeping-a-journal-en-cedar.mp3",
+    [partnershipSlug]: "/audio/why-partners-not-donors-en-cedar.mp3?v=4",
+    "beyond-the-past-redeemed-by-love": "/audio/teen-challenge-en-cedar.mp3",
+  };
+  const audioSrc = narration[post.slug];
   return <BlogArticle post={post} locale={locale} audioSrc={audioSrc} />;
 }

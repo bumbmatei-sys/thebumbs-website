@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { getBlogPost, journalPath, partnershipSlug, type BlogPost, type JournalLocale } from "@/lib/blog";
+import { getBlogPost, getBlogPosts, journalPath, partnershipSlug, type BlogPost, type JournalLocale } from "@/lib/blog";
 import { ListenBar } from "./listen-bar";
 import { JournalShareBar } from "./journal-share-bar";
 import styles from "./blog-article.module.css";
@@ -29,7 +29,9 @@ const copy = {
 export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost; locale?: JournalLocale; audioSrc?: string }) {
   const labels = copy[locale];
   const nextLocale = getBlogPost(partnershipSlug, locale) ? locale : "en";
-  const next = post.slug === partnershipSlug ? undefined : getBlogPost(partnershipSlug, nextLocale);
+  const next = (post.slug !== partnershipSlug ? getBlogPost(partnershipSlug, nextLocale) : undefined)
+    ?? getBlogPosts(locale).find((candidate) => candidate.slug !== post.slug);
+  const cardLocale = next?.slug === partnershipSlug ? nextLocale : locale;
   const index = journalPath(locale);
   const canonical = new URL(journalPath(locale, post.slug), "https://thebumbs.com").toString();
 
@@ -66,6 +68,13 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
               <section key={i}>
                 {section.heading && <h2>{section.heading}</h2>}
                 {section.paragraphs.map((paragraph, j) => {
+                  const partnerAnchor = locale === "ro" ? "parteneri în lucrarea pe care Dumnezeu ne-a pus-o pe inimă" : "partners in what God has put on our hearts";
+                  const partnerIndex = post.slug === "beyond-the-past-redeemed-by-love" && next
+                    ? paragraph.indexOf(partnerAnchor)
+                    : -1;
+                  if (partnerIndex !== -1 && next) {
+                    return <p key={j}>{paragraph.slice(0, partnerIndex)}<Link href={journalPath(nextLocale, next.slug)}>{partnerAnchor}</Link>{paragraph.slice(partnerIndex + partnerAnchor.length)}</p>;
+                  }
                   const links = i === 0 ? post.references?.find((reference) => reference.paragraph === j)?.links : undefined;
                   return <p key={j}>{paragraph}{links?.length ? <> ({links.map((link, index) => <Fragment key={link.label}>{index > 0 && "; "}<a href={link.href}>{link.label}</a></Fragment>)})</> : null}</p>;
                 })}
@@ -78,8 +87,14 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
           </div>
 
           {next && <nav className={styles.continueReading} aria-label={labels.continueReading}>
-            <p className={styles.kicker}>{labels.continueReading}</p>
-            <Link href={journalPath(nextLocale, next.slug)} hrefLang={nextLocale}><span lang={nextLocale}>{next.title}</span>{locale === "ro" && nextLocale === "en" && " (în engleză)"}</Link>
+            <Link href={journalPath(cardLocale, next.slug)} hrefLang={cardLocale} className={styles.readingCard}>
+              <img className={styles.readingThumb} src={next.cover} alt="" width={76} height={64} loading="lazy" decoding="async"
+                style={next.coverPosition ? { objectPosition: next.coverPosition } : undefined} />
+              <span className={styles.readingCopy}>
+                <span className={styles.readingTitle} lang={cardLocale}>{next.title}</span>
+                <span className={styles.readingLabel}>{labels.continueReading}{locale === "ro" && cardLocale === "en" && " (în engleză)"}</span>
+              </span>
+            </Link>
           </nav>}
 
           <div className={styles.articleEnd}>
