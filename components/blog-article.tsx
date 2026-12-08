@@ -79,7 +79,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
                   return <p key={j}>{paragraph}{links?.length ? <> ({links.map((link, index) => <Fragment key={link.label}>{index > 0 && "; "}<a href={link.href}>{link.label}</a></Fragment>)})</> : null}</p>;
                 })}
                 {section.image && (
-                  <figure><img src={section.image} alt={section.imageAlt ?? ""} loading="lazy" decoding="async" /></figure>
+                  <figure className={section.imagePortrait ? styles.portraitFigure : undefined}><img src={section.image} alt={section.imageAlt ?? ""} loading="lazy" decoding="async" /></figure>
                 )}
               </section>
             ))}

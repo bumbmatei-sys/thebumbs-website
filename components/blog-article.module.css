@@ -129,6 +129,11 @@
   margin: 1.6rem 0;
 }
 
+.prose .portraitFigure {
+  max-width: 25rem;
+  margin-inline: auto;
+}
+
 .prose figure img {
   display: block;
   width: 100%;
