@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { JournalNewsletterCard } from "./journal-newsletter-card";
 import { getBlogPost, getBlogPosts, journalPath, partnershipSlug, type BlogPost, type JournalLocale } from "@/lib/blog";
 import { ListenBar } from "./listen-bar";
 import { JournalShareBar } from "./journal-share-bar";
@@ -15,9 +15,9 @@ const copy = {
     aboutAuthor: "About the author",
     writtenBy: "Written by",
     continueReading: "Continue reading",
-    newsletter: "Get our next journal entry and occasional updates from wherever God leads us.",
-    subscribe: "Subscribe",
-    newsletterHref: "/#stay-connected",
+
+
+
   },
   ro: {
     journal: "Jurnal",
@@ -27,9 +27,9 @@ const copy = {
     aboutAuthor: "Despre autor",
     writtenBy: "Scris de",
     continueReading: "Continuă să citești",
-    newsletter: "Primește următorul articol din jurnal și, din când în când, vești de acolo unde ne călăuzește Dumnezeu.",
-    subscribe: "Abonează-te",
-    newsletterHref: "/ro#stay-connected",
+
+
+
   },
 } satisfies Record<JournalLocale, Record<string, string>>;
 
@@ -104,11 +104,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
             </Link>
           </nav>}
 
-          <aside className={styles.newsletterCard} aria-label={locale === "ro" ? "Abonare la newsletter" : "Newsletter signup"}>
-            <Mail className={styles.newsletterIcon} size={20} strokeWidth={1.7} aria-hidden="true" />
-            <p>{labels.newsletter}</p>
-            <Link href={labels.newsletterHref} className={styles.newsletterLink}>{labels.subscribe}</Link>
-          </aside>
+          <JournalNewsletterCard locale={locale} />
 
           <div className={styles.articleEnd}>
             <aside className={styles.author} aria-label={labels.aboutAuthor}>
