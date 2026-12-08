@@ -25,7 +25,7 @@ const author = {
 } satisfies BlogAuthor;
 
 const slug = "why-were-keeping-a-journal";
-const cover = "/images/journal/why-we-keep-a-journal-filmstrip.webp";
+const cover = "/images/journal/why-we-keep-a-journal-filmstrip-black.webp";
 const dateISO = "2026-11-30";
 export const partnershipSlug = "why-partners-not-donors";
 const partnership: BlogPost = {
