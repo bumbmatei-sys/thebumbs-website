@@ -27,7 +27,7 @@ export default async function Page({ params }: Props) {
   const post = await resolvePost(params);
   const narration: Record<string, string | undefined> = {
     "why-were-keeping-a-journal": "/audio/why-were-keeping-a-journal-en-cedar.mp3",
-    [partnershipSlug]: "/audio/why-partners-not-donors-en-cedar.mp3?v=4",
+    [partnershipSlug]: "/audio/why-partners-not-donors-en-cedar.mp3?v=5",
     "when-jesus-is-worth-everything": "/audio/when-jesus-is-worth-everything-en-cedar.mp3",
     "beyond-the-past-redeemed-by-love": "/audio/teen-challenge-en-cedar.mp3",
   };
