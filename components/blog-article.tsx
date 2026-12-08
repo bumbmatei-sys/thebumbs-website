@@ -35,6 +35,8 @@ const copy = {
 
 export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost; locale?: JournalLocale; audioSrc?: string }) {
   const labels = copy[locale];
+  // Editors can break up one text-only section per article; otherwise keep the signup at the end.
+  const newsletterSection = post.body.findIndex((section) => !section.image && Number.isInteger(section.newsletterAfterParagraph) && (section.newsletterAfterParagraph ?? -1) >= 0 && (section.newsletterAfterParagraph ?? -1) < section.paragraphs.length);
   const nextLocale = getBlogPost(partnershipSlug, locale) ? locale : "en";
   const next = (post.slug !== partnershipSlug ? getBlogPost(partnershipSlug, nextLocale) : undefined)
     ?? getBlogPosts(locale).find((candidate) => candidate.slug !== post.slug);
@@ -83,7 +85,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
                     return <p key={j}>{paragraph.slice(0, partnerIndex)}<Link href={journalPath(nextLocale, next.slug)}>{partnerAnchor}</Link>{paragraph.slice(partnerIndex + partnerAnchor.length)}</p>;
                   }
                   const links = i === 0 ? post.references?.find((reference) => reference.paragraph === j)?.links : undefined;
-                  return <p key={j}>{paragraph}{links?.length ? <> ({links.map((link, index) => <Fragment key={link.label}>{index > 0 && "; "}<a href={link.href}>{link.label}</a></Fragment>)})</> : null}</p>;
+                  return <Fragment key={j}><p>{paragraph}{links?.length ? <> ({links.map((link, index) => <Fragment key={link.label}>{index > 0 && "; "}<a href={link.href}>{link.label}</a></Fragment>)})</> : null}</p>{i === newsletterSection && j === section.newsletterAfterParagraph && <JournalNewsletterCard locale={locale} />}</Fragment>;
                 })}
                 {section.image && (
                   <figure><img src={section.image} alt={section.imageAlt ?? ""} loading="lazy" decoding="async" /></figure>
@@ -104,7 +106,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
             </Link>
           </nav>}
 
-          <JournalNewsletterCard locale={locale} />
+          {newsletterSection === -1 && <JournalNewsletterCard locale={locale} />}
 
           <div className={styles.articleEnd}>
             <aside className={styles.author} aria-label={labels.aboutAuthor}>
