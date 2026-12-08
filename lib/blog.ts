@@ -47,12 +47,19 @@ const partnership: BlogPost = {
     "We believe that same principle applies today. Those who go and those who help send them share the same reward in heaven. God sees the person praying at home and the person giving quietly just as clearly as He sees the people standing in front of a crowd.",
     "Larisa and I don’t run an orphanage. But the same principle applies when we go to share the gospel. We might travel to different parts of the world, wherever God leads us. There, we get to tell people about Jesus and the love of the Father. Some may hear the gospel for the first time. Some may put their faith in Christ. They’ll see us, but they won’t see the people who prayed for them or helped make the trip possible. Without those partners, there are places we wouldn’t reach and people we wouldn’t get to tell about Jesus.",
     "That’s why we say partners. Paul thanked the Philippians for their partnership in the gospel. When they sent him practical help, he wanted them to know that the fruit of their giving wasn’t his alone. That’s how we see it, too. We’re grateful for every gift, but the point isn’t to invest in Matei and Larisa. It’s to invest in a shared vision: that people would hear the gospel, know the Father’s love, and learn to follow Jesus.",
+    "When you partner with us, you’re not just supporting us. You’re helping bring the gospel to people who have never heard it, and you share in the eternal reward of that work.",
+    "Jesus said the gospel of the Kingdom would be proclaimed to all nations, and then the end would come. Peter speaks of waiting for and hastening the day of God.",
+    "That’s why we don’t want to simply wait for Jesus to return. We want to do our part by bringing the gospel where it hasn’t yet reached.",
   ] }],
   references: [
     { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/bible/59/1SA.30.ESV" }] },
     { paragraph: 5, links: [
       { label: "Philippians 1:5", href: "https://www.bible.com/bible/59/PHP.1.ESV" },
       { label: "Philippians 4:14–17", href: "https://www.bible.com/bible/59/PHP.4.ESV" },
+    ] },
+    { paragraph: 7, links: [
+      { label: "Matthew 24:14", href: "https://www.bible.com/bible/59/MAT.24.14.ESV" },
+      { label: "2 Peter 3:11–12", href: "https://www.bible.com/bible/59/2PE.3.11-12.ESV" },
     ] },
   ],
   endLink: { lead: "If you’d like to take part in that with us, here’s", label: "how to partner with us in prayer or through giving", href: "/partner" },
@@ -71,12 +78,19 @@ const partnershipRo: BlogPost = {
     "Credem că același lucru e valabil și astăzi. Cei care merg și cei care îi ajută să plece au parte de aceeași răsplată în cer. Dumnezeu îi vede la fel de bine pe cei care se roagă acasă sau dăruiesc fără să știe nimeni cum îi vede și pe cei care vorbesc în fața unei mulțimi.",
     "Eu și Larisa nu avem un orfelinat. Dar lucrurile stau la fel când mergem să vestim Evanghelia. S-ar putea să ajungem în diferite locuri din lume, oriunde ne va călăuzi Dumnezeu. Acolo le putem vorbi oamenilor despre Isus și despre dragostea Tatălui. Unii poate vor auzi Evanghelia pentru prima dată. Alții poate își vor pune credința în Hristos. Ne vor vedea pe noi, dar nu-i vor vedea pe cei care s-au rugat pentru ei sau ne-au ajutat să ajungem acolo. Fără acești parteneri, n-am ajunge în unele locuri și n-am avea ocazia să le vorbim unor oameni despre Isus.",
     "De aceea spunem parteneri. Pavel le-a mulțumit filipenilor pentru că au luat parte alături de el la lucrarea Evangheliei. Când l-au ajutat cu ce avea nevoie, a vrut ca ei să știe că au și ei parte de rodul acelei lucrări. Așa vedem și noi lucrurile. Suntem recunoscători pentru fiecare dar, dar nu despre noi doi e vorba. Împreună ne dorim același lucru: ca oamenii să audă Evanghelia, să cunoască dragostea Tatălui și să învețe să-L urmeze pe Isus.",
+    "Când deveniți partenerii noștri, nu ne susțineți doar pe noi. Ajutați ca Evanghelia să ajungă la oameni care nu au mai auzit-o niciodată și aveți și voi parte de răsplata veșnică a acestei lucrări.",
+    "Isus a spus că Evanghelia Împărăției va fi vestită tuturor neamurilor și că apoi va veni sfârșitul. Petru vorbește despre așteptarea și grăbirea zilei lui Dumnezeu.",
+    "De aceea nu vrem să stăm pur și simplu să așteptăm revenirea lui Isus. Vrem să ne facem partea, ducând Evanghelia acolo unde încă n-a ajuns.",
   ] }],
   references: [
     { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/ro/bible/191/1SA.30.VDC" }] },
     { paragraph: 5, links: [
       { label: "Filipeni 1:5", href: "https://www.bible.com/ro/bible/191/PHP.1.5.VDC" },
       { label: "Filipeni 4:14–17", href: "https://www.bible.com/ro/bible/191/PHP.4.14-17.VDC" },
+    ] },
+    { paragraph: 7, links: [
+      { label: "Matei 24:14", href: "https://www.bible.com/ro/bible/191/MAT.24.14.VDC" },
+      { label: "2 Petru 3:11–12", href: "https://www.bible.com/ro/bible/191/2PE.3.11-12.VDC" },
     ] },
   ],
   endLink: { lead: "Dacă vreți să luați parte la lucrarea aceasta, puteți afla", label: "cum să ne fiți alături în rugăciune sau prin dărnicie", href: "/ro/partner" },
