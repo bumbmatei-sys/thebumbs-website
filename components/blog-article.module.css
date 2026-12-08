@@ -141,6 +141,14 @@
   border-radius: 14px;
 }
 
+/* Trim the upper half of the sky in this one inline photo.
+   The original is 3:4; a bottom-aligned square omits its top quarter. */
+.prose figure img[src="/images/journal/thailand/evening-crowd.webp"] {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
 .share {
   display: flex;
   flex-wrap: wrap;
