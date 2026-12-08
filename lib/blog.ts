@@ -15,7 +15,7 @@ export type BlogPost = {
   coverPosition?: string;
   references?: { paragraph: number; links: { label: string; href: string }[] }[];
   endLink?: { lead: string; label: string; href: string };
-  body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string }[];
+  body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string; newsletterAfterParagraph?: number }[];
 };
 
 const author = {
@@ -173,7 +173,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "We learned something practical, too. The men don’t use personal phones or computers during the program. When we started putting our own phones away more often, we found more time to talk, pray, and be present with each other.",
         "It’s easy to miss how much room there is in a day for a real conversation until you put the screen down."
       ],
-      "heading": "What we took home"
+      "heading": "What we took home",
+      "newsletterAfterParagraph": 3
     },
     {
       "paragraphs": [
@@ -286,7 +287,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Am învățat și ceva practic. În timpul programului, băieții nu folosesc telefoane sau calculatoare personale. Când am început să lăsăm și noi telefoanele deoparte mai des, am găsit mai mult timp să vorbim, să ne rugăm și să fim prezenți unii pentru alții.",
         "Abia după ce lași telefonul deoparte îți dai seama cât timp ai într-o zi pentru o conversație adevărată."
       ],
-      "heading": "Cu ce am plecat de acolo"
+      "heading": "Cu ce am plecat de acolo",
+      "newsletterAfterParagraph": 3
     },
     {
       "paragraphs": [
