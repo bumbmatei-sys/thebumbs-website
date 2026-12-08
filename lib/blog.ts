@@ -25,7 +25,7 @@ const author = {
 } satisfies BlogAuthor;
 
 const slug = "why-were-keeping-a-journal";
-const cover = "/images/journal/why-we-keep-a-journal.webp";
+const cover = "/images/journal/why-we-keep-a-journal-filmstrip.webp";
 const dateISO = "2026-11-30";
 export const partnershipSlug = "why-partners-not-donors";
 const partnership: BlogPost = {
@@ -199,8 +199,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     dateISO,
     readingMinutes: 1,
     cover,
-    coverPosition: "center 29%",
-    coverAlt: "Matei and Larisa Bumb walking with an alpaca along a tree-lined path",
+    coverPosition: "center",
+    coverAlt: "Illustrated filmstrip showing a winding road, two travelers, and a warmly lit doorway",
     body: [{ paragraphs: [
       "We want you to hear about the beautiful things Jesus is doing. When we see Him work in someone’s life, we want to tell the story so you can thank Him with us. That’s the first reason we’re keeping this journal.",
       "We’re writing it for ourselves too. Months or years from now, we’ll be able to come back to these pages and remember things we might otherwise forget. If we’re praying about something and don’t know how it will work out, it helps to read about a time when we didn’t know then either, and see how God took care of us. Remembering that gives us courage to trust Him with what’s in front of us now.",
@@ -312,8 +312,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     dateISO,
     readingMinutes: 1,
     cover,
-    coverPosition: "center 29%",
-    coverAlt: "Matei și Larisa Bumb la plimbare cu o alpaca, pe o alee mărginită de copaci",
+    coverPosition: "center",
+    coverAlt: "Bandă de film ilustrată cu un drum șerpuit, doi călători și o ușă luminată",
     body: [{ paragraphs: [
       "Vrem să auziți despre lucrurile frumoase pe care le face Isus. Când Îl vedem lucrând în viața cuiva, vrem să vă povestim și vouă, ca să-I puteți mulțumi împreună cu noi. Acesta e primul motiv pentru care ținem acest jurnal.",
       "Îl scriem și pentru noi. Peste câteva luni sau peste câțiva ani, ne vom putea întoarce la aceste pagini și ne vom aminti lucruri pe care altfel le-am uita. Când ne rugăm pentru ceva și nu știm cum se va rezolva, ne ajută să citim despre o vreme când nici atunci nu știam cum vor ieși lucrurile și să vedem cum a avut Dumnezeu grijă de noi. Asta ne dă curaj să ne încredem în El pentru ce avem acum înaintea noastră.",
