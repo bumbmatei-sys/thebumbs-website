@@ -285,3 +285,47 @@
   color: var(--article-accent);
   font-size: .875rem;
 }
+
+.newsletterCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .85rem;
+  padding: .8rem 1rem;
+  border: 1px solid rgba(173, 166, 103, .32);
+  border-radius: 14px;
+  background: rgba(134, 126, 50, .1);
+}
+
+.newsletterCard p {
+  margin: 0;
+  color: var(--ink);
+  font-size: .925rem;
+  line-height: 1.5;
+}
+
+.newsletterIcon { color: #d3ca8e; }
+
+.newsletterLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: .55rem .95rem;
+  border-radius: 999px;
+  background: #d3ca8e;
+  color: #1d1b14;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.newsletterLink:hover { background: #e4dba4; }
+.newsletterLink:focus-visible { outline: 2px solid #e4dba4; outline-offset: 3px; }
+
+@media (max-width: 480px) {
+  .newsletterCard { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .65rem; }
+  .newsletterIcon { margin-top: .16rem; }
+  .newsletterLink { grid-column: 2; justify-self: start; }
+}
