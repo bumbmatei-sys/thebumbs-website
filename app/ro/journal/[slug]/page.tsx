@@ -24,5 +24,9 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Page({ params }: Props) {
-  return <BlogArticle post={await resolvePost(params)} locale={locale} />;
+  const post = await resolvePost(params);
+  const audioSrc = post.slug === "when-jesus-is-worth-everything"
+    ? "/audio/when-jesus-is-worth-everything-en-cedar.mp3"
+    : undefined;
+  return <BlogArticle post={post} locale={locale} audioSrc={audioSrc} />;
 }

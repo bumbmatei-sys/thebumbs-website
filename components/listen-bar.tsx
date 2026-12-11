@@ -15,7 +15,7 @@ function stamp(seconds: number) {
   return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
 }
 
-export function ListenBar({ src, locale }: { src: string; locale: keyof typeof copy }) {
+export function ListenBar({ src, locale, ariaLabel }: { src: string; locale: keyof typeof copy; ariaLabel?: string }) {
   const label = copy[locale];
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -51,7 +51,7 @@ export function ListenBar({ src, locale }: { src: string; locale: keyof typeof c
   }
 
   return (
-    <section className={styles.bar} aria-label={label.label}>
+    <section className={styles.bar} aria-label={ariaLabel ?? label.label}>
       <div className={styles.controls}>
         <button type="button" className={styles.play} aria-label={playing ? label.pause : label.play} onClick={toggle}>
           {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
