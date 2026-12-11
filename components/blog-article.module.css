@@ -141,9 +141,8 @@
   border-radius: 14px;
 }
 
-/* Trim the upper half of the sky in this one inline photo.
-   The original is 3:4; a bottom-aligned square omits its top quarter. */
-.prose figure img[src="/images/journal/thailand/evening-crowd.webp"] {
+/* Keep the worshippers in frame and trim the empty sky. */
+.prose figure img[src="/images/journal/thailand/evening-prayer-line.webp"] {
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center bottom;
