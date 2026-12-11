@@ -15,7 +15,7 @@ export type BlogPost = {
   coverPosition?: string;
   references?: { paragraph: number; links: { label: string; href: string }[] }[];
   endLink?: { lead: string; label: string; href: string };
-  body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string; newsletterAfterParagraph?: number }[];
+  body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string; imagePortrait?: boolean; newsletterAfterParagraph?: number }[];
 };
 
 const author = {
@@ -97,6 +97,190 @@ const partnershipRo: BlogPost = {
 };
 const posts: Record<JournalLocale, BlogPost[]> = {
   en: [{ ...{
+  "slug": "when-jesus-is-worth-everything",
+  "dateISO": "2025-11-23",
+  "readingMinutes": 5,
+  "cover": "/images/journal/thailand/cover.webp",
+  "coverPosition": "center 74%",
+  "title": "When Jesus Is Worth Everything: Our Thailand Experience",
+  "excerpt": "Approximately 5,000 people said yes to Jesus in Chiang Rai. Our experience of the worth of Christ, the unity of His Church and the Father's goodness.",
+  "category": "Ministry",
+  "date": "November 2025",
+  "coverAlt": "A large crowd gathered at night under stage lights in Chiang Rai",
+  "body": [
+    {
+      "paragraphs": [
+        "What makes Jesus so precious that someone would risk losing everything to follow Him?",
+        "During our time in Thailand, we witnessed people who had never heard the name of Jesus crying out to Him to be saved.",
+        "For some, accepting Jesus could mean rejection by their families, losing relationships or even putting their lives at risk.",
+        "Yet they chose Him.",
+        "They considered Jesus more precious than what following Him might cost them.",
+        "This is something we will carry in our hearts for a long time."
+      ],
+      "image": "/images/journal/thailand/evening-crowd.webp",
+      "imageAlt": "People with raised hands in the crowd at the evening gathering",
+      "imagePortrait": true
+    },
+    {
+      "heading": "When God opens a door",
+      "paragraphs": [
+        "At the beginning of 2025, more than 3,000 Thai pastors and Christian leaders from different denominations gathered with one common purpose: to preach the Gospel.",
+        "Christ for all Nations, together with Harvest Fields International, had invested in over 70 evangelistic trucks equipped with everything necessary to bring the Gospel to communities throughout Thailand.",
+        "Teams of evangelists spent the year preaching in schools, universities, shopping centers and wherever opportunities arose.",
+        "By the time we arrived, more than 40,000 decisions for Christ had been reported.",
+        "As students at the Christ for all Nations School of Ministry, we had the privilege of joining a team serving at the first of 24 planned evangelistic crusades.",
+        "In a predominantly Buddhist nation, doors had opened for the Gospel in remarkable ways.",
+        "The event had received government approval and was even being promoted on national television.",
+        "We were grateful to become part of what the Lord was already doing."
+      ]
+    },
+    {
+      "heading": "People as far as the eye could see",
+      "paragraphs": [
+        "On November 20, after traveling through China and Bangkok, we arrived in Chiang Rai.",
+        "That same evening, we went to the local bazaar to preach the Gospel and invite people to the crusade.",
+        "The following morning, we began preparing the event grounds, arranging chairs, organizing discipleship materials, preparing food and praying.",
+        "Throughout the crusade, we served wherever we were needed, from hospitality and security to evangelism and prayer.",
+        "Larisa even spent a considerable amount of time counting around 2,000 registration tickets!"
+      ],
+      "image": "/images/journal/thailand/handouts.webp",
+      "imageAlt": "A hand holding a Thai-language booklet over a bag of copies",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "What we particularly appreciated was the intentionality behind the follow-up process.",
+        "Those who responded to the Gospel had their registration details collected so local churches could contact them and help them grow in Christ.",
+        "The purpose was not simply to fill a field with people, but to see disciples made."
+      ],
+      "image": "/images/journal/thailand/next-steps-booklet.webp",
+      "imageAlt": "A Thai-language booklet with a tree and its roots on the cover",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "That evening, thousands gathered.",
+        "People as far as our eyes could see, each one personally known and deeply loved by the Father."
+      ],
+      "image": "/images/journal/thailand/raised-hands.webp",
+      "imageAlt": "People raising their hands at the evening gathering",
+      "imagePortrait": true
+    },
+    {
+      "heading": "When Jesus becomes worth everything",
+      "paragraphs": [
+        "Throughout the crusade, approximately 5,000 people said yes to Jesus.",
+        "But what deeply impacted us was not simply the number of people responding to the Gospel, but the seriousness of their decision.",
+        "Many came from families that had followed Buddhism for generations."
+      ],
+      "image": "/images/journal/thailand/evening-attendee.webp",
+      "imageAlt": "A man wearing a cap amid the crowd under the lights",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "For some, choosing Christ meant risking everything familiar to them.",
+        "And yet, there they stood, crying out to Jesus.",
+        "Some had never heard His name before, but were now calling upon Him as their Lord and Savior.",
+        "It challenged us personally."
+      ],
+      "image": "/images/journal/thailand/crowd-booklet.webp",
+      "imageAlt": "A woman holding a booklet among the people in the crowd",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "How easily can we, who have the freedom to worship Jesus, sometimes take that privilege for granted?",
+        "Watching these people respond to the Gospel reminded us of the words of Paul:",
+        "“I consider everything a loss because of the surpassing worth of knowing Christ Jesus my Lord.” — Philippians 3:8",
+        "Jesus Himself is the treasure."
+      ],
+      "image": "/images/journal/thailand/prayer-together.webp",
+      "imageAlt": "Two women standing close together in the crowd",
+      "imagePortrait": true
+    },
+    {
+      "heading": "A true and living God",
+      "paragraphs": [
+        "Throughout the crusade, we witnessed and heard numerous testimonies of people who attributed their healing to Jesus.",
+        "One woman testified that her hearing had been restored after experiencing significant hearing loss for twenty years.",
+        "We also saw a man walking without the wheelchair he had previously depended on.",
+        "But one testimony particularly stayed with Larisa.",
+        "A woman diagnosed with a six-centimeter tumor had regularly experienced bleeding.",
+        "During prayer, she felt a lightness throughout her body and subsequently discovered that the bleeding had stopped.",
+        "The following day, she returned with her daughter and medical documents describing her condition.",
+        "Filled with joy, she told Larisa:",
+        "“Jesus healed me. I tell you, I told Thailand, and you tell others so everyone knows how happy I am and what God did for me.”",
+        "On November 23, she confirmed that the bleeding still had not returned.",
+        "What a privilege to witness her joy and hear her desire for others to know Jesus.",
+        "He is not merely someone we read about in Scripture.",
+        "He is alive."
+      ]
+    },
+    {
+      "heading": "When the Church becomes one",
+      "paragraphs": [
+        "On Saturday morning, more than forty pastors gathered to pray for unity within the Church.",
+        "Pastors who had previously opposed the evangelistic event and other churches arrived unexpectedly."
+      ],
+      "image": "/images/journal/thailand/gathering-room.webp",
+      "imageAlt": "A group standing together in a hall with red chairs"
+    },
+    {
+      "paragraphs": [
+        "They confessed, reconciled and prayed for one another.",
+        "The presence of the Holy Spirit was so beautiful and tangible."
+      ],
+      "image": "/images/journal/thailand/kneeling-prayer.webp",
+      "imageAlt": "People kneeling in prayer on the floor of a hall",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "We were reminded of Jesus' prayer in John 17, that His followers would be one so that the world might believe that the Father had sent Him.",
+        "Our unity is not found in belonging to the same denomination, but in belonging to the same Christ.",
+        "What a beautiful picture of what Heaven will look like."
+      ]
+    },
+    {
+      "heading": "Beyond the borders of Thailand",
+      "paragraphs": [
+        "On Sunday, our team traveled to the Golden Triangle, where Thailand, Myanmar and Laos meet.",
+        "We were not there simply to visit.",
+        "As we traveled along the Mekong River, we worshipped and interceded, asking the Lord to open doors for the Gospel in these neighboring nations.",
+        "No nation is beyond His reach."
+      ],
+      "image": "/images/journal/thailand/weaving.webp",
+      "imageAlt": "A woman working at a loom",
+      "imagePortrait": true
+    },
+    {
+      "heading": "The goodness of our Father",
+      "paragraphs": [
+        "Throughout our journey, the Lord continually reminded us of His goodness.",
+        "Even on our way home, when a visa-related issue prevented us from boarding our flight, we experienced His provision.",
+        "Within minutes of asking our team to pray, someone sent us the money needed to purchase new tickets.",
+        "Another team member shared that the Holy Spirit had already led her to intercede for people traveling home that day.",
+        "The Father had been working before we even knew we needed help.",
+        "From beginning to end, Thailand was a reminder of how good our Father is and how wonderful it is to walk with Him."
+      ]
+    },
+    {
+      "heading": "The Great Commission. Together.",
+      "paragraphs": [
+        "To everyone who partnered with us through prayer, generosity and encouragement, thank you.",
+        "Through your partnership, you became part of bringing the Gospel to people who had never heard the name of Jesus.",
+        "We returned from Thailand with a deeper appreciation of the privilege of knowing Christ and making Him known.",
+        "He is alive.",
+        "He is good.",
+        "And He is worthy of everything.",
+        "All glory belongs to Jesus.",
+        "With love,",
+        "Matei & Larisa"
+      ]
+    }
+  ]
+}, author }, { ...{
   "slug": "beyond-the-past-redeemed-by-love",
   "dateISO": "2026-12-06",
   "readingMinutes": 4,
@@ -211,6 +395,190 @@ const posts: Record<JournalLocale, BlogPost[]> = {
     ] }],
   }],
   ro: [{ ...{
+  "slug": "when-jesus-is-worth-everything",
+  "dateISO": "2025-11-23",
+  "readingMinutes": 5,
+  "cover": "/images/journal/thailand/cover.webp",
+  "coverPosition": "center 74%",
+  "title": "Când Isus merită totul: Experiența noastră în Thailanda",
+  "excerpt": "Aproximativ 5.000 de oameni I-au spus da lui Isus în Chiang Rai. Despre valoarea lui Hristos, unitatea Bisericii și bunătatea Tatălui.",
+  "category": "Slujire",
+  "date": "noiembrie 2025",
+  "coverAlt": "O mulțime adunată seara, sub luminile scenei, la Chiang Rai",
+  "body": [
+    {
+      "paragraphs": [
+        "Ce Îl face pe Isus atât de prețios încât cineva ar fi gata să riște să piardă totul pentru a-L urma?",
+        "În timpul petrecut în Thailanda, am văzut oameni care nu mai auziseră niciodată Numele lui Isus strigând către El să-i mântuiască.",
+        "Pentru unii, a-L primi pe Isus putea însemna respingerea din partea familiei, pierderea unor relații sau chiar punerea vieții în pericol.",
+        "Și totuși, L-au ales pe El.",
+        "Isus era pentru ei mai prețios decât orice i-ar fi putut costa decizia de a-L urma.",
+        "Vom purta această imagine în inimile noastre multă vreme."
+      ],
+      "image": "/images/journal/thailand/evening-crowd.webp",
+      "imageAlt": "Oameni cu mâinile ridicate, în mulțimea de la întâlnirea de seară",
+      "imagePortrait": true
+    },
+    {
+      "heading": "Când Dumnezeu deschide o ușă",
+      "paragraphs": [
+        "La începutul anului 2025, peste 3.000 de pastori și lideri creștini thailandezi din diferite denominațiuni s-au adunat cu un singur scop: vestirea Evangheliei.",
+        "Christ for all Nations, împreună cu Harvest Fields International, au investit în peste 70 de camioane de evanghelizare, echipate cu tot ce era necesar pentru a duce Evanghelia în comunitățile din Thailanda.",
+        "Echipele de evangheliști au petrecut anul predicând în școli, universități, centre comerciale și oriunde se ivea o ocazie.",
+        "Până la sosirea noastră, fuseseră raportate peste 40.000 de decizii pentru Hristos.",
+        "Ca studenți la School of Ministry din cadrul Christ for all Nations, am avut privilegiul de a ne alătura echipei care slujea la prima dintre cele 24 de campanii de evanghelizare planificate.",
+        "Într-o țară predominant budistă, se deschiseseră uși pentru Evanghelie într-un mod remarcabil.",
+        "Evenimentul primise aprobarea guvernului și era promovat chiar și la televiziunea națională.",
+        "Eram recunoscători că puteam lua parte la ceea ce Domnul făcea deja."
+      ]
+    },
+    {
+      "heading": "Oameni cât vedeai cu ochii",
+      "paragraphs": [
+        "Pe 20 noiembrie, după ce am călătorit prin China și Bangkok, am ajuns în Chiang Rai.",
+        "Chiar în acea seară, am mers în bazarul local să vestim Evanghelia și să invităm oamenii la campania de evanghelizare.",
+        "În dimineața următoare, am început să pregătim locul evenimentului, să aranjăm scaunele, să organizăm materialele pentru ucenicizare, să pregătim mâncarea și să ne rugăm.",
+        "Pe parcursul campaniei, am slujit oriunde era nevoie, de la ospitalitate și securitate până la evanghelizare și rugăciune.",
+        "Larisa chiar a petrecut o bună parte din timp numărând aproximativ 2.000 de tichete de înregistrare!"
+      ],
+      "image": "/images/journal/thailand/handouts.webp",
+      "imageAlt": "O mână ținând o broșură în limba thailandeză deasupra unei sacoșe cu exemplare",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "Am apreciat în mod deosebit grija cu care era organizată ucenicizarea celor care răspundeau Evangheliei.",
+        "Datele lor de înregistrare erau colectate pentru ca bisericile locale să îi poată contacta și ajuta să crească în Hristos.",
+        "Scopul nu era doar să umplem un câmp cu oameni, ci să facem ucenici."
+      ],
+      "image": "/images/journal/thailand/next-steps-booklet.webp",
+      "imageAlt": "O broșură în limba thailandeză, cu un copac și rădăcinile sale pe copertă",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "În acea seară s-au adunat mii de oameni.",
+        "Oameni cât vedeai cu ochii, fiecare cunoscut personal și iubit profund de Tatăl Ceresc."
+      ],
+      "image": "/images/journal/thailand/raised-hands.webp",
+      "imageAlt": "Oameni ridicând mâinile la întâlnirea de seară",
+      "imagePortrait": true
+    },
+    {
+      "heading": "Când Isus merită totul",
+      "paragraphs": [
+        "Pe parcursul campaniei, aproximativ 5.000 de oameni I-au spus da lui Isus.",
+        "Dar ceea ce ne-a marcat profund nu a fost doar numărul celor care au răspuns Evangheliei, ci seriozitatea deciziei lor.",
+        "Mulți proveneau din familii care practicaseră budismul de generații."
+      ],
+      "image": "/images/journal/thailand/evening-attendee.webp",
+      "imageAlt": "Un bărbat cu șapcă în mijlocul mulțimii, sub luminile evenimentului",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "Pentru unii, a-L alege pe Hristos însemna să riște să piardă tot ce le era familiar.",
+        "Și totuși, erau acolo, strigând către Isus.",
+        "Unii nu mai auziseră niciodată Numele Lui, dar acum Îl chemau ca Domn și Mântuitor.",
+        "Acest lucru ne-a provocat și pe noi personal."
+      ],
+      "image": "/images/journal/thailand/crowd-booklet.webp",
+      "imageAlt": "O femeie ținând o broșură în mijlocul mulțimii",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "Cât de ușor putem ajunge noi, cei care avem libertatea de a ne închina lui Isus, să nu mai prețuim acest privilegiu?",
+        "Privindu-i cum răspundeau Evangheliei, ne-am amintit de cuvintele lui Pavel:",
+        "„Privesc toate aceste lucruri ca o pierdere, față de prețul nespus de mare al cunoașterii lui Hristos Isus, Domnul meu.” — Filipeni 3:8",
+        "Isus Însuși este comoara."
+      ],
+      "image": "/images/journal/thailand/prayer-together.webp",
+      "imageAlt": "Două femei stând una lângă alta în mulțime",
+      "imagePortrait": true
+    },
+    {
+      "heading": "Un Dumnezeu viu și adevărat",
+      "paragraphs": [
+        "Pe parcursul campaniei, am fost martori și am auzit numeroase mărturii ale unor oameni care Îi atribuiau lui Isus vindecarea lor.",
+        "O femeie a mărturisit că și-a recăpătat auzul după douăzeci de ani în care avusese probleme grave de auz.",
+        "Am văzut și un bărbat mergând fără scaunul cu rotile de care depinsese înainte.",
+        "Dar o mărturie i-a rămas în mod deosebit în inimă Larisei.",
+        "O femeie diagnosticată cu o tumoare de șase centimetri se confrunta frecvent cu sângerări.",
+        "În timpul rugăciunii, a simțit o ușurare în tot trupul, iar apoi a descoperit că sângerarea se oprise.",
+        "În ziua următoare, s-a întors împreună cu fiica ei și cu documentele medicale care descriau afecțiunea sa.",
+        "Plină de bucurie, i-a spus Larisei:",
+        "„Isus m-a vindecat, îți zic ție, i-am zis Thailandei, și tu să zici la alții să știe toți ce fericită sunt și ce mi s-a întâmplat ieri.”",
+        "Pe 23 noiembrie, a confirmat că sângerarea nu revenise.",
+        "Ce privilegiu să fim martori ai bucuriei ei și să auzim cât de mult își dorea ca alții să-L cunoască pe Isus.",
+        "El nu este doar Cineva despre care citim în Scriptură.",
+        "El este viu."
+      ]
+    },
+    {
+      "heading": "Când Biserica devine una",
+      "paragraphs": [
+        "Sâmbătă dimineața, peste patruzeci de pastori s-au adunat pentru a se ruga pentru unitatea Bisericii.",
+        "Pastori care înainte se împotriviseră campaniei de evanghelizare și altor biserici au venit pe neașteptate."
+      ],
+      "image": "/images/journal/thailand/gathering-room.webp",
+      "imageAlt": "Un grup adunat într-o sală cu scaune roșii"
+    },
+    {
+      "paragraphs": [
+        "Și-au mărturisit greșelile, s-au împăcat și s-au rugat unii pentru alții.",
+        "Prezența Duhului Sfânt a fost atât de frumoasă și de tangibilă."
+      ],
+      "image": "/images/journal/thailand/kneeling-prayer.webp",
+      "imageAlt": "Oameni îngenuncheați în rugăciune pe podeaua unei săli",
+      "imagePortrait": true
+    },
+    {
+      "paragraphs": [
+        "Ne-am amintit de rugăciunea lui Isus din Ioan 17, ca urmașii Lui să fie una, pentru ca lumea să creadă că Tatăl L-a trimis.",
+        "Unitatea noastră nu vine din apartenența la aceeași denominațiune, ci din faptul că Îi aparținem aceluiași Hristos.",
+        "Ce frumos va arăta cerul!"
+      ]
+    },
+    {
+      "heading": "Dincolo de granițele Thailandei",
+      "paragraphs": [
+        "Duminică, am mers împreună cu echipa la Triunghiul de Aur, locul unde se întâlnesc Thailanda, Myanmar și Laos.",
+        "Nu eram acolo doar pentru a vizita.",
+        "În timp ce călătoream pe râul Mekong, ne-am închinat și am mijlocit, cerându-I Domnului să deschidă uși pentru Evanghelie și în aceste țări vecine.",
+        "Nicio națiune nu este dincolo de puterea Lui de a ajunge la ea."
+      ],
+      "image": "/images/journal/thailand/weaving.webp",
+      "imageAlt": "O femeie lucrând la un război de țesut",
+      "imagePortrait": true
+    },
+    {
+      "heading": "Bunătatea Tatălui nostru",
+      "paragraphs": [
+        "Pe tot parcursul călătoriei, Domnul ne-a amintit mereu de bunătatea Lui.",
+        "Chiar și la întoarcere, când o problemă legată de viză ne-a împiedicat să ne îmbarcăm, am experimentat purtarea Lui de grijă.",
+        "În câteva minute după ce am cerut echipei să se roage, cineva ne-a trimis banii necesari pentru a cumpăra bilete noi.",
+        "O altă persoană din echipă ne-a spus că Duhul Sfânt o călăuzise deja să mijlocească pentru cei care se întorceau acasă în acea zi.",
+        "Tatăl lucra deja înainte ca noi să știm că aveam nevoie de ajutor.",
+        "De la început până la sfârșit, Thailanda ne-a amintit cât de bun este Tatăl nostru și cât de minunat este să umblăm cu El."
+      ]
+    },
+    {
+      "heading": "Marea Trimitere. Împreună.",
+      "paragraphs": [
+        "Le mulțumim tuturor celor care ne-au fost parteneri prin rugăciune, generozitate și încurajare.",
+        "Prin parteneriatul vostru, ați luat parte la ducerea Evangheliei la oameni care nu mai auziseră niciodată Numele lui Isus.",
+        "Ne-am întors din Thailanda prețuind și mai mult privilegiul de a-L cunoaște pe Hristos și de a-L face cunoscut.",
+        "El este viu.",
+        "El este bun.",
+        "Și El merită totul.",
+        "Toată slava Îi aparține lui Isus.",
+        "Cu drag,",
+        "Matei și Larisa"
+      ]
+    }
+  ]
+}, author }, { ...{
   "slug": "beyond-the-past-redeemed-by-love",
   "dateISO": "2026-12-06",
   "readingMinutes": 4,
@@ -326,6 +694,6 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   }],
 };
 
-export const getBlogPosts = (locale: JournalLocale) => posts[locale];
+export const getBlogPosts = (locale: JournalLocale) => [...posts[locale]].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 export const getBlogPost = (slug: string, locale: JournalLocale) => getBlogPosts(locale).find(post => post.slug === slug);
 export const journalPath = (locale: JournalLocale, slug?: string) => `${locale === "ro" ? "/ro" : ""}/journal${slug ? `/${slug}` : ""}`;
