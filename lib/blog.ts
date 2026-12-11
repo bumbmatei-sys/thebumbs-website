@@ -100,13 +100,13 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   "slug": "when-jesus-is-worth-everything",
   "dateISO": "2025-11-23",
   "readingMinutes": 5,
-  "cover": "/images/journal/thailand/cover.webp",
-  "coverPosition": "center 74%",
+  "cover": "/images/journal/thailand/crowd-under-stage-lights.webp",
+  "coverPosition": "center 62%",
   "title": "When Jesus Is Worth Everything: Our Thailand Experience",
   "excerpt": "Approximately 5,000 people said yes to Jesus in Chiang Rai. Our experience of the worth of Christ, the unity of His Church and the Father's goodness.",
   "category": "Ministry",
   "date": "November 2025",
-  "coverAlt": "A large crowd gathered at night under stage lights in Chiang Rai",
+  "coverAlt": "A large crowd gathered at night beneath beams of stage light",
   "body": [
     {
       "paragraphs": [
@@ -117,8 +117,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "They considered Jesus more precious than what following Him might cost them.",
         "This is something we will carry in our hearts for a long time."
       ],
-      "image": "/images/journal/thailand/evening-crowd.webp",
-      "imageAlt": "People with raised hands in the crowd at the evening gathering",
+      "image": "/images/journal/thailand/evening-prayer-line.webp",
+      "imageAlt": "People standing in prayer at the evening gathering",
       "imagePortrait": true
     },
     {
@@ -143,8 +143,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Throughout the crusade, we served wherever we were needed, from hospitality and security to evangelism and prayer.",
         "Larisa even spent a considerable amount of time counting around 2,000 registration tickets!"
       ],
-      "image": "/images/journal/thailand/handouts.webp",
-      "imageAlt": "A hand holding a Thai-language booklet over a bag of copies",
+      "image": "/images/journal/thailand/serving-team.webp",
+      "imageAlt": "Three people standing together beneath a tent at the event",
       "imagePortrait": true
     },
     {
@@ -153,8 +153,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Those who responded to the Gospel had their registration details collected so local churches could contact them and help them grow in Christ.",
         "The purpose was not simply to fill a field with people, but to see disciples made."
       ],
-      "image": "/images/journal/thailand/next-steps-booklet.webp",
-      "imageAlt": "A Thai-language booklet with a tree and its roots on the cover",
+      "image": "/images/journal/thailand/outdoor-event-table.webp",
+      "imageAlt": "People gathered around an outdoor table at sunset",
       "imagePortrait": true
     },
     {
@@ -162,9 +162,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "That evening, thousands gathered.",
         "People as far as our eyes could see, each one personally known and deeply loved by the Father."
       ],
-      "image": "/images/journal/thailand/raised-hands.webp",
-      "imageAlt": "People raising their hands at the evening gathering",
-      "imagePortrait": true
+      "image": "/images/journal/thailand/families-in-the-crowd.webp",
+      "imageAlt": "Children among the crowd at the evening gathering"
     },
     {
       "heading": "When Jesus becomes worth everything",
@@ -398,13 +397,13 @@ const posts: Record<JournalLocale, BlogPost[]> = {
   "slug": "when-jesus-is-worth-everything",
   "dateISO": "2025-11-23",
   "readingMinutes": 5,
-  "cover": "/images/journal/thailand/cover.webp",
-  "coverPosition": "center 74%",
+  "cover": "/images/journal/thailand/crowd-under-stage-lights.webp",
+  "coverPosition": "center 62%",
   "title": "Când Isus merită totul: Experiența noastră în Thailanda",
   "excerpt": "Aproximativ 5.000 de oameni I-au spus da lui Isus în Chiang Rai. Despre valoarea lui Hristos, unitatea Bisericii și bunătatea Tatălui.",
   "category": "Slujire",
   "date": "noiembrie 2025",
-  "coverAlt": "O mulțime adunată seara, sub luminile scenei, la Chiang Rai",
+  "coverAlt": "O mulțime adunată seara sub luminile scenei",
   "body": [
     {
       "paragraphs": [
@@ -415,8 +414,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Isus era pentru ei mai prețios decât orice i-ar fi putut costa decizia de a-L urma.",
         "Vom purta această imagine în inimile noastre multă vreme."
       ],
-      "image": "/images/journal/thailand/evening-crowd.webp",
-      "imageAlt": "Oameni cu mâinile ridicate, în mulțimea de la întâlnirea de seară",
+      "image": "/images/journal/thailand/evening-prayer-line.webp",
+      "imageAlt": "Oameni rugându-se la întâlnirea de seară",
       "imagePortrait": true
     },
     {
@@ -441,8 +440,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Pe parcursul campaniei, am slujit oriunde era nevoie, de la ospitalitate și securitate până la evanghelizare și rugăciune.",
         "Larisa chiar a petrecut o bună parte din timp numărând aproximativ 2.000 de tichete de înregistrare!"
       ],
-      "image": "/images/journal/thailand/handouts.webp",
-      "imageAlt": "O mână ținând o broșură în limba thailandeză deasupra unei sacoșe cu exemplare",
+      "image": "/images/journal/thailand/serving-team.webp",
+      "imageAlt": "Trei persoane împreună sub un cort la eveniment",
       "imagePortrait": true
     },
     {
@@ -451,8 +450,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "Datele lor de înregistrare erau colectate pentru ca bisericile locale să îi poată contacta și ajuta să crească în Hristos.",
         "Scopul nu era doar să umplem un câmp cu oameni, ci să facem ucenici."
       ],
-      "image": "/images/journal/thailand/next-steps-booklet.webp",
-      "imageAlt": "O broșură în limba thailandeză, cu un copac și rădăcinile sale pe copertă",
+      "image": "/images/journal/thailand/outdoor-event-table.webp",
+      "imageAlt": "Oameni adunați în jurul unei mese în aer liber, la apus",
       "imagePortrait": true
     },
     {
@@ -460,9 +459,8 @@ const posts: Record<JournalLocale, BlogPost[]> = {
         "În acea seară s-au adunat mii de oameni.",
         "Oameni cât vedeai cu ochii, fiecare cunoscut personal și iubit profund de Tatăl Ceresc."
       ],
-      "image": "/images/journal/thailand/raised-hands.webp",
-      "imageAlt": "Oameni ridicând mâinile la întâlnirea de seară",
-      "imagePortrait": true
+      "image": "/images/journal/thailand/families-in-the-crowd.webp",
+      "imageAlt": "Copii în mulțime la întâlnirea de seară"
     },
     {
       "heading": "Când Isus merită totul",
