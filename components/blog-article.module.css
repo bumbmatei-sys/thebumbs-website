@@ -141,6 +141,13 @@
   border-radius: 14px;
 }
 
+/* Trim empty sky above the Thailand prayer lineup; keep the full width and bottom. */
+.prose figure img[src="/images/journal/thailand/evening-prayer-line.webp"] {
+  aspect-ratio: 927 / 1400;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
 .share {
   display: flex;
   flex-wrap: wrap;
