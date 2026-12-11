@@ -71,7 +71,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
         )}
 
         <div className={styles.reader}>
-          {locale === "en" && audioSrc && <div className={styles.listen}><ListenBar src={audioSrc} locale="en" /></div>}
+          {audioSrc && <div className={styles.listen}><ListenBar src={audioSrc} locale={locale} ariaLabel={locale === "ro" ? "Comenzi audio pentru narațiunea în engleză" : undefined} /></div>}
           <div className={styles.prose}>
             {post.body.map((section, i) => (
               <section key={i}>

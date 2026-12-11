@@ -122,7 +122,7 @@ h1 em{color:var(--gold)}.lead,.body-copy,.panel p,.mission-row p{color:var(--mut
 .stack-card-top{display:flex;justify-content:space-between;gap:20px;font-size:12px;letter-spacing:.15em;font-weight:700}
 .stack-card-bottom{max-width:900px}.stack-card-bottom h3{font-size:clamp(56px,8vw,130px);line-height:.94;margin:0 0 28px}
 .stack-card-bottom p{font-size:clamp(17px,2vw,24px);line-height:1.55;max-width:600px}
-.stack-card-arrow{position:absolute;right:clamp(25px,4vw,70px);bottom:clamp(25px,4vw,70px);font-size:36px}
+
 .story-section{padding:110px 0;border-top:1px solid var(--line)}
 .story-section h2{font-size:clamp(52px,7vw,112px);max-width:1150px;line-height:1;margin:25px 0 70px}
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -144,7 +144,7 @@ h1 em{color:var(--gold)}.lead,.body-copy,.panel p,.mission-row p{color:var(--mut
  .manifesto-bottom{align-items:start;flex-direction:column}.mission-stack-section{padding:75px 0 110px}
  .mission-stack{gap:22px}.mission-stack-card{min-height:470px;border-radius:15px;padding:28px}
  .stack-0{top:12px}.stack-1{top:25px}.stack-2{top:38px}
- .stack-card-bottom h3{font-size:clamp(46px,11vw,76px)}.stack-card-arrow{right:28px;bottom:25px}
+ .stack-card-bottom h3{font-size:clamp(46px,11vw,76px)}
  .story-section{padding:80px 0}.story-grid{grid-template-columns:1fr}.story-tile{min-height:340px;padding:28px}
  .home-invitation{padding:90px 0 110px}.footer-wordmark{font-size:15.5vw;margin:45px 0}
  .footer-top{flex-direction:column;gap:7px}.footer-bottom{flex-direction:column;gap:6px}
