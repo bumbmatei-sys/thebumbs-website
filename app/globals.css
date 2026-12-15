@@ -478,7 +478,7 @@ body{background:var(--cream);color:var(--ink)}
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
   /* Move existing space inside the stack so the last card can pin, too. */
   .mission-stack-section{padding-bottom:38px}
-  .mission-stack-section .mission-stack{padding-bottom:72px}
+  .mission-stack-section .mission-stack::after{content:"";flex:0 0 50px}
   .mission-stack-section .stack-1{top:132px}
   .mission-stack-section .stack-2{top:178px}
 }
