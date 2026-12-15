@@ -474,6 +474,11 @@ body{background:var(--cream);color:var(--ink)}
   .mission-stack-section .stack-1{top:102px}
   .mission-stack-section .stack-2{top:118px}
 }
+/* On phones, each pinned card leaves the previous card's label visible. */
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  .mission-stack-section .stack-1{top:132px}
+  .mission-stack-section .stack-2{top:178px}
+}
 @media(prefers-reduced-motion:reduce){
   .mission-stack-section .mission-stack-card{position:relative;top:auto}
 }
