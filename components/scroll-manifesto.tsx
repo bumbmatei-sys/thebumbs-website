@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const opening = "We believe the Gospel has the power to change the lives of all people, and we are giving our lives to make sure everybody will hear about it, because";
 const emphasis = "Jesus changes everything.";
-const roOpening = "Credem că Evanghelia are puterea de a transforma viețile tuturor oamenilor, Din motivul acesta ne dedicăm viețile pentru ca fiecare om să aibă ocazia să o audă, deoarece";
+const roOpening = "Credem că Evanghelia are puterea de a transforma viețile tuturor oamenilor. Din motivul acesta ne dedicăm viețile pentru ca fiecare om să aibă ocazia să o audă, deoarece";
 const roEmphasis = "Isus schimbă totul.";
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
