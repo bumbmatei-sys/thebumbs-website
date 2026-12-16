@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { PartnerStoryCards } from "@/components/partner-story-cards";
 import { GivingMethods } from "@/components/giving-methods";
 
 export const metadata: Metadata = {title:"Partner With Us",description:"Discover our upcoming ministry plans, how we serve, and how to join us in prayer and giving as we share the Gospel and make disciples.",alternates:{canonical:"/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
@@ -49,11 +50,11 @@ export default function Partner(){
       <span className="eyebrow">STORIES FROM THE ROAD</span>
       <h2 id="partner-stories-title">What we have witnessed.</h2>
       <p>We want to share more than plans. Our journal is a place to share what we have experienced, what we are learning and how we have seen God at work.</p>
-      <div className="partner-ways">
-        <article><span className="eyebrow">THAILAND · 2025</span><h3>When Jesus is worth everything.</h3><p>Our experience serving alongside evangelistic teams in Chiang Rai, where people responded to the Gospel and local churches prepared for follow-up.</p><Link className="blog-card-read" href="/journal/when-jesus-is-worth-everything">Read the story <span aria-hidden="true">↗</span></Link></article>
-        <article><span className="eyebrow">GERMANY · 2026</span><h3>Redeemed by love.</h3><p>Two weeks at Teen Challenge, walking alongside people through everyday discipleship, prayer and practical service.</p><Link className="blog-card-read" href="/journal/beyond-the-past-redeemed-by-love">Read the story <span aria-hidden="true">↗</span></Link></article>
-        <article><span className="eyebrow">OUR JOURNAL</span><h3>A little from the road.</h3><p>Reflections, testimonies and updates from the places where we have had the privilege to serve.</p><Link className="blog-card-read" href="/journal">Explore the journal <span aria-hidden="true">↗</span></Link></article>
-      </div>
+      <PartnerStoryCards locale="en" stories={[
+        { slug: "when-jesus-is-worth-everything", eyebrow: "THAILAND · 2025", title: "When Jesus is worth everything.", description: "Our experience serving alongside evangelistic teams in Chiang Rai, where people responded to the Gospel and local churches prepared for follow-up.", action: "Read the story" },
+        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANY · 2026", title: "Redeemed by love.", description: "Two weeks at Teen Challenge, walking alongside people through everyday discipleship, prayer and practical service.", action: "Read the story" },
+        { eyebrow: "OUR JOURNAL", title: "A little from the road.", description: "Reflections, testimonies and updates from the places where we have had the privilege to serve.", action: "Explore the journal" },
+      ]} />
     </section>
     <section className="partner-vision" aria-labelledby="partner-vision-title">
       <span className="eyebrow">THREE WAYS TO PARTNER</span>

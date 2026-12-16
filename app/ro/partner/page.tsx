@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { PartnerStoryCards } from "@/components/partner-story-cards";
 import { GivingMethods } from "@/components/giving-methods";
 
 export const metadata: Metadata = {title:"Devino partener",description:"Află unde ne pregătim să mergem, cum slujim și cum ne poți fi alături în rugăciune și dărnicie.",alternates:{canonical:"/ro/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
@@ -49,11 +50,11 @@ export default function Partner(){
       <span className="eyebrow">POVEȘTI ȘI MĂRTURII DE PE DRUM</span>
       <h2 id="partner-stories-title">Lucruri pe care le-am trăit.</h2>
       <p>Vrem să împărtășim cu tine mai mult decât planurile noastre. În jurnal povestim ce am trăit, ce am învățat și cum L-am văzut pe Dumnezeu lucrând.</p>
-      <div className="partner-ways">
-        <article><span className="eyebrow">THAILANDA · 2025</span><h3>Când Isus merită totul.</h3><p>Experiența noastră alături de echipele de evanghelizare din Chiang Rai, unde oamenii au răspuns la mesajul Evangheliei, iar bisericile locale s-au pregătit să-i ajute să crească în credință.</p><Link className="blog-card-read" href="/ro/journal/when-jesus-is-worth-everything">Citește povestea <span aria-hidden="true">↗</span></Link></article>
-        <article><span className="eyebrow">GERMANIA · 2026</span><h3>Răscumpărați prin dragoste.</h3><p>Două săptămâni la Teen Challenge, alături de oameni, prin ucenicie, rugăciune și slujire practică.</p><Link className="blog-card-read" href="/ro/journal/beyond-the-past-redeemed-by-love">Citește povestea <span aria-hidden="true">↗</span></Link></article>
-        <article><span className="eyebrow">JURNALUL NOSTRU</span><h3>Câte ceva de pe drum.</h3><p>Reflecții, mărturii și vești din locurile în care am avut privilegiul să slujim.</p><Link className="blog-card-read" href="/ro/journal">Explorează jurnalul <span aria-hidden="true">↗</span></Link></article>
-      </div>
+      <PartnerStoryCards locale="ro" stories={[
+        { slug: "when-jesus-is-worth-everything", eyebrow: "THAILANDA · 2025", title: "Când Isus merită totul.", description: "Experiența noastră alături de echipele de evanghelizare din Chiang Rai, unde oamenii au răspuns la mesajul Evangheliei, iar bisericile locale s-au pregătit să-i ajute să crească în credință.", action: "Citește povestea" },
+        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANIA · 2026", title: "Răscumpărați prin dragoste.", description: "Două săptămâni la Teen Challenge, alături de oameni, prin ucenicie, rugăciune și slujire practică.", action: "Citește povestea" },
+        { eyebrow: "JURNALUL NOSTRU", title: "Câte ceva de pe drum.", description: "Reflecții, mărturii și vești din locurile în care am avut privilegiul să slujim.", action: "Explorează jurnalul" },
+      ]} />
     </section>
     <section className="partner-vision" aria-labelledby="partner-vision-title">
       <span className="eyebrow">TREI MODURI DE A FI PARTENER</span>

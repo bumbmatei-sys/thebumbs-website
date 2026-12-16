@@ -1,0 +1,28 @@
+.list {
+  display: grid;
+  gap: .75rem;
+  max-width: 46rem;
+  margin: clamp(1.35rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  --article-accent: #f0a18d;
+  padding: .75rem;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.title { margin: 0; }
+
+.description {
+  color: var(--muted);
+  font-size: clamp(.85rem, 2vw, .95rem);
+  line-height: 1.5;
+}
