@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PartnerStoryCards } from "@/components/partner-story-cards";
 import layout from "@/components/partner-layout.module.css";
 import { GivingMethods } from "@/components/giving-methods";
+import { PartnerBudget } from "@/components/partner-budget";
 
 export const metadata: Metadata = {title:"Partner With Us",description:"Discover our upcoming ministry plans, how we serve, and how to join us in prayer and giving as we share the Gospel and make disciples.",alternates:{canonical:"/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -46,6 +47,7 @@ export default function Partner(){
         <article><div><span className="eyebrow">03 / DAILY NEEDS</span><h3>Life along the way.</h3></div><div><p>Accommodation, meals, insurance and other essential living expenses during training and ministry travel.</p></div></article>
       </div>
       <p>Actual costs vary from one trip to another. These categories are not a fixed budget or an allocation of every gift. If you would like to understand the needs of a particular mission before giving, <Link href="/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>we would be glad to talk with you</Link>.</p>
+      <PartnerBudget locale="en"/>
     </section>
     <section className={`partner-vision ${layout.stories}`} aria-labelledby="partner-stories-title">
       <div>
