@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import styles from "./home-ministry.module.css";
+import partnerLayout from "./partner-layout.module.css";
 
 const copy = {
   en: {
@@ -59,6 +63,32 @@ const copy = {
 export function HomeMinistry({locale="en"}:{locale?:"en"|"ro"}) {
   const c = copy[locale];
   const root = locale === "ro" ? "/ro" : "";
+  const roadmap = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const list = roadmap.current;
+    if (!list || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const steps = Array.from(list.children);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-visible", "true");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+    steps.forEach(step => {
+      // Only hide steps not yet on screen; the server-rendered list stays readable without JS.
+      if (step.getBoundingClientRect().top > window.innerHeight - 24) {
+        step.setAttribute("data-visible", "false");
+        observer.observe(step);
+      }
+    });
+    return () => {
+      observer.disconnect();
+      steps.forEach(step => step.removeAttribute("data-visible"));
+    };
+  }, []);
   return <>
     <section className={styles.section} aria-labelledby="home-impact-title">
       <header className={styles.intro}>
@@ -72,7 +102,7 @@ export function HomeMinistry({locale="en"}:{locale?:"en"|"ro"}) {
           <span className="eyebrow">{c.thailandLabel}</span>
           <strong className={styles.number}>{c.thailandNumber}</strong>
           <p>{c.thailandText}</p>
-          <Link className={styles.textLink} href={root+"/journal/when-jesus-is-worth-everything"}>{c.readStory} <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.textLink} href={root+"/journal/when-jesus-is-worth-everything"}>{c.readStory}</Link>
         </figcaption>
       </figure>
       <div className={styles.highlights}>
@@ -83,22 +113,21 @@ export function HomeMinistry({locale="en"}:{locale?:"en"|"ro"}) {
         <article>
           <span className="eyebrow">{c.germanyLabel}</span>
           <h3>{c.germanyNumber}</h3><p>{c.germanyText}</p>
-          <Link className={styles.textLink} href={root+"/journal/beyond-the-past-redeemed-by-love"}>{c.readStory} <span aria-hidden="true">↗</span></Link>
+
         </article>
       </div>
-      <Link className="button secondary" href={root+"/journal"}>{c.journal} <span aria-hidden="true">↗</span></Link>
+      <Link className="button" href={root+"/journal"}>{c.journal}</Link>
     </section>
     <section className={styles.section+" "+styles.next} aria-labelledby="home-next-title">
       <header className={styles.intro}>
         <span className="eyebrow">{c.nextLabel}</span>
         <h2 id="home-next-title">{c.nextTitle}</h2>
         <p>{c.nextIntro}</p>
-        <Link className="button secondary" href={root+"/partner"}>{c.explore} <span aria-hidden="true">↗</span></Link>
+        <Link className="button" href={root+"/partner"}>{c.explore}</Link>
       </header>
-      <ol className={styles.timeline}>
-        {c.plans.map((plan,index)=><li key={plan.place}>
-          <span className={styles.index} aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
-          <div><span className="eyebrow">{plan.date}</span><h3>{plan.place}</h3><p>{plan.description}</p></div>
+      <ol ref={roadmap} className={partnerLayout.timeline+" "+styles.roadmap}>
+        {c.plans.map(plan=><li key={plan.place}>
+          <span className="eyebrow">{plan.date}</span><h3>{plan.place}</h3><p>{plan.description}</p>
         </li>)}
       </ol>
     </section>
