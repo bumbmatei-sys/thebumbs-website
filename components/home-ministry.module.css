@@ -25,5 +25,5 @@
 @media(prefers-reduced-motion:reduce){.roadmap>li{opacity:1!important;transform:none!important;transition:none!important}}
 
 /* Filled green CTAs in both new homepage sections, independent of global button variants. */
-.section :global(a.button){background:#4D683C;border:1px solid #4D683C;color:#fff;text-decoration:none}
-.section :global(a.button:hover){background:#3C542F;border-color:#3C542F;color:#fff}
+.section :global(a.button){background:var(--olive);border:1px solid var(--olive);color:#fff;text-decoration:none}
+.section :global(a.button:hover){background:#736C29;border-color:#736C29;color:#fff}
