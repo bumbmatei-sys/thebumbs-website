@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp } from "lucide-react";
 import styles from "./site-footer.module.css";
 
 const copy = {
@@ -104,7 +103,7 @@ export function SiteFooter() {
             {socialLinks.map(([label, href]) => <a href={href} key={label} target="_blank" rel="noopener noreferrer">{label}</a>)}
           </div>
         </nav>
-        <a href="#main-content" className={styles.back}>{labels.back} <ArrowUp size={13} aria-hidden="true" /></a>
+        <a href="#main-content" className={styles.back}>{labels.back}</a>
       </div>
     </footer>
   );
