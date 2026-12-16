@@ -1,3 +1,4 @@
+import { EvangelismBootcampLink } from "@/components/evangelism-bootcamp-link";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PartnerStoryCards } from "@/components/partner-story-cards";
@@ -20,8 +21,8 @@ export default function Partner(){
       <h2 id="partner-journey-title">Următorul capitol.</h2>
       <p>Ne pregătim pentru o nouă etapă a slujirii noastre. Iată ce avem în plan, rămânând deschiși la călăuzirea Domnului.</p>
       <ol className={layout.timeline}>
-        <li><span className="eyebrow">IANUARIE – APRILIE 2027</span><h3>Orlando, SUA</h3><p>Ne pregătim să participăm la Evangelism Bootcamp, programul de pregătire al misiunii Christ for all Nations, care începe pe 26 ianuarie. Vom aprofunda evanghelizarea și ne vom pregăti pentru misiunea din Africa.</p></li>
-        <li><span className="eyebrow">APRILIE – MAI 2027 · ÎN PLAN</span><h3>Tanzania</h3><p>Plănuim să mergem într-o misiune de evanghelizare, să vestim Evanghelia și să slujim alături de echipele de misiune și bisericile locale. După aceea, urmează să ne întoarcem în Orlando pentru a încheia programul Bootcamp în luna mai.</p></li>
+        <li><span className="eyebrow">IANUARIE – APRILIE 2027</span><h3>Orlando, SUA</h3><p>Ne pregătim să participăm la <EvangelismBootcampLink />, programul de pregătire al misiunii Christ for all Nations, care începe pe 26 ianuarie. Vom aprofunda evanghelizarea și ne vom pregăti pentru misiunea din Africa.</p></li>
+        <li><span className="eyebrow">APRILIE – MAI 2027 · ÎN PLAN</span><h3>Tanzania</h3><p>Plănuim să mergem într-o misiune de evanghelizare, să vestim Evanghelia și să slujim alături de echipele de misiune și bisericile locale. După aceea, urmează să ne întoarcem în Orlando pentru a încheia programul <EvangelismBootcampLink label="Bootcamp" /> în luna mai.</p></li>
         <li><span className="eyebrow">DUPĂ BOOTCAMP · ÎN RUGĂCIUNE</span><h3>Asia și mai departe</h3><p>Avem pe inimă și Asia, în special locurile în care oamenii au avut puține ocazii să audă Evanghelia. Ne rugăm pentru uși deschise și colaborări. Destinațiile și datele nu sunt încă stabilite.</p></li>
       </ol>
     </section>
