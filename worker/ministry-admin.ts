@@ -25,7 +25,7 @@ export async function adminIdentity(request:Request,env:AdminEnv):Promise<string
   }
   const jwk=cachedKeys.keys.find(k=>k.kid===header.kid&&k.kty==="RSA");if(!jwk)return null;
   const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
-  const ok=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(s),new TextEncoder().encode(h+"."+p));
+  const ok=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(s).buffer as ArrayBuffer,new TextEncoder().encode(h+"."+p));
   return ok?claims.email.toLowerCase():null;
  }catch{return null;}
 }
