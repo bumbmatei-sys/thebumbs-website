@@ -1697,3 +1697,8 @@ a.giving-method-card:hover{border-color:#C64F3B;transform:translateY(-3px)}
   transform: translateX(.014em); /* Balance the visible T/S side bearings. */
 }
 .footer-wordmark-last { letter-spacing: normal; }
+
+/* Hide public navigation only while the private admin shell is mounted. */
+body:has([data-ministry-admin]){background:#f7f8f6;color:#262923}
+body:has([data-ministry-admin]) .container{max-width:none;padding:0}
+body:has([data-ministry-admin]) .container>.site-header,body:has([data-ministry-admin]) .container>.dock,body:has([data-ministry-admin]) .container>footer{display:none}
