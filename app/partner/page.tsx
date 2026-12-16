@@ -48,7 +48,6 @@ export default function Partner(){
         <article><div><span className="eyebrow">02 / TRAVEL &amp; OUTREACH</span><h3>Getting there and serving.</h3></div><div><p>Flights, local transportation, mission-related travel costs, outreach resources and discipleship materials where needed.</p></div></article>
         <article><div><span className="eyebrow">03 / DAILY NEEDS</span><h3>Life along the way.</h3></div><div><p>Accommodation, meals, insurance and other essential living expenses during training and ministry travel.</p></div></article>
       </div>
-      <p>Actual costs vary from one trip to another. These categories are not a fixed budget or an allocation of every gift. If you would like to understand the needs of a particular mission before giving, <Link href="/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>we would be glad to talk with you</Link>.</p>
       <PartnerBudget locale="en"/>
       <MonthlyPartnership locale="en"/>
     </section>
