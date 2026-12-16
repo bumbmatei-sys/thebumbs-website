@@ -9,7 +9,7 @@ const copy = {
     thailandLabel: "CHIANG RAI, THAILAND · NOVEMBER 2025",
     thailandNumber: "≈5,000",
     thailandText: "People responded to the Gospel during the evangelistic crusade where we served alongside the ministry teams.",
-    thailandAlt: "A crowd gathered under the stage lights at the Chiang Rai evangelistic crusade",
+    thailandAlt: "A woman holding a walking frame on stage at the Chiang Rai evangelistic crusade",
     readStory: "Read the story",
     orlandoLabel: "ORLANDO, USA · 2026",
     orlandoNumber: "5 months",
@@ -35,7 +35,7 @@ const copy = {
     thailandLabel: "CHIANG RAI, THAILANDA · NOIEMBRIE 2025",
     thailandNumber: "≈5.000",
     thailandText: "De oameni au răspuns Evangheliei în cadrul evenimentului de evanghelizare la care am slujit alături de echipele de misiune.",
-    thailandAlt: "Mulțime adunată sub luminile scenei la evenimentul de evanghelizare din Chiang Rai",
+    thailandAlt: "O femeie ținând un cadru de mers pe scena evenimentului de evanghelizare din Chiang Rai",
     readStory: "Citește povestea",
     orlandoLabel: "ORLANDO, SUA · 2026",
     orlandoNumber: "5 luni",
@@ -67,7 +67,7 @@ export function HomeMinistry({locale="en"}:{locale?:"en"|"ro"}) {
         <p>{c.impactIntro}</p>
       </header>
       <figure className={styles.feature}>
-        <img src="/images/journal/thailand/crowd-under-stage-lights.webp" alt={c.thailandAlt} loading="lazy" decoding="async"/>
+        <div><img src="https://s3.us-east-1.amazonaws.com/cfanweb.crusades/11252025-chiang-rai-thailand-crusade-2025/25%20THA%20ChR%20MD3-16725.jpg" alt={c.thailandAlt} loading="lazy" decoding="async" style={{aspectRatio:"3/2",objectPosition:"center"}}/><a href="https://cfan.org/crusades/chiang-rai-thailand-crusade-2025" target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:".75rem",color:"var(--muted)",marginTop:".5rem"}}>{locale==="ro"?"Foto: Christ for all Nations (CfaN)":"Photo: Christ for all Nations (CfaN)"}</a></div>
         <figcaption className={styles.featureCaption}>
           <span className="eyebrow">{c.thailandLabel}</span>
           <strong className={styles.number}>{c.thailandNumber}</strong>
