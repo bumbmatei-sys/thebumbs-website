@@ -1703,15 +1703,15 @@ a.giving-method-card:hover{border-color:#C64F3B;transform:translateY(-3px)}
 .home-page .button,
 .home-page .call-reset-copy .call-reset-button,
 .home-page .newsletter-form-row .newsletter-submit {
-  background:#4D683C;
-  border-color:#4D683C;
+  background:var(--olive);
+  border-color:var(--olive);
   color:#fff;
 }
 .site-header .header-partner:hover,
 .home-page .button:hover,
 .home-page .call-reset-copy .call-reset-button:hover,
 .home-page .newsletter-form-row .newsletter-submit:hover:not(:disabled) {
-  background:#3C542F;
-  border-color:#3C542F;
+  background:#736C29;
+  border-color:#736C29;
   color:#fff;
 }
