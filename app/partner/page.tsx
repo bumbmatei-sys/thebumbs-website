@@ -6,6 +6,7 @@ import { GivingMethods } from "@/components/giving-methods";
 import { PartnerBudget } from "@/components/partner-budget";
 import { MonthlyPartnership } from "@/components/monthly-partnership";
 import { PartnershipTrigger } from "@/components/partnership-dialog";
+import { PartnerPresentation, PartnerFAQ } from "@/components/partner-resources";
 
 export const metadata: Metadata = {title:"Partner With Us",description:"Discover our upcoming ministry plans, how we serve, and how to join us in prayer and giving as we share the Gospel and make disciples.",alternates:{canonical:"/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -23,9 +24,9 @@ export default function Partner(){
       <h2 id="partner-journey-title">The next chapter.</h2>
       <p>As we prepare for the next season of ministry, here is where we are headed. We hold our plans with open hands, trusting the Lord to guide us.</p>
       <ol className={layout.timeline}>
-        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations Evangelism Bootcamp, beginning January 26, with training in evangelism, ministry and preparation for the mission in Africa.</p></li>
+        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations <a href="https://content.cfan.org/bootcamp/" target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline"}}>Evangelism Bootcamp</a>, beginning January 26. This intensive training equips evangelists for personal and mass evangelism around the world.</p></li>
         <li><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete Bootcamp in May.</p></li>
-        <li><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Our hearts are also drawn toward Asia, especially places where people have had little opportunity to hear the Gospel. We are praying about future doors and partnerships; destinations and dates are not yet confirmed.</p></li>
+        <li><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Many doors for ministry are open in Asia. We are praying to discern where God wants us to serve next. Destinations and dates are not yet confirmed.</p></li>
       </ol>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">
@@ -67,7 +68,7 @@ export default function Partner(){
       <span className="eyebrow">THREE WAYS TO PARTNER</span>
       <h2 id="partner-vision-title">Let's carry the Gospel together.</h2>
       <div className={layout.openSteps}>
-        <article><span className="eyebrow">01 / PRAYER</span><h3>Pray with us.</h3><p>Stand with us in prayer for open doors, boldness, wisdom and lasting fruit wherever God leads.</p></article>
+        <article><span className="eyebrow">01 / PRAYER</span><h3>Pray with us.</h3><p>We believe prayer is an essential part of this mission. We invite you to pray alongside us for the guidance of the Holy Spirit, boldness in preaching the Gospel, the hearts of the people we meet and disciples who follow Jesus for a lifetime. We look forward to sharing more about prayer partnership as the journey unfolds.</p></article>
         <article><span className="eyebrow">02 / GIVING</span><h3>Help us go.</h3><p>If you would like to support the work financially, you can give once or regularly, according to what you are able and willing to give.</p><PartnershipTrigger className="blog-card-read">Give</PartnershipTrigger></article>
         <article><span className="eyebrow">03 / PRACTICAL SUPPORT</span><h3>Share the vision.</h3><p>Connect us with churches or others who share this vision, or get in touch if you would like to explore serving together.</p><Link className="blog-card-read" href="/contact">Get in touch <span aria-hidden="true">↗</span></Link></article>
       </div>
@@ -86,6 +87,8 @@ export default function Partner(){
         <article><div><span className="eyebrow">03 / PERSONAL CONTACT</span><h3>Let's talk.</h3></div><div><p>We would love to hear from you, answer questions about our plans and pray together.</p><Link className="blog-card-read" href="/contact">Contact us <span aria-hidden="true">↗</span></Link></div></article>
       </div>
     </section>
+    <PartnerPresentation locale="en"/>
+    <PartnerFAQ locale="en"/>
     <section className="partner-closing">
       <span className="eyebrow">TOGETHER, FOR HIS GLORY</span>
       <h2>Because Jesus is worthy, and people need to know Him.</h2>
