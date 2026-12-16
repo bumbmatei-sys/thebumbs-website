@@ -47,10 +47,12 @@ export default function Partner(){
       </div>
       <p>Cheltuielile diferă de la o călătorie la alta. Aceste categorii nu reprezintă un buget fix și nici o repartizare exactă a fiecărui dar. Dacă vrei să afli mai multe despre nevoile unei anumite misiuni înainte de a dărui, <Link href="/ro/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>ne bucurăm să vorbim cu tine</Link>.</p>
     </section>
-    <section className="partner-vision" aria-labelledby="partner-stories-title">
-      <span className="eyebrow">POVEȘTI ȘI MĂRTURII DE PE DRUM</span>
-      <h2 id="partner-stories-title">Lucruri pe care le-am trăit.</h2>
-      <p>Vrem să împărtășim cu tine mai mult decât planurile noastre. În jurnal povestim ce am trăit, ce am învățat și cum L-am văzut pe Dumnezeu lucrând.</p>
+    <section className={`partner-vision ${layout.stories}`} aria-labelledby="partner-stories-title">
+      <div>
+        <span className="eyebrow">POVEȘTI ȘI MĂRTURII DE PE DRUM</span>
+        <h2 id="partner-stories-title">Lucruri pe care le-am trăit.</h2>
+        <p>Vrem să împărtășim cu tine mai mult decât planurile noastre. În jurnal povestim ce am trăit, ce am învățat și cum L-am văzut pe Dumnezeu lucrând.</p>
+      </div>
       <PartnerStoryCards locale="ro" stories={[
         { slug: "when-jesus-is-worth-everything", eyebrow: "THAILANDA · 2025", title: "Când Isus merită totul.", description: "Experiența noastră alături de echipele de evanghelizare din Chiang Rai, unde oamenii au răspuns la mesajul Evangheliei, iar bisericile locale s-au pregătit să-i ajute să crească în credință.", action: "Citește povestea" },
         { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANIA · 2026", title: "Răscumpărați prin dragoste.", description: "Două săptămâni la Teen Challenge, alături de oameni, prin ucenicie, rugăciune și slujire practică.", action: "Citește povestea" },

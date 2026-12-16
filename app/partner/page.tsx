@@ -47,10 +47,12 @@ export default function Partner(){
       </div>
       <p>Actual costs vary from one trip to another. These categories are not a fixed budget or an allocation of every gift. If you would like to understand the needs of a particular mission before giving, <Link href="/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>we would be glad to talk with you</Link>.</p>
     </section>
-    <section className="partner-vision" aria-labelledby="partner-stories-title">
-      <span className="eyebrow">STORIES FROM THE ROAD</span>
-      <h2 id="partner-stories-title">What we have witnessed.</h2>
-      <p>We want to share more than plans. Our journal is a place to share what we have experienced, what we are learning and how we have seen God at work.</p>
+    <section className={`partner-vision ${layout.stories}`} aria-labelledby="partner-stories-title">
+      <div>
+        <span className="eyebrow">STORIES FROM THE ROAD</span>
+        <h2 id="partner-stories-title">What we have witnessed.</h2>
+        <p>We want to share more than plans. Our journal is a place to share what we have experienced, what we are learning and how we have seen God at work.</p>
+      </div>
       <PartnerStoryCards locale="en" stories={[
         { slug: "when-jesus-is-worth-everything", eyebrow: "THAILAND · 2025", title: "When Jesus is worth everything.", description: "Our experience serving alongside evangelistic teams in Chiang Rai, where people responded to the Gospel and local churches prepared for follow-up.", action: "Read the story" },
         { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANY · 2026", title: "Redeemed by love.", description: "Two weeks at Teen Challenge, walking alongside people through everyday discipleship, prayer and practical service.", action: "Read the story" },

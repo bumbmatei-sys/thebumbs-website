@@ -25,7 +25,7 @@ export function PartnerStoryCards({ locale, stories }: { locale: JournalLocale; 
                 <span className={styles.eyebrow}>{eyebrow}</span>
                 <h3 className={`${article.readingTitle} ${styles.title}`}>{title}</h3>
                 <p className={styles.description}>{description}</p>
-                <span className={article.readingLabel}>{action} <span aria-hidden="true">↗</span></span>
+                <span className={article.readingLabel}>{action}</span>
               </div>
             </Link>
           </li>
