@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PartnerStoryCards } from "@/components/partner-story-cards";
+import layout from "@/components/partner-layout.module.css";
 import { GivingMethods } from "@/components/giving-methods";
 
 export const metadata: Metadata = {title:"Partner With Us",description:"Discover our upcoming ministry plans, how we serve, and how to join us in prayer and giving as we share the Gospel and make disciples.",alternates:{canonical:"/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
@@ -18,17 +19,17 @@ export default function Partner(){
       <span className="eyebrow">WHERE WE'RE GOING</span>
       <h2 id="partner-journey-title">The next chapter.</h2>
       <p>As we prepare for the next season of ministry, here is where we are headed. We hold our plans with open hands, trusting the Lord to guide us.</p>
-      <div className="partner-ways">
-        <article><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations Evangelism Bootcamp, beginning January 26, with training in evangelism, ministry and preparation for the mission in Africa.</p></article>
-        <article><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete Bootcamp in May.</p></article>
-        <article><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Our hearts are also drawn toward Asia, especially places where people have had little opportunity to hear the Gospel. We are praying about future doors and partnerships; destinations and dates are not yet confirmed.</p></article>
-      </div>
+      <ol className={layout.timeline}>
+        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations Evangelism Bootcamp, beginning January 26, with training in evangelism, ministry and preparation for the mission in Africa.</p></li>
+        <li><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete Bootcamp in May.</p></li>
+        <li><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Our hearts are also drawn toward Asia, especially places where people have had little opportunity to hear the Gospel. We are praying about future doors and partnerships; destinations and dates are not yet confirmed.</p></li>
+      </ol>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">
       <span className="eyebrow">WHAT WE DO</span>
       <h2 id="partner-heart-title">More than a moment.</h2>
       <p>We want to see people not only respond to the Gospel, but grow in their relationship with Jesus and learn to follow Him in everyday life.</p>
-      <div className="partner-ways">
+      <div className={layout.openSteps}>
         <article><span className="eyebrow">01 / EVANGELISM</span><h3>Preach the Gospel.</h3><p>Through evangelistic gatherings, street evangelism and personal conversations, we want people to hear about Jesus, wherever God leads us.</p></article>
         <article><span className="eyebrow">02 / DISCIPLESHIP</span><h3>Walk with people.</h3><p>We desire to help new believers grow in faith, understand their identity in Christ, read Scripture, pray and follow Jesus in everyday life.</p></article>
         <article><span className="eyebrow">03 / FOLLOW-UP</span><h3>Serve with local churches.</h3><p>We value working alongside local believers and churches so that those who respond to the Gospel have opportunities for ongoing encouragement, teaching and community.</p></article>
@@ -39,10 +40,10 @@ export default function Partner(){
       <span className="eyebrow">FINANCIAL PARTNERSHIP</span>
       <h2 id="partner-expenses-title">What your generosity helps make possible.</h2>
       <p>Financial partnership helps us cover the practical costs of preparing for ministry, traveling and serving. These are the kinds of expenses that may be supported:</p>
-      <div className="partner-ways">
-        <article><span className="eyebrow">01 / PREPARATION</span><h3>Ministry training.</h3><p>Training fees, learning materials and preparation for evangelistic missions.</p></article>
-        <article><span className="eyebrow">02 / TRAVEL &amp; OUTREACH</span><h3>Getting there and serving.</h3><p>Flights, local transportation, mission-related travel costs, outreach resources and discipleship materials where needed.</p></article>
-        <article><span className="eyebrow">03 / DAILY NEEDS</span><h3>Life along the way.</h3><p>Accommodation, meals, insurance and other essential living expenses during training and ministry travel.</p></article>
+      <div className={layout.ledger}>
+        <article><div><span className="eyebrow">01 / PREPARATION</span><h3>Ministry training.</h3></div><div><p>Training fees, learning materials and preparation for evangelistic missions.</p></div></article>
+        <article><div><span className="eyebrow">02 / TRAVEL &amp; OUTREACH</span><h3>Getting there and serving.</h3></div><div><p>Flights, local transportation, mission-related travel costs, outreach resources and discipleship materials where needed.</p></div></article>
+        <article><div><span className="eyebrow">03 / DAILY NEEDS</span><h3>Life along the way.</h3></div><div><p>Accommodation, meals, insurance and other essential living expenses during training and ministry travel.</p></div></article>
       </div>
       <p>Actual costs vary from one trip to another. These categories are not a fixed budget or an allocation of every gift. If you would like to understand the needs of a particular mission before giving, <Link href="/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>we would be glad to talk with you</Link>.</p>
     </section>
@@ -59,7 +60,7 @@ export default function Partner(){
     <section className="partner-vision" aria-labelledby="partner-vision-title">
       <span className="eyebrow">THREE WAYS TO PARTNER</span>
       <h2 id="partner-vision-title">Let's carry the Gospel together.</h2>
-      <div className="partner-ways">
+      <div className={layout.openSteps}>
         <article><span className="eyebrow">01 / PRAYER</span><h3>Pray with us.</h3><p>Stand with us in prayer for open doors, boldness, wisdom and lasting fruit wherever God leads.</p></article>
         <article><span className="eyebrow">02 / GIVING</span><h3>Help us go.</h3><p>If you would like to support the work financially, you can give once or regularly, according to what you are able and willing to give.</p><Link className="blog-card-read" href="#giving">Ways to give <span aria-hidden="true">↓</span></Link></article>
         <article><span className="eyebrow">03 / PRACTICAL SUPPORT</span><h3>Share the vision.</h3><p>Connect us with churches or others who share this vision, or get in touch if you would like to explore serving together.</p><Link className="blog-card-read" href="/contact">Get in touch <span aria-hidden="true">↗</span></Link></article>
@@ -73,10 +74,10 @@ export default function Partner(){
       <span className="eyebrow">STAY CONNECTED</span>
       <h2 id="partner-connected-title">Let's keep walking together.</h2>
       <p>Whether or not you give financially, we would love for you to stay connected. Here are the ways we share ministry updates, testimonies and prayer requests as the journey unfolds.</p>
-      <div className="partner-ways">
-        <article><span className="eyebrow">01 / NEWSLETTER</span><h3>Letters from us.</h3><p>Sign up to receive our ministry news and updates by email.</p><Link className="blog-card-read" href="/#stay-connected">Join the newsletter <span aria-hidden="true">↗</span></Link></article>
-        <article><span className="eyebrow">02 / WHATSAPP</span><h3>Follow the journey.</h3><p>Join our WhatsApp channel for news from the road and prayer requests.</p><a className="blog-card-read" href="https://whatsapp.com/channel/0029Vb6jl7GEAKW7CeyUOx01" target="_blank" rel="noopener noreferrer">Join our channel <span aria-hidden="true">↗</span></a></article>
-        <article><span className="eyebrow">03 / PERSONAL CONTACT</span><h3>Let's talk.</h3><p>We would love to hear from you, answer questions about our plans and pray together.</p><Link className="blog-card-read" href="/contact">Contact us <span aria-hidden="true">↗</span></Link></article>
+      <div className={layout.connections}>
+        <article><div><span className="eyebrow">01 / NEWSLETTER</span><h3>Letters from us.</h3></div><div><p>Sign up to receive our ministry news and updates by email.</p><Link className="blog-card-read" href="/#stay-connected">Join the newsletter <span aria-hidden="true">↗</span></Link></div></article>
+        <article><div><span className="eyebrow">02 / WHATSAPP</span><h3>Follow the journey.</h3></div><div><p>Join our WhatsApp channel for news from the road and prayer requests.</p><a className="blog-card-read" href="https://whatsapp.com/channel/0029Vb6jl7GEAKW7CeyUOx01" target="_blank" rel="noopener noreferrer">Join our channel <span aria-hidden="true">↗</span></a></div></article>
+        <article><div><span className="eyebrow">03 / PERSONAL CONTACT</span><h3>Let's talk.</h3></div><div><p>We would love to hear from you, answer questions about our plans and pray together.</p><Link className="blog-card-read" href="/contact">Contact us <span aria-hidden="true">↗</span></Link></div></article>
       </div>
     </section>
     <section className="partner-closing">
