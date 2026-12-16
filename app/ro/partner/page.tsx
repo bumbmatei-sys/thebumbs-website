@@ -6,6 +6,7 @@ import { GivingMethods } from "@/components/giving-methods";
 import { PartnerBudget } from "@/components/partner-budget";
 import { MonthlyPartnership } from "@/components/monthly-partnership";
 import { PartnershipTrigger } from "@/components/partnership-dialog";
+import { PartnerPresentation, PartnerFAQ } from "@/components/partner-resources";
 
 export const metadata: Metadata = {title:"Devino partener",description:"Află unde ne pregătim să mergem, cum slujim și cum ne poți fi alături în rugăciune și dărnicie.",alternates:{canonical:"/ro/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -23,9 +24,9 @@ export default function Partner(){
       <h2 id="partner-journey-title">Următorul capitol.</h2>
       <p>Ne pregătim pentru o nouă etapă a slujirii noastre. Iată ce avem în plan, rămânând deschiși la călăuzirea Domnului.</p>
       <ol className={layout.timeline}>
-        <li><span className="eyebrow">IANUARIE – APRILIE 2027</span><h3>Orlando, SUA</h3><p>Ne pregătim să participăm la Evangelism Bootcamp, programul de pregătire al misiunii Christ for all Nations, care începe pe 26 ianuarie. Vom aprofunda evanghelizarea și ne vom pregăti pentru misiunea din Africa.</p></li>
+        <li><span className="eyebrow">IANUARIE – APRILIE 2027</span><h3>Orlando, SUA</h3><p>Ne pregătim să participăm la <a href="https://content.cfan.org/bootcamp/" target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline"}}>Evangelism Bootcamp</a>, programul intensiv de pregătire al Christ for all Nations, care începe pe 26 ianuarie și echipează evangheliști pentru evanghelizare personală și de masă în întreaga lume.</p></li>
         <li><span className="eyebrow">APRILIE – MAI 2027 · ÎN PLAN</span><h3>Tanzania</h3><p>Plănuim să mergem într-o misiune de evanghelizare, să vestim Evanghelia și să slujim alături de echipele de misiune și bisericile locale. După aceea, urmează să ne întoarcem în Orlando pentru a încheia programul Bootcamp în luna mai.</p></li>
-        <li><span className="eyebrow">DUPĂ BOOTCAMP · ÎN RUGĂCIUNE</span><h3>Asia și mai departe</h3><p>Avem pe inimă și Asia, în special locurile în care oamenii au avut puține ocazii să audă Evanghelia. Ne rugăm pentru uși deschise și colaborări. Destinațiile și datele nu sunt încă stabilite.</p></li>
+        <li><span className="eyebrow">DUPĂ BOOTCAMP · ÎN RUGĂCIUNE</span><h3>Asia și mai departe</h3><p>Avem multe uși deschise și oportunități de slujire în Asia. Ne rugăm să înțelegem unde dorește Dumnezeu să slujim în continuare. Destinațiile și datele nu sunt încă stabilite.</p></li>
       </ol>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">
@@ -67,7 +68,7 @@ export default function Partner(){
       <span className="eyebrow">TREI MODURI DE A FI PARTENER</span>
       <h2 id="partner-vision-title">Să ducem Evanghelia împreună.</h2>
       <div className={layout.openSteps}>
-        <article><span className="eyebrow">01 / RUGĂCIUNE</span><h3>Roagă-te alături de noi.</h3><p>Roagă-te pentru uși deschise, îndrăzneală, înțelepciune și roade care să rămână oriunde ne conduce Dumnezeu.</p></article>
+        <article><span className="eyebrow">01 / RUGĂCIUNE</span><h3>Roagă-te alături de noi.</h3><p>Credem că rugăciunea este o parte esențială a misiunii. Te invităm să te rogi alături de noi pentru călăuzirea Duhului Sfânt, îndrăzneală în vestirea Evangheliei, inimile oamenilor pe care îi întâlnim și ucenici care să-L urmeze pe Isus toată viața. Vom împărtăși mai multe despre parteneriatul în rugăciune pe măsură ce mergem înainte.</p></article>
         <article><span className="eyebrow">02 / DĂRNICIE</span><h3>Ajută-ne să mergem.</h3><p>Dacă îți dorești să ne fii alături financiar, poți dărui o singură dată sau regulat, în măsura în care poți și îți dorești.</p><PartnershipTrigger className="blog-card-read">Dăruiește</PartnershipTrigger></article>
         <article><span className="eyebrow">03 / AJUTOR PRACTIC</span><h3>Împărtășește viziunea.</h3><p>Ajută-ne să intrăm în legătură cu biserici sau cu oameni care au aceeași viziune ori scrie-ne dacă îți dorești să vedem cum am putea sluji împreună.</p><Link className="blog-card-read" href="/ro/contact">Scrie-ne <span aria-hidden="true">↗</span></Link></article>
       </div>
@@ -86,6 +87,8 @@ export default function Partner(){
         <article><div><span className="eyebrow">03 / CONTACT</span><h3>Hai să vorbim.</h3></div><div><p>Ne-am bucura să auzim de la tine, să răspundem întrebărilor despre planurile noastre și să ne rugăm împreună.</p><Link className="blog-card-read" href="/ro/contact">Contactează-ne <span aria-hidden="true">↗</span></Link></div></article>
       </div>
     </section>
+    <PartnerPresentation locale="ro"/>
+    <PartnerFAQ locale="ro"/>
     <section className="partner-closing">
       <span className="eyebrow">ÎMPREUNĂ, PENTRU SLAVA LUI</span>
       <h2>Pentru că Isus este vrednic, iar oamenii au nevoie să-L cunoască.</h2>
