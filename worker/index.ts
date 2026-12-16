@@ -1,4 +1,6 @@
-import { adminAPI, fundingProgress, adminIdentity, type AdminDB } from "./ministry-admin";
+import { adminAPI, fundingProgress, type AdminDB } from "./ministry-admin";
+
+import { adminAuth } from "./admin-auth";
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -6,8 +8,6 @@ interface Env {
   CONTACT_RECIPIENTS?: string;
   CONTACT_FROM_EMAIL?: string;
   NEWSLETTER_DB?: AdminDB;
-  ADMIN_ACCESS_ISSUER?: string;
-  ADMIN_ACCESS_AUD?: string;
 }
 type ContactPayload = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown; website?: unknown };
 const topics = new Set(["General question","Ministry invitation","Prayer and encouragement","Financial partnership"]);
@@ -163,10 +163,10 @@ async function registerPartnership(request: Request, env: Env): Promise<Response
 export default {
  async fetch(request: Request, env: Env): Promise<Response> {
    const url = new URL(request.url);
+   if(url.pathname==="/api/admin/login"||url.pathname==="/api/admin/logout") return adminAuth(request,env);
    if(url.pathname.startsWith("/api/admin/")) return adminAPI(request,env);
    if(url.pathname === "/api/funding-progress") return fundingProgress(env);
    if(url.hostname==="admin.thebumbs.com"){
-     if(!await adminIdentity(request,env))return new Response("Authentication required",{status:401,headers:{"cache-control":"private, no-store","x-robots-tag":"noindex"}});
      if(url.pathname==="/")return Response.redirect(url.origin+"/admin",302);
      if(!url.pathname.startsWith("/admin")&&!url.pathname.startsWith("/_next/")&&!url.pathname.startsWith("/cdn-cgi/"))return new Response("Not found",{status:404});
    }
