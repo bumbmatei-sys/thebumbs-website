@@ -5,6 +5,7 @@ import layout from "@/components/partner-layout.module.css";
 import { GivingMethods } from "@/components/giving-methods";
 import { PartnerBudget } from "@/components/partner-budget";
 import { MonthlyPartnership } from "@/components/monthly-partnership";
+import { PartnershipTrigger } from "@/components/partnership-dialog";
 
 export const metadata: Metadata = {title:"Partner With Us",description:"Discover our upcoming ministry plans, how we serve, and how to join us in prayer and giving as we share the Gospel and make disciples.",alternates:{canonical:"/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -15,7 +16,7 @@ export default function Partner(){
       <h1><span className="partner-headline-first">We're not looking for donors,</span><br/><em>but for partners.</em></h1>
       <p className="partner-hero-lead">Different roles. One mission. A shared reward.</p>
       <p className="partner-hero-body">We believe the Great Commission was never meant to be carried alone. Our desire is to go wherever God leads us, preach the Gospel, reveal the Father's love and make disciples of Jesus. We invite you to share in that mission through prayer, generosity and practical support. <Link style={{textDecoration:"underline",textUnderlineOffset:".18em"}} href="/journal/why-partners-not-donors">Why Partners, Not Donors?</Link></p>
-      <Link href="#giving" className="button partner-hero-action">Ways to give <span aria-hidden="true">↓</span></Link>
+      <PartnershipTrigger className="button partner-hero-action">Give</PartnershipTrigger>
     </section>
     <section className="partner-vision" aria-labelledby="partner-journey-title">
       <span className="eyebrow">WHERE WE'RE GOING</span>
@@ -68,13 +69,13 @@ export default function Partner(){
       <h2 id="partner-vision-title">Let's carry the Gospel together.</h2>
       <div className={layout.openSteps}>
         <article><span className="eyebrow">01 / PRAYER</span><h3>Pray with us.</h3><p>Stand with us in prayer for open doors, boldness, wisdom and lasting fruit wherever God leads.</p></article>
-        <article><span className="eyebrow">02 / GIVING</span><h3>Help us go.</h3><p>If you would like to support the work financially, you can give once or regularly, according to what you are able and willing to give.</p><Link className="blog-card-read" href="#giving">Ways to give <span aria-hidden="true">↓</span></Link></article>
+        <article><span className="eyebrow">02 / GIVING</span><h3>Help us go.</h3><p>If you would like to support the work financially, you can give once or regularly, according to what you are able and willing to give.</p><PartnershipTrigger className="blog-card-read">Give</PartnershipTrigger></article>
         <article><span className="eyebrow">03 / PRACTICAL SUPPORT</span><h3>Share the vision.</h3><p>Connect us with churches or others who share this vision, or get in touch if you would like to explore serving together.</p><Link className="blog-card-read" href="/contact">Get in touch <span aria-hidden="true">↗</span></Link></article>
       </div>
     </section>
     <section className="partner-giving" id="giving" aria-labelledby="partner-giving-title">
       <span className="eyebrow" id="partner-giving-title">WAYS TO GIVE</span>
-      <GivingMethods/>
+      <p>You can give directly through any of the methods below without completing the partnership form.</p><GivingMethods/>
     </section>
     <section className="partner-vision" aria-labelledby="partner-connected-title">
       <span className="eyebrow">STAY CONNECTED</span>
