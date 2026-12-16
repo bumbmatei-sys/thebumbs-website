@@ -1,6 +1,6 @@
 "use client";
 import {useCallback,useEffect,useRef,useState,type FormEvent,type ReactNode} from "react";
-import {LayoutDashboard,Users,Wallet,Receipt,Mail,RefreshCw,Search,Plus,Menu,LogOut,CheckCircle2,Clock,Target,HandHeart,X} from "lucide-react";
+import {LayoutDashboard,Users,Wallet,Receipt,Mail,RefreshCw,Search,Plus,Menu,LogOut,Clock,Target,HandHeart,X} from "lucide-react";
 import {Card,CardHeader,CardTitle,CardDescription,CardContent} from "./ui/card";
 import {Table,TableHeader,TableBody,TableHead,TableRow,TableCell} from "./ui/table";
 import {HomeKpiStrip} from "./ui/home-kpi-strip";
@@ -19,8 +19,8 @@ type Tab=typeof nav[number]["id"];
 type Modal={type:"partner";partner?:Partner}|{type:"contribution"}|{type:"expense"}|{type:"review";intent:Intent;decision:"confirmed"|"cancelled"}|{type:"void";kind:"contribution"|"expense";id:string};
 const money=(n:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(n/100);
 const day=()=>new Date().toISOString().slice(0,10);
-const statusLabel=(s:string)=>({pending:"Pending",active:"Active",paused:"Paused",inactive:"Inactive",one_time:"One-time",confirmed:"Confirmed",cancelled:"Declined"}[s]||s);
-const methodLabel=(s:string)=>({paypal:"PayPal",wise:"Wise",revolut:"Revolut",cashapp:"Cash App",bank:"Bank transfer",other:"Other"}[s]||s);
+const statusLabel=(s:string)=>(({pending:"Pending",active:"Active",paused:"Paused",inactive:"Inactive",one_time:"One-time",confirmed:"Confirmed",cancelled:"Declined"} as Record<string,string>)[s]||s);
+const methodLabel=(s:string)=>(({paypal:"PayPal",wise:"Wise",revolut:"Revolut",cashapp:"Cash App",bank:"Bank transfer",other:"Other"} as Record<string,string>)[s]||s);
 function Status({value}:{value:string}){return <span className={s.status} data-status={value}>{statusLabel(value)}</span>}
 function Empty({children}:{children:ReactNode}){return <div className={s.empty}>{children}</div>}
 function Panel({title,description,children,action}:{title:string;description?:string;children:ReactNode;action?:ReactNode}){return <Card className={s.panel}><CardHeader><div className={s.panelHeading}><div><CardTitle>{title}</CardTitle>{description&&<CardDescription>{description}</CardDescription>}</div>{action}</div></CardHeader><CardContent>{children}</CardContent></Card>}
