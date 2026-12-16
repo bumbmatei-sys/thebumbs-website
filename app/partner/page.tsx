@@ -1,3 +1,4 @@
+import { EvangelismBootcampLink } from "@/components/evangelism-bootcamp-link";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PartnerStoryCards } from "@/components/partner-story-cards";
@@ -20,9 +21,9 @@ export default function Partner(){
       <h2 id="partner-journey-title">The next chapter.</h2>
       <p>As we prepare for the next season of ministry, here is where we are headed. We hold our plans with open hands, trusting the Lord to guide us.</p>
       <ol className={layout.timeline}>
-        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations Evangelism Bootcamp, beginning January 26, with training in evangelism, ministry and preparation for the mission in Africa.</p></li>
-        <li><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete Bootcamp in May.</p></li>
-        <li><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Our hearts are also drawn toward Asia, especially places where people have had little opportunity to hear the Gospel. We are praying about future doors and partnerships; destinations and dates are not yet confirmed.</p></li>
+        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations <EvangelismBootcampLink />, beginning January 26, with training in evangelism, ministry and preparation for the mission in Africa.</p></li>
+        <li><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete <EvangelismBootcampLink label="Bootcamp" /> in May.</p></li>
+        <li><span className="eyebrow">BEYOND <EvangelismBootcampLink label="BOOTCAMP" /> · IN PRAYER</span><h3>Asia and beyond</h3><p>Our hearts are also drawn toward Asia, especially places where people have had little opportunity to hear the Gospel. We are praying about future doors and partnerships; destinations and dates are not yet confirmed.</p></li>
       </ol>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">
