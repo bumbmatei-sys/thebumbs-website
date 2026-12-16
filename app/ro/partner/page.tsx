@@ -23,7 +23,7 @@ export default function Partner(){
       <ol className={layout.timeline}>
         <li><span className="eyebrow">IANUARIE – APRILIE 2027</span><h3>Orlando, SUA</h3><p>Ne pregătim să participăm la <EvangelismBootcampLink />, programul de pregătire al misiunii Christ for all Nations, care începe pe 26 ianuarie. Vom aprofunda evanghelizarea și ne vom pregăti pentru misiunea din Africa.</p></li>
         <li><span className="eyebrow">APRILIE – MAI 2027 · ÎN PLAN</span><h3>Tanzania</h3><p>Plănuim să mergem într-o misiune de evanghelizare, să vestim Evanghelia și să slujim alături de echipele de misiune și bisericile locale. După aceea, urmează să ne întoarcem în Orlando pentru a încheia programul <EvangelismBootcampLink label="Bootcamp" /> în luna mai.</p></li>
-        <li><span className="eyebrow">DUPĂ <EvangelismBootcampLink label="BOOTCAMP" /> · ÎN RUGĂCIUNE</span><h3>Asia și mai departe</h3><p>Avem pe inimă și Asia, în special locurile în care oamenii au avut puține ocazii să audă Evanghelia. Ne rugăm pentru uși deschise și colaborări. Destinațiile și datele nu sunt încă stabilite.</p></li>
+        <li><span className="eyebrow">DUPĂ BOOTCAMP · ÎN RUGĂCIUNE</span><h3>Asia și mai departe</h3><p>Avem pe inimă și Asia, în special locurile în care oamenii au avut puține ocazii să audă Evanghelia. Ne rugăm pentru uși deschise și colaborări. Destinațiile și datele nu sunt încă stabilite.</p></li>
       </ol>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">

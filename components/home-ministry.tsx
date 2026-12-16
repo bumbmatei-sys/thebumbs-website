@@ -128,7 +128,7 @@ export function HomeMinistry({locale="en"}:{locale?:"en"|"ro"}) {
       </header>
       <ol ref={roadmap} className={partnerLayout.timeline+" "+styles.roadmap}>
         {c.plans.map(plan=><li key={plan.place}>
-          <span className="eyebrow"><EvangelismBootcampText text={plan.date}/></span><h3>{plan.place}</h3><p><EvangelismBootcampText text={plan.description}/></p>
+          <span className="eyebrow">{plan.date}</span><h3>{plan.place}</h3><p><EvangelismBootcampText text={plan.description}/></p>
         </li>)}
       </ol>
     </section>
