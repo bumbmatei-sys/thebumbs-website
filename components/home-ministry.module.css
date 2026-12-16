@@ -1,0 +1,24 @@
+.section{border-top:1px solid var(--line);padding:clamp(4.5rem,10vw,9rem) 0}
+.intro{max-width:62rem;margin-bottom:clamp(2rem,4vw,3.8rem)}
+.intro h2{font-size:clamp(2.6rem,6.6vw,6.5rem);line-height:1.04;letter-spacing:-.065em;margin:1rem 0 1.3rem;max-width:60rem}
+.intro p,.featureCaption p,.highlights p,.timeline p{font-size:clamp(1rem,1.55vw,1.2rem);line-height:1.7;color:var(--muted);max-width:42rem;margin:.75rem 0}
+.feature{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin:0;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.feature img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 62%;border-radius:clamp(.65rem,1.5vw,1.25rem)}
+.featureCaption{min-width:0;padding:1rem 0}
+.number{display:block;font-size:clamp(3.6rem,9vw,8rem);line-height:1;letter-spacing:-.07em;margin:1rem 0;font-weight:850;font-variant-numeric:tabular-nums}
+.textLink{display:inline-flex;align-items:center;gap:.65rem;font-weight:700;font-size:.95rem;margin-top:.7rem;text-decoration:underline;text-underline-offset:.25em}
+.textLink:hover{color:#FF886E}
+.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,4rem);margin:clamp(2rem,5vw,4rem) 0}
+.highlights article{border-top:1px solid var(--line);padding-top:1.5rem;min-width:0}
+.highlights h3{font-size:clamp(2rem,4.2vw,4.1rem);letter-spacing:-.055em;line-height:1.1;margin:.9rem 0}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,7vw,7rem);align-items:start}
+.next .intro{margin:0}.next .intro h2{font-size:clamp(2.6rem,5.8vw,5.5rem)}
+.next .intro :global(.button){margin-top:1.5rem}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:1rem;border-top:1px solid var(--line);padding:1.4rem 0}
+.timeline li:last-child{border-bottom:1px solid var(--line)}
+.index{font-size:.85rem;color:var(--muted);padding-top:.2rem;font-variant-numeric:tabular-nums}
+.timeline h3{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.2;margin:.6rem 0;letter-spacing:-.045em}
+.timeline p{font-size:1rem;margin:.5rem 0}
+@media(max-width:750px){.feature,.next{grid-template-columns:1fr;gap:1.4rem}.featureCaption{padding:0}.highlights{gap:1rem}.highlights h3{font-size:clamp(1.6rem,5.6vw,2.5rem)}.highlights p{font-size:.95rem}.next .intro{margin-bottom:1rem}.timeline li{grid-template-columns:1.6rem minmax(0,1fr)}}
+@media(max-width:380px){.highlights{grid-template-columns:1fr}}
