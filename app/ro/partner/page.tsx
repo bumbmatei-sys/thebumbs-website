@@ -48,7 +48,6 @@ export default function Partner(){
         <article><div><span className="eyebrow">02 / CĂLĂTORII ȘI MISIUNE</span><h3>Drumul și slujirea.</h3></div><div><p>Bilete de avion, transport local, alte cheltuieli de călătorie legate de misiune, resurse de evanghelizare și materiale de ucenicie, acolo unde este nevoie.</p></div></article>
         <article><div><span className="eyebrow">03 / NEVOI DE ZI CU ZI</span><h3>Viața de zi cu zi.</h3></div><div><p>Cazare, mâncare, asigurări și alte cheltuieli de trai necesare în perioadele de pregătire și în călătoriile misionare.</p></div></article>
       </div>
-      <p>Cheltuielile diferă de la o călătorie la alta. Aceste categorii nu reprezintă un buget fix și nici o repartizare exactă a fiecărui dar. Dacă vrei să afli mai multe despre nevoile unei anumite misiuni înainte de a dărui, <Link href="/ro/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>ne bucurăm să vorbim cu tine</Link>.</p>
       <PartnerBudget locale="ro"/>
       <MonthlyPartnership locale="ro"/>
     </section>
