@@ -54,6 +54,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
             <span>{post.category}</span>
           </nav>
           <h1 id="journal-article-title" className={styles.title}>{post.title}</h1>
+          {post.subtitle && <p className={styles.subtitle}>{post.subtitle}</p>}
           <div className={styles.byline}>
             <span className={styles.bylineName}>
               <img src={post.author.avatar} alt="" width={28} height={28} decoding="async" />
@@ -84,7 +85,14 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
                   if (partnerIndex !== -1 && next) {
                     return <p key={j}>{paragraph.slice(0, partnerIndex)}<Link href={journalPath(nextLocale, next.slug)}>{partnerAnchor}</Link>{paragraph.slice(partnerIndex + partnerAnchor.length)}</p>;
                   }
-                  const links = i === 0 ? post.references?.find((reference) => reference.paragraph === j)?.links : undefined;
+                  const quote = section.quotes?.find((entry) => entry.paragraph === j);
+                  if (quote) {
+                    return <figure className={styles.scripture} key={j}>
+                      <blockquote><p>{paragraph}</p></blockquote>
+                      <figcaption><a href={quote.href}>{quote.label}</a>{quote.note && <> ({quote.note})</>}</figcaption>
+                    </figure>;
+                  }
+                  const links = post.references?.find((reference) => (reference.section ?? 0) === i && reference.paragraph === j)?.links;
                   return <Fragment key={j}><p>{paragraph}{links?.length ? <> ({links.map((link, index) => <Fragment key={link.label}>{index > 0 && "; "}<a href={link.href}>{link.label}</a></Fragment>)})</> : null}</p>{i === newsletterSection && j === section.newsletterAfterParagraph && <JournalNewsletterCard locale={locale} />}</Fragment>;
                 })}
                 {section.image && (
@@ -92,7 +100,7 @@ export function BlogArticle({ post, locale = "en", audioSrc }: { post: BlogPost;
                 )}
               </section>
             ))}
-            {post.endLink && <p>{post.endLink.lead} <Link href={post.endLink.href}>{post.endLink.label}</Link>.</p>}
+            {post.endLink && <p>{post.endLink.lead && `${post.endLink.lead} `}<Link href={post.endLink.href}>{post.endLink.label}</Link>{post.endLink.lead && "."}</p>}
           </div>
 
           {next && <nav className={styles.continueReading} aria-label={labels.continueReading}>

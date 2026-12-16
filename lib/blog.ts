@@ -6,6 +6,7 @@ export type BlogPost = {
   slug: string;
   title: string;
   excerpt: string;
+  subtitle?: string;
   category: string;
   date: string;
   dateISO: string;
@@ -13,9 +14,9 @@ export type BlogPost = {
   cover: string;
   coverAlt: string;
   coverPosition?: string;
-  references?: { paragraph: number; links: { label: string; href: string }[] }[];
+  references?: { section?: number; paragraph: number; links: { label: string; href: string }[] }[];
   endLink?: { lead: string; label: string; href: string };
-  body: { heading?: string; paragraphs: string[]; image?: string; imageAlt?: string; imagePortrait?: boolean; newsletterAfterParagraph?: number }[];
+  body: { heading?: string; paragraphs: string[]; quotes?: { paragraph: number; label: string; href: string; note?: string }[]; image?: string; imageAlt?: string; imagePortrait?: boolean; newsletterAfterParagraph?: number }[];
 };
 
 const author = {
@@ -32,68 +33,228 @@ const partnership: BlogPost = {
   slug: partnershipSlug,
   author,
   title: "Why Partners, Not Donors?",
-  excerpt: "What a van, the story of David, and Paul’s letter to the Philippians teach us about sharing in the work of the gospel.",
+  excerpt: "What we witnessed in Thailand reminded us that those who go and those who send them share in the work of the Gospel.",
+  subtitle: "Different roles. One mission. A shared reward.",
   category: "Reflection",
   date: "December 6, 2026",
   dateISO: "2026-12-06",
-  readingMinutes: 3,
+  readingMinutes: 4,
   cover: "/images/journal/why-partners-shared-light.webp",
   coverAlt: "One candle passing its flame to another",
   coverPosition: "center",
-  body: [{ paragraphs: [
-    "Imagine Larisa and I run an orphanage. We have boxes of food ready to go, but no way to get them to the children. You hear about it and give the money for a van. We load the boxes and drive them over. The kids see us carry the food inside. They never see you. But without the van you helped buy, that food wouldn’t have reached them that day.",
-    "So who brought the children their food? We drove the van, but we brought them the food together.",
-    "When David went to rescue the families taken from Ziklag, some of his men stayed behind with the supplies. When he returned, he made sure those who stayed received the same share as those who fought.",
-    "We believe that same principle applies today. Those who go and those who help send them share the same reward in heaven. God sees the person praying at home and the person giving quietly just as clearly as He sees the people standing in front of a crowd.",
-    "Larisa and I don’t run an orphanage. But the same principle applies when we go to share the gospel. We might travel to different parts of the world, wherever God leads us. There, we get to tell people about Jesus and the love of the Father. Some may hear the gospel for the first time. Some may put their faith in Christ. They’ll see us, but they won’t see the people who prayed for them or helped make the trip possible. Without those partners, there are places we wouldn’t reach and people we wouldn’t get to tell about Jesus.",
-    "That’s why we say partners. Paul thanked the Philippians for their partnership in the gospel. When they sent him practical help, he wanted them to know that the fruit of their giving wasn’t his alone. That’s how we see it, too. We’re grateful for every gift, but the point isn’t to invest in Matei and Larisa. It’s to invest in a shared vision: that people would hear the gospel, know the Father’s love, and learn to follow Jesus.",
-    "When you partner with us, you’re not just supporting us. You’re helping bring the gospel to people who have never heard it, and you share in the eternal reward of that work.",
-    "Jesus said the gospel of the Kingdom would be proclaimed to all nations, and then the end would come. Peter speaks of waiting for and hastening the day of God.",
-    "That’s why we don’t want to simply wait for Jesus to return. We want to do our part by bringing the gospel where it hasn’t yet reached.",
-  ] }],
-  references: [
-    { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/bible/59/1SA.30.ESV" }] },
-    { paragraph: 5, links: [
-      { label: "Philippians 1:5", href: "https://www.bible.com/bible/59/PHP.1.ESV" },
-      { label: "Philippians 4:14–17", href: "https://www.bible.com/bible/59/PHP.4.ESV" },
-    ] },
-    { paragraph: 7, links: [
-      { label: "Matthew 24:14", href: "https://www.bible.com/bible/59/MAT.24.14.ESV" },
-      { label: "2 Peter 3:11–12", href: "https://www.bible.com/bible/59/2PE.3.11-12.ESV" },
-    ] },
+  body: [
+    {
+      "paragraphs": [
+        "In Thailand, we stood among thousands of people who had gathered to hear the Gospel. Some had never heard the name of Jesus before. Yet there they were, calling upon Him as their Lord and Savior.",
+        "As we witnessed this, we were reminded that what was happening in front of us was made possible by many people who were not standing there.",
+        "People who prayed. People who gave. People who helped prepare the way for the Gospel to reach that place.",
+        "Most of them would never meet the people in that crowd. They might never set foot in Thailand. Yet they had played a part in what was happening there.",
+        "Not everyone was there, but everyone had a part."
+      ]
+    },
+    {
+      "heading": "Different roles, the same reward",
+      "paragraphs": [
+        "In 1 Samuel 30, David went to rescue the families who had been taken captive from Ziklag. Some of his men were too exhausted to continue and remained behind with the supplies.",
+        "When David returned victorious, some of those who had fought didn't want to share the reward with those who had stayed behind.",
+        "But David saw things differently.",
+        "As his share is who goes down into the battle, so shall his share be who stays by the baggage. They shall share alike.",
+        "Different responsibilities, but the same reward.",
+        "We believe this reveals something beautiful about the Kingdom of God. The work of the Gospel is not accomplished only by those standing in front of a crowd.",
+        "God also sees those who pray in their homes, those who give quietly, and those who serve faithfully without ever being recognized publicly.",
+        "We believe that those who go and those who help send them share in the eternal reward of that work."
+      ],
+      "quotes": [
+        {
+          "paragraph": 3,
+          "label": "1 Samuel 30:24",
+          "href": "https://www.bible.com/bible/59/1SA.30.24.ESV"
+        }
+      ]
+    },
+    {
+      "heading": "Partnership in the Gospel",
+      "paragraphs": [
+        "When Paul wrote to the Philippians, he thanked them for their partnership in the Gospel.",
+        "Later, speaking about their financial generosity, he said:",
+        "Not that I seek the gift, but I seek the fruit that increases to your credit.",
+        "Paul understood that their generosity was more than financial assistance. They were participating alongside him in the work of the Gospel.",
+        "That is how we understand partnership, too.",
+        "Larisa and I have a desire to go wherever God leads us, to preach the Gospel, reveal the Father's love and make disciples of Jesus.",
+        "But we don't believe the Great Commission was ever meant to be carried alone.",
+        "Some go. Some send. Some intercede.",
+        "Together, we serve the same purpose."
+      ],
+      "quotes": [
+        {
+          "paragraph": 2,
+          "label": "Philippians 4:17",
+          "href": "https://www.bible.com/bible/59/PHP.4.17.ESV"
+        }
+      ]
+    },
+    {
+      "heading": "A vision greater than ourselves",
+      "paragraphs": [
+        "Jesus said that the Gospel of the Kingdom would be proclaimed throughout the whole world as a testimony to all nations.",
+        "Even today, there are people who have never heard the Gospel.",
+        "We don't want to simply wait for Jesus to return. We want to take part in the mission He entrusted to His Church.",
+        "Our desire is not only to see people respond to the Gospel, but to see them grow in their relationship with Jesus, become established in their identity in Christ and learn to follow Him in everyday life.",
+        "Accepting Jesus is not the finish line. It is the starting line."
+      ]
+    },
+    {
+      "heading": "Why partners, not donors?",
+      "paragraphs": [
+        "We are grateful for every gift, every prayer and every person who has encouraged us along the way.",
+        "When we speak about partnership, we are inviting people to share in a vision, rather than simply support two individuals.",
+        "A vision of people hearing the Gospel.",
+        "Of people discovering the Father's love.",
+        "Of people becoming disciples of Jesus.",
+        "Whether through prayer, financial generosity or practical support, there are different ways to participate in this mission.",
+        "If this is a vision you share, we would love to connect with you, tell you more about where we are headed and explore how we could serve together.",
+        "Different roles. One mission. A shared reward.",
+        "All glory belongs to Jesus.",
+        "With love,",
+        "Matei & Larisa"
+      ]
+    }
   ],
-  endLink: { lead: "If you’d like to take part in that with us, here’s", label: "how to partner with us in prayer or through giving", href: "/partner" },
+  references: [
+    {
+      "section": 2,
+      "paragraph": 0,
+      "links": [
+        {
+          "label": "Philippians 1:5",
+          "href": "https://www.bible.com/bible/59/PHP.1.5.ESV"
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "paragraph": 0,
+      "links": [
+        {
+          "label": "Matthew 24:14",
+          "href": "https://www.bible.com/bible/59/MAT.24.14.ESV"
+        }
+      ]
+    }
+  ],
+  endLink: {"lead": "", "label": "Discover how to partner with us", "href": "/partner"},
 };
 const partnershipRo: BlogPost = {
   ...partnership,
   title: "De ce parteneri, nu susținători?",
-  excerpt: "Ce ne învață o dubă, povestea lui David și scrisoarea lui Pavel către filipeni despre cum luăm parte împreună la lucrarea Evangheliei.",
+  excerpt: "Ce am trăit în Thailanda ne-a amintit că la lucrarea Evangheliei iau parte și cei care merg, și cei care îi ajută să meargă.",
+  subtitle: "Roluri diferite. O singură misiune. Aceeași răsplată.",
   category: "Reflecție",
   date: "6 decembrie 2026",
   coverAlt: "O lumânare o aprinde pe cealaltă",
-  body: [{ paragraphs: [
-    "Imaginați-vă că eu și Larisa avem grijă de un orfelinat. Avem cutii pline cu mâncare, dar nu avem cu ce să le ducem copiilor. Aflați de asta și ne dați banii pentru o dubă. Noi încărcăm cutiile și le ducem acolo. Copiii ne văd pe noi intrând cu mâncarea. Pe voi nu vă văd. Dar fără duba pe care ne-ați ajutat s-o cumpărăm, mâncarea n-ar fi ajuns la ei în ziua aceea.",
-    "Atunci cine le-a dus copiilor mâncarea? Noi am condus duba, dar mâncarea le-am dus-o împreună.",
-    "Când David a plecat să-i salveze pe cei luați prizonieri din Țiclag, o parte dintre oamenii lui au rămas să păzească proviziile. La întoarcere, David a avut grijă ca cei care au rămas în urmă să primească aceeași parte ca cei care au luptat.",
-    "Credem că același lucru e valabil și astăzi. Cei care merg și cei care îi ajută să plece au parte de aceeași răsplată în cer. Dumnezeu îi vede la fel de bine pe cei care se roagă acasă sau dăruiesc fără să știe nimeni cum îi vede și pe cei care vorbesc în fața unei mulțimi.",
-    "Eu și Larisa nu avem un orfelinat. Dar lucrurile stau la fel când mergem să vestim Evanghelia. S-ar putea să ajungem în diferite locuri din lume, oriunde ne va călăuzi Dumnezeu. Acolo le putem vorbi oamenilor despre Isus și despre dragostea Tatălui. Unii poate vor auzi Evanghelia pentru prima dată. Alții poate își vor pune credința în Hristos. Ne vor vedea pe noi, dar nu-i vor vedea pe cei care s-au rugat pentru ei sau ne-au ajutat să ajungem acolo. Fără acești parteneri, n-am ajunge în unele locuri și n-am avea ocazia să le vorbim unor oameni despre Isus.",
-    "De aceea spunem parteneri. Pavel le-a mulțumit filipenilor pentru că au luat parte alături de el la lucrarea Evangheliei. Când l-au ajutat cu ce avea nevoie, a vrut ca ei să știe că au și ei parte de rodul acelei lucrări. Așa vedem și noi lucrurile. Suntem recunoscători pentru fiecare dar, dar nu despre noi doi e vorba. Împreună ne dorim același lucru: ca oamenii să audă Evanghelia, să cunoască dragostea Tatălui și să învețe să-L urmeze pe Isus.",
-    "Când deveniți partenerii noștri, nu ne susțineți doar pe noi. Ajutați ca Evanghelia să ajungă la oameni care nu au mai auzit-o niciodată și aveți și voi parte de răsplata veșnică a acestei lucrări.",
-    "Isus a spus că Evanghelia Împărăției va fi vestită tuturor neamurilor și că apoi va veni sfârșitul. Petru vorbește despre așteptarea și grăbirea zilei lui Dumnezeu.",
-    "De aceea nu vrem să stăm pur și simplu să așteptăm revenirea lui Isus. Vrem să ne facem partea, ducând Evanghelia acolo unde încă n-a ajuns.",
-  ] }],
-  references: [
-    { paragraph: 2, links: [{ label: "1 Samuel 30:9–10, 21–25", href: "https://www.bible.com/ro/bible/191/1SA.30.VDC" }] },
-    { paragraph: 5, links: [
-      { label: "Filipeni 1:5", href: "https://www.bible.com/ro/bible/191/PHP.1.5.VDC" },
-      { label: "Filipeni 4:14–17", href: "https://www.bible.com/ro/bible/191/PHP.4.14-17.VDC" },
-    ] },
-    { paragraph: 7, links: [
-      { label: "Matei 24:14", href: "https://www.bible.com/ro/bible/191/MAT.24.14.VDC" },
-      { label: "2 Petru 3:11–12", href: "https://www.bible.com/ro/bible/191/2PE.3.11-12.VDC" },
-    ] },
+  body: [
+    {
+      "paragraphs": [
+        "În Thailanda, eram în mijlocul a mii de oameni care se adunaseră să audă Evanghelia. Unii nu mai auziseră niciodată Numele lui Isus. Și totuși, acolo, înaintea ochilor noștri, Îl chemau ca Domn și Mântuitor.",
+        "Privindu-i, ne-am amintit de oamenii care nu erau acolo, dar care au făcut posibil ceea ce vedeam.",
+        "Oameni care s-au rugat. Oameni care au dăruit. Oameni care au pregătit calea ca Evanghelia să ajungă în locul acela.",
+        "Cei mai mulți dintre ei nu aveau să-i întâlnească niciodată pe oamenii din mulțime. Poate că nu vor ajunge niciodată în Thailanda. Și totuși, au avut și ei o parte în ceea ce se întâmpla acolo.",
+        "Nu toți au fost acolo, dar toți au avut o parte."
+      ]
+    },
+    {
+      "heading": "Roluri diferite, aceeași răsplată",
+      "paragraphs": [
+        "În 1 Samuel 30, David a plecat să salveze familiile luate captive din Țiclag. Unii dintre oamenii lui erau prea obosiți să meargă mai departe, așa că au rămas în urmă să păzească proviziile.",
+        "Când David s-a întors biruitor, unii dintre cei care luptaseră n-au vrut să împartă prada cu cei rămași în urmă.",
+        "Dar David a văzut lucrurile altfel.",
+        "Cel care a mers la luptă să primească aceeași parte ca acela care a rămas să păzească proviziile. Să împartă totul în mod egal.",
+        "Au avut responsabilități diferite, dar au primit aceeași răsplată.",
+        "Credem că aici se vede ceva frumos din Împărăția lui Dumnezeu. La lucrarea Evangheliei nu iau parte doar cei care stau în fața unei mulțimi.",
+        "Dumnezeu îi vede și pe cei care se roagă acasă, pe cei care dăruiesc fără să atragă atenția și pe cei care slujesc cu credincioșie, chiar dacă nimeni nu le recunoaște slujirea în public.",
+        "Credem că cei care merg și cei care îi ajută să meargă au parte de aceeași răsplată în cer."
+      ],
+      "quotes": [
+        {
+          "paragraph": 3,
+          "label": "1 Samuel 30:24",
+          "href": "https://www.bible.com/ro/bible/191/1SA.30.24.VDC",
+          "note": "redare în cuvinte proprii"
+        }
+      ]
+    },
+    {
+      "heading": "Parteneri în lucrarea Evangheliei",
+      "paragraphs": [
+        "Când le-a scris filipenilor, Pavel le-a mulțumit pentru că au luat parte alături de el la lucrarea Evangheliei.",
+        "Mai târziu, vorbind despre dărnicia lor, le-a spus:",
+        "Nu darul îl caut, ci rodul care crește în folosul vostru.",
+        "Pavel a înțeles că dărnicia lor însemna mai mult decât ajutor financiar. Prin darurile lor, lucrau alături de el pentru Evanghelie.",
+        "Așa înțelegem și noi ce înseamnă să fim parteneri.",
+        "Eu și Larisa ne dorim să mergem oriunde ne călăuzește Dumnezeu, să vestim Evanghelia, să le arătăm oamenilor dragostea Tatălui și să facem ucenici ai lui Isus.",
+        "Credem că Marea Trimitere nu ne-a fost încredințată ca s-o împlinim de unii singuri.",
+        "Unii merg. Alții îi ajută să meargă. Alții mijlocesc în rugăciune.",
+        "Împreună slujim aceluiași scop."
+      ],
+      "quotes": [
+        {
+          "paragraph": 2,
+          "label": "Filipeni 4:17",
+          "href": "https://www.bible.com/ro/bible/191/PHP.4.17.VDC",
+          "note": "redare în cuvinte proprii"
+        }
+      ]
+    },
+    {
+      "heading": "O viziune mai mare decât noi",
+      "paragraphs": [
+        "Isus a spus că Evanghelia Împărăției va fi vestită în toată lumea, ca mărturie pentru toate neamurile.",
+        "Și astăzi sunt oameni care n-au auzit niciodată Evanghelia.",
+        "Nu vrem doar să așteptăm revenirea lui Isus. Vrem să ne facem partea în misiunea pe care El a încredințat-o Bisericii Sale.",
+        "Ne dorim să-i vedem pe oameni răspunzând Evangheliei, dar și crescând în relația lor cu Isus, înțelegând tot mai bine cine sunt în Hristos și învățând să-L urmeze în viața de zi cu zi.",
+        "Când Îl primești pe Isus, nu ai ajuns la linia de sosire. Ai ajuns la linia de plecare."
+      ]
+    },
+    {
+      "heading": "De ce parteneri, nu susținători?",
+      "paragraphs": [
+        "Suntem recunoscători pentru fiecare dar, pentru fiecare rugăciune și pentru fiecare om care ne-a încurajat pe parcurs.",
+        "Când vorbim despre parteneriat, vă invităm să împărtășiți o viziune cu noi, nu doar să ne susțineți pe noi doi.",
+        "O viziune în care oamenii aud Evanghelia.",
+        "Descoperă dragostea Tatălui.",
+        "Devin ucenici ai lui Isus.",
+        "Fie prin rugăciune, prin dăruire sau prin ajutor practic, fiecare poate lua parte la misiunea aceasta.",
+        "Dacă împărtășiți această viziune, ne-ar face bucurie să stăm de vorbă, să vă spunem mai multe despre ce urmează și să vedem cum am putea sluji împreună.",
+        "Roluri diferite. O singură misiune. Aceeași răsplată.",
+        "Toată slava Îi aparține lui Isus.",
+        "Cu drag,",
+        "Matei și Larisa"
+      ]
+    }
   ],
-  endLink: { lead: "Dacă vreți să luați parte la lucrarea aceasta, puteți afla", label: "cum să ne fiți alături în rugăciune sau prin dărnicie", href: "/ro/partner" },
+  references: [
+    {
+      "section": 2,
+      "paragraph": 0,
+      "links": [
+        {
+          "label": "Filipeni 1:5",
+          "href": "https://www.bible.com/ro/bible/191/PHP.1.5.VDC"
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "paragraph": 0,
+      "links": [
+        {
+          "label": "Matei 24:14",
+          "href": "https://www.bible.com/ro/bible/191/MAT.24.14.VDC"
+        }
+      ]
+    }
+  ],
+  endLink: {"lead": "", "label": "Află cum poți deveni partener", "href": "/ro/partner"},
 };
 const posts: Record<JournalLocale, BlogPost[]> = {
   en: [{ ...{

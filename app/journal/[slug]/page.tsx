@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { BlogArticle } from "@/components/blog-article";
-import { getBlogPost, getBlogPosts, partnershipSlug } from "@/lib/blog";
+import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { journalArticleMetadata } from "@/lib/journal-metadata";
 
 const locale = "en";
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const post = await resolvePost(params);
   const narration: Record<string, string | undefined> = {
+    "why-partners-not-donors": "/audio/why-partners-not-donors-en-cedar-dec2026.mp3",
     "why-were-keeping-a-journal": "/audio/why-were-keeping-a-journal-en-cedar.mp3",
-    [partnershipSlug]: "/audio/why-partners-not-donors-en-cedar.mp3?v=5",
     "when-jesus-is-worth-everything": "/audio/when-jesus-is-worth-everything-en-cedar.mp3",
     "beyond-the-past-redeemed-by-love": "/audio/teen-challenge-en-cedar.mp3",
   };
