@@ -35,6 +35,7 @@ const copy = {
 export function PartnerBudget({ locale = "en" }: { locale?: "en" | "ro" }) {
   const c = copy[locale];
   const format = (n: number) => new Intl.NumberFormat(locale === "ro" ? "ro-RO" : "en-US", { maximumFractionDigits: 0 }).format(n);
+  const share = new Intl.NumberFormat(locale === "ro" ? "ro-RO" : "en-US", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const money = (n: number) => locale === "ro" ? format(n) + " USD" : "$" + format(n);
   const values = categories.map(item => item.amount);
   const total = values.reduce((sum, value) => sum + value, 0);
@@ -63,7 +64,7 @@ export function PartnerBudget({ locale = "en" }: { locale?: "en" | "ro" }) {
           <table>
             <thead><tr><th scope="col">{c.category}</th><th scope="col">{c.amount}</th><th scope="col">{c.share}</th></tr></thead>
             <tbody>{categories.map((item, i) => (
-              <tr key={item.en}><th scope="row"><span className={styles.swatch} style={{background:item.color}} />{item[locale]}</th><td>{format(values[i])}</td><td>{Math.round(segments[i].percent)}%</td></tr>
+              <tr key={item.en}><th scope="row"><span className={styles.swatch} style={{background:item.color}} />{item[locale]}</th><td>{format(values[i])}</td><td>{share.format(values[i] / total)}</td></tr>
             ))}</tbody>
             <tfoot><tr><th scope="row">{c.total}</th><td>{format(total)}</td><td>100%</td></tr></tfoot>
           </table>
