@@ -31,7 +31,9 @@ function matches(query:string,...values:(string|null|undefined)[]){return values
 export function MinistryAdmin(){
  const [tab,setTab]=useState<Tab>("overview"),[data,setData]=useState<Data|null>(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[query,setQuery]=useState(""),[menu,setMenu]=useState(false),[modal,setModal]=useState<Modal|null>(null),[busy,setBusy]=useState(false),[formError,setFormError]=useState("");
  const modalRef=useRef<HTMLDialogElement>(null),inFlight=useRef(false);
- const load=useCallback(async()=>{if(inFlight.current)return;inFlight.current=true;try{const r=await fetch("/api/admin/dashboard",{cache:"no-store",credentials:"same-origin",headers:{accept:"application/json"}});if(r.status===401||r.status===403){setData(null);setError("Sign in through the protected admin subdomain to view live records.");return;}if(!r.ok)throw Error();const v=await r.json() as Data;if(!v.actor||!v.totals||!Array.isArray(v.partners))throw Error();setData(v);setError("");}catch{setData(null);setError("The live dashboard is unavailable. Check authentication and database setup.");}finally{setLoading(false);inFlight.current=false;}},[]);
+ const [needsLogin,setNeedsLogin]=useState(false),[loginBusy,setLoginBusy]=useState(false),[loginError,setLoginError]=useState("");
+ const authVersion=useRef(0);
+ const load=useCallback(async()=>{if(inFlight.current)return;inFlight.current=true;const version=authVersion.current;try{const r=await fetch("/api/admin/dashboard",{cache:"no-store",credentials:"same-origin",headers:{accept:"application/json"}});if(version!==authVersion.current)return;if(r.status===401||r.status===403){setData(null);setNeedsLogin(true);setError("");return;}if(!r.ok)throw Error();const v=await r.json() as Data;if(!v.actor||!v.totals||!Array.isArray(v.partners))throw Error();if(version!==authVersion.current)return;setData(v);setNeedsLogin(false);setError("");}catch{if(version===authVersion.current){setData(null);setError("The live dashboard is unavailable. Check authentication and database setup.");}}finally{setLoading(false);inFlight.current=false;}},[]);
  useEffect(()=>{void load();const timer=setInterval(()=>{if(document.visibilityState==="visible")void load();},15000);const visible=()=>{if(document.visibilityState==="visible")void load();};document.addEventListener("visibilitychange",visible);return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",visible);};},[load]);
  useEffect(()=>{if(modal){setFormError("");modalRef.current?.showModal();}else if(modalRef.current?.open)modalRef.current.close();},[modal]);
  const go=(t:Tab)=>{setTab(t);setQuery("");setMenu(false);};
@@ -43,12 +45,30 @@ export function MinistryAdmin(){
  else if(modal.type==="review")void save({action:"review_intention",id:modal.intent.id,decision:modal.decision});
  else void save({action:"void_"+modal.kind,id:modal.id});
  };
+ async function login(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();if(loginBusy)return;setLoginBusy(true);setLoginError("");
+  const form=e.currentTarget,fields=new FormData(form);
+  try{
+   const r=await fetch("/api/admin/login",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({username:fields.get("username"),password:fields.get("password")})});
+   const result=await r.json();if(!r.ok||!result.ok)throw Error(result.error||"Sign-in failed.");
+   form.reset();window.location.reload();
+  }catch(e){setLoginError(e instanceof Error?e.message:"Sign-in failed.");}finally{setLoginBusy(false);}
+ }
+ async function logout(){
+  if(loginBusy)return;setLoginBusy(true);setLoginError("");
+  try{
+   const r=await fetch("/api/admin/logout",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:"{}"});
+   if(!r.ok)throw Error("Unable to sign out. Please try again.");
+   authVersion.current++;setData(null);setModal(null);setNeedsLogin(true);window.location.reload();
+  }catch(e){setError(e instanceof Error?e.message:"Unable to sign out.");}finally{setLoginBusy(false);}
+ }
  const t=data?.totals,locked=!data;
  const actions=<Btn secondary onClick={()=>void load()}><RefreshCw size={16}/> Refresh</Btn>;
  const partnerRows=data?.partners.filter(p=>matches(query,p.full_name,p.email,p.status))||[];
  const pending=data?.intentions.filter(i=>i.status==="pending")||[];
+ if(needsLogin&&!data)return <div className={s.loginPage} data-ministry-admin><section className={s.loginCard}><div className={s.mark}>B</div><div><h1>THEBUMBS Admin</h1><p>Sign in to your ministry workspace.</p></div><form onSubmit={login}><label>Username<input name="username" required autoComplete="username" maxLength={64} autoCapitalize="none" spellCheck={false}/></label><label>Password<input name="password" type="password" required autoComplete="current-password" maxLength={256}/></label>{loginError&&<p role="alert" className={s.notice}>{loginError}</p>}<button type="submit" className={s.primary} disabled={loginBusy}>{loginBusy?"Signing in…":"Sign in"}</button></form></section></div>;
  return <div className={s.admin} data-ministry-admin>
-  <aside className={s.sidebar} data-open={menu}><div className={s.brand}><div className={s.mark}>B</div><div><strong>THEBUMBS</strong><small>Ministry workspace</small></div><button className={s.closeMenu} aria-label="Close menu" onClick={()=>setMenu(false)}><X size={20}/></button></div><span className={s.navLabel}>WORKSPACE</span><nav aria-label="Admin navigation">{nav.map(({id,label,Icon})=><button key={id} type="button" data-active={tab===id} onClick={()=>go(id)}><Icon size={18}/>{label}</button>)}</nav><div className={s.account}><span className={s.muted}>{data?.actor||"Private administration"}</span><a href={data?"/cdn-cgi/access/logout":"https://admin.thebumbs.com"}><LogOut size={15}/>{data?"Sign out":"Sign in"}</a></div></aside>
+  <aside className={s.sidebar} data-open={menu}><div className={s.brand}><div className={s.mark}>B</div><div><strong>THEBUMBS</strong><small>Ministry workspace</small></div><button className={s.closeMenu} aria-label="Close menu" onClick={()=>setMenu(false)}><X size={20}/></button></div><span className={s.navLabel}>WORKSPACE</span><nav aria-label="Admin navigation">{nav.map(({id,label,Icon})=><button key={id} type="button" data-active={tab===id} onClick={()=>go(id)}><Icon size={18}/>{label}</button>)}</nav><div className={s.account}><span className={s.muted}>{data?.actor||"Private administration"}</span>{data?<button type="button" className={s.signOut} onClick={()=>void logout()} disabled={loginBusy}><LogOut size={15}/> Sign out</button>:<button type="button" className={s.signOut} onClick={()=>setNeedsLogin(true)}>Sign in</button>}</div></aside>
   <main className={s.main}>
     <header className={s.top}><button className={s.mobileMenu} onClick={()=>setMenu(!menu)} aria-label="Open menu"><Menu size={23}/></button><span>Ministry <span className={s.slash}>/</span> {nav.find(n=>n.id===tab)?.label}</span>{actions}</header>
     <div className={s.content}>
