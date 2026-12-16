@@ -6,7 +6,8 @@ interface Env {
   NEWSLETTER_DB?: {
     prepare(sql: string): {
       bind(...params: (string | number | null)[]): {
-        run(): Promise<{success: boolean}>;
+        run(): Promise<{success: boolean;meta?:{changes?:number}}>;
+        first<T>(): Promise<T|null>;
       };
     };
   };
@@ -100,9 +101,72 @@ async function unsubscribeNewsletter(request: Request, env: Env): Promise<Respon
   } catch{return json({error:"Could not update subscription. Please try again."},502);}
 }
 
+
+async function registerPartnership(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  if (request.method !== "POST") return json({error:"Method not allowed"},405);
+  if (request.headers.get("origin") !== url.origin) return json({error:"Invalid origin"},403);
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return json({error:"Expected JSON"},415);
+  if (Number(request.headers.get("content-length")||0)>3000) return json({error:"Message too large"},413);
+  let fields: Record<string,unknown>;
+  try {
+    const raw=await request.text();
+    if(raw.length>3000) return json({error:"Message too large"},413);
+    const parsed:unknown=JSON.parse(raw);
+    if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)) return json({error:"Invalid request"},400);
+    fields=parsed as Record<string,unknown>;
+  }catch{return json({error:"Invalid request"},400);}
+  if(fields.website) return json({ok:true});
+  const name=typeof fields.name==="string"?fields.name.trim().replace(/\s+/g," "):"";
+  const email=typeof fields.email==="string"?fields.email.trim().toLowerCase():"";
+  const amount=fields.amountCents;
+  const frequency=fields.frequency;
+  const method=fields.method;
+  const locale=fields.locale==="ro"?"ro":"en";
+  if(fields.consent!==true||name.length<2||name.length>120||email.length>254||!emailPattern.test(email)||typeof amount!=="number"||!Number.isInteger(amount)||amount<1||amount>10000000||(frequency!=="monthly"&&frequency!=="once")||typeof method!=="string"||!["paypal","wise","revolut","cashapp","bank"].includes(method))return json({error:"Invalid partnership details"},400);
+  const db=env.NEWSLETTER_DB;
+  if(!db)return json({error:"Partnership registration unavailable"},503);
+  let unsubscribeUrl:string|undefined;
+  let welcomeSent=false;
+  let newsletterSaved:boolean|undefined;
+  try {
+    const recent=await db.prepare("SELECT COUNT(*) AS count FROM partnership_intentions WHERE email=? AND created_at>=datetime('now','-1 day')").bind(email).first<{count:number}>();
+    if((recent?.count??0)>=5)return json({error:"Too many submissions. Please use direct giving or try again later."},429);
+    const id=crypto.randomUUID();
+    const result=await db.prepare("INSERT OR IGNORE INTO partnership_intentions (id,full_name,email,amount_cents,frequency,payment_method,locale,newsletter_requested,submission_day) VALUES (?,?,?,?,?,?,?,?,date('now'))").bind(id,name,email,amount,frequency,method,locale,fields.updates===true?1:0).run();
+    if(!result.success)return json({error:"Could not save partnership intention"},502);
+    // Duplicate submissions do not send another welcome email or reset newsletter tokens.
+    if(!result.meta?.changes)return json({ok:true,welcomeSent:false});
+    if(fields.updates===true){
+      try{
+        const subscription=await subscribeNewsletter(new Request(url.origin+"/api/newsletter",{method:"POST",headers:{"content-type":"application/json","origin":url.origin},body:JSON.stringify({name,email,consent:true})}),env);
+        const data=await subscription.json() as {ok?:boolean;unsubscribeUrl?:string};
+        newsletterSaved=subscription.ok&&data.ok===true;
+        unsubscribeUrl=newsletterSaved?data.unsubscribeUrl:undefined;
+      }catch{newsletterSaved=false;}
+    }
+    // A public form must not become an unrestricted email relay. Limit welcome
+    // emails to the first recorded intention per address per 24 hours.
+    if((recent?.count??0)===0&&env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL){
+      const ro=locale==="ro";
+      const chosen=new Intl.NumberFormat(ro?"ro-RO":"en-US",{style:"currency",currency:"USD"}).format(amount/100);
+      const text=ro
+        ? "Îți mulțumim pentru dorința de a lua parte la misiune. Am înregistrat intenția ta de a dărui "+chosen+(frequency==="monthly"?" lunar. Momentan, site-ul nu permite donații recurente automate; te rugăm să dăruiești manual în fiecare lună.":".")+" Nu am încasat nicio plată. Poți dărui prin https://thebumbs.com/ro/partner#giving. Cu drag, Matei și Larisa."
+        : "Thank you for your desire to share in the mission. We recorded your intention to give "+chosen+(frequency==="monthly"?" monthly. At the moment, our website does not support automatic recurring donations; please give manually each month.":".")+" No payment has been received through this form. You can give at https://thebumbs.com/partner#giving. With love, Matei and Larisa.";
+      const message=text+(unsubscribeUrl?"\n\n"+(ro?"Gestionează abonamentul: ":"Manage newsletter subscription: ")+url.origin+unsubscribeUrl:"");
+      try{
+        const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"authorization":"Bearer "+env.RESEND_API_KEY,"content-type":"application/json","Idempotency-Key":"partnership-"+id},body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[email],subject:ro?"Îți mulțumim pentru parteneriat":"Thank you for your partnership intention",text:message})});
+        welcomeSent=response.ok;
+      }catch{welcomeSent=false;}
+    }
+    return json({ok:true,welcomeSent,newsletterSaved,unsubscribeUrl});
+  }catch{return json({error:"Could not save partnership intention"},502);}
+}
+
 export default {
  async fetch(request: Request, env: Env): Promise<Response> {
    const url = new URL(request.url);
+   if(url.pathname === "/api/partnership") return registerPartnership(request, env);
    if(url.pathname === "/api/newsletter") return subscribeNewsletter(request, env);
    if(url.pathname === "/api/newsletter/unsubscribe") return unsubscribeNewsletter(request, env);
    if(url.pathname !== "/api/contact") return env.ASSETS.fetch(request);
