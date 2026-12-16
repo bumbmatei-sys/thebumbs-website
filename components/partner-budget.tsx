@@ -3,7 +3,7 @@ import styles from "./partner-budget.module.css";
 const categories = [
   { en: "Bootcamp & Tanzania", ro: "Bootcamp și Tanzania", amount: 12000, color: "#C96A50" },
   { en: "Living expenses in Orlando", ro: "Cheltuieli de trai în Orlando", amount: 4000, color: "#C6A46B" },
-  { en: "Accommodation in Orlando", ro: "Cazare în Orlando", amount: 4500, color: "#8C9369" },
+  { en: "Accommodation in Orlando", ro: "Cazare în Orlando", amount: 4000, color: "#8C9369" },
   { en: "Transportation", ro: "Transport", amount: 3000, color: "#72949C" },
   { en: "Equipment", ro: "Echipamente", amount: 2000, color: "#A78A9E" },
   { en: "Cluj–Orlando flights", ro: "Zboruri Cluj–Orlando", amount: 2400, color: "#D8C6B0" },
