@@ -4,6 +4,7 @@ import { PartnerStoryCards } from "@/components/partner-story-cards";
 import layout from "@/components/partner-layout.module.css";
 import { GivingMethods } from "@/components/giving-methods";
 import { PartnerBudget } from "@/components/partner-budget";
+import { MonthlyPartnership } from "@/components/monthly-partnership";
 
 export const metadata: Metadata = {title:"Devino partener",description:"Află unde ne pregătim să mergem, cum slujim și cum ne poți fi alături în rugăciune și dărnicie.",alternates:{canonical:"/ro/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -48,6 +49,7 @@ export default function Partner(){
       </div>
       <p>Cheltuielile diferă de la o călătorie la alta. Aceste categorii nu reprezintă un buget fix și nici o repartizare exactă a fiecărui dar. Dacă vrei să afli mai multe despre nevoile unei anumite misiuni înainte de a dărui, <Link href="/ro/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>ne bucurăm să vorbim cu tine</Link>.</p>
       <PartnerBudget locale="ro"/>
+      <MonthlyPartnership locale="ro"/>
     </section>
     <section className={`partner-vision ${layout.stories}`} aria-labelledby="partner-stories-title">
       <div>
