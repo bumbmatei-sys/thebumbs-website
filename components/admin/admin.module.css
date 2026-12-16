@@ -1,7 +1,4 @@
 .admin{--surface:#fff;--background:#f7f8f6;--foreground:#262923;--muted:#6d7268;--border:#e4e6df;--primary:#867e32;--card-pad:20px;--card-gap:14px;--card-header-gap:5px;display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100dvh;background:var(--background);color:var(--foreground);font:14px/1.5 Arial,Helvetica,sans-serif}
-:global(body):has(.admin){background:#f7f8f6;color:#262923}
-:global(body):has(.admin) :global(.container){max-width:none;padding:0}
-:global(body):has(.admin) :global(.container>.site-header),:global(body):has(.admin) :global(.container>.dock),:global(body):has(.admin) :global(.container>footer){display:none}
 .admin *{box-sizing:border-box}
 .admin h1,.admin h2,.admin h3{font-family:inherit;color:inherit;letter-spacing:-.035em;font-weight:650;line-height:1.2;margin:0}
 .admin button,.admin input,.admin select,.admin textarea{font:inherit}
