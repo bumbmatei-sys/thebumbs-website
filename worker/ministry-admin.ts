@@ -1,34 +1,11 @@
-// Cloudflare Access signature and claims validation. Never authorize from a raw email header.
+import { adminIdentity } from "./admin-auth";
 type Statement={bind(...values:(string|number|null)[]):Statement;first<T>():Promise<T|null>;all<T>():Promise<{results:T[]}>;run():Promise<{success:boolean;meta?:{changes?:number}}>};
 export type AdminDB={prepare(sql:string):Statement;batch(statements:Statement[]):Promise<unknown[]>};
-export type AdminEnv={NEWSLETTER_DB?:AdminDB;ADMIN_ACCESS_ISSUER?:string;ADMIN_ACCESS_AUD?:string};
+export type AdminEnv={NEWSLETTER_DB?:AdminDB};
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const methods=["paypal","wise","revolut","cashapp","bank","other"];
 const statuses=["pending","active","paused","inactive","one_time"];
 const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"private, no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex, nofollow"}});
-function decode(s:string){return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));}
-function parse(s:string){return JSON.parse(new TextDecoder().decode(decode(s)));}
-let cachedKeys:{issuer:string;expires:number;keys:(JsonWebKey&{kid?:string})[]}|undefined;
-export async function adminIdentity(request:Request,env:AdminEnv):Promise<string|null>{
- try{
-  const issuer=env.ADMIN_ACCESS_ISSUER,aud=env.ADMIN_ACCESS_AUD;
-  if(!issuer||!aud||!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer))return null;
-  const token=request.headers.get("Cf-Access-Jwt-Assertion");
-  if(!token||token.length>16000)return null;
-  const parts=token.split(".");if(parts.length!==3)return null;
-  const [h,p,s]=parts,header=parse(h),claims=parse(p),now=Math.floor(Date.now()/1000);
-  if(header.alg!=="RS256"||typeof header.kid!=="string"||claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(aud)||typeof claims.exp!=="number"||claims.exp<=now||(claims.nbf!==undefined&&(typeof claims.nbf!=="number"||claims.nbf>now+5))||typeof claims.email!=="string"||!emailPattern.test(claims.email))return null;
-  if(!cachedKeys||cachedKeys.issuer!==issuer||cachedKeys.expires<Date.now()||!cachedKeys.keys.some(k=>k.kid===header.kid)){
-   const r=await fetch(issuer+"/cdn-cgi/access/certs");if(!r.ok)return null;
-   const body=await r.json() as {keys:(JsonWebKey&{kid?:string})[]};if(!Array.isArray(body.keys))return null;
-   cachedKeys={issuer,expires:Date.now()+300000,keys:body.keys};
-  }
-  const jwk=cachedKeys.keys.find(k=>k.kid===header.kid&&k.kty==="RSA");if(!jwk)return null;
-  const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
-  const ok=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(s).buffer as ArrayBuffer,new TextEncoder().encode(h+"."+p));
-  return ok?claims.email.toLowerCase():null;
- }catch{return null;}
-}
 const text=(v:unknown,max=500)=>typeof v==="string"?v.trim().slice(0,max):"";
 const cents=(v:unknown,max=100000000)=>typeof v==="number"&&Number.isInteger(v)&&v>=1&&v<=max?v:null;
 function validDay(v:unknown){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+"T00:00:00Z");return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===v&&v<=new Date().toISOString().slice(0,10);}
