@@ -5,6 +5,7 @@ import layout from "@/components/partner-layout.module.css";
 import { GivingMethods } from "@/components/giving-methods";
 import { PartnerBudget } from "@/components/partner-budget";
 import { MonthlyPartnership } from "@/components/monthly-partnership";
+import { PartnershipTrigger } from "@/components/partnership-dialog";
 
 export const metadata: Metadata = {title:"Devino partener",description:"Află unde ne pregătim să mergem, cum slujim și cum ne poți fi alături în rugăciune și dărnicie.",alternates:{canonical:"/ro/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -15,7 +16,7 @@ export default function Partner(){
       <h1><span className="partner-headline-first">Nu căutăm susținători,</span><br/><em>ci parteneri.</em></h1>
       <p className="partner-hero-lead">Roluri diferite. Aceeași misiune. O răsplată comună.</p>
       <p className="partner-hero-body">Credem că Marea Trimitere este o misiune pe care o împlinim împreună. Oriunde ne conduce Dumnezeu, vrem să vestim Evanghelia, să le arătăm oamenilor dragostea Tatălui și să facem ucenici ai lui Isus. Te invităm să iei parte la această lucrare prin rugăciune, dărnicie și ajutor practic. <Link style={{textDecoration:"underline",textUnderlineOffset:".18em"}} href="/ro/journal/why-partners-not-donors" hrefLang="ro">De ce parteneri, nu susținători?</Link></p>
-      <Link href="#giving" className="button partner-hero-action">Modalități de a dărui <span aria-hidden="true">↓</span></Link>
+      <PartnershipTrigger className="button partner-hero-action">Dăruiește</PartnershipTrigger>
     </section>
     <section className="partner-vision" aria-labelledby="partner-journey-title">
       <span className="eyebrow">UNDE URMEAZĂ SĂ MERGEM</span>
@@ -68,13 +69,13 @@ export default function Partner(){
       <h2 id="partner-vision-title">Să ducem Evanghelia împreună.</h2>
       <div className={layout.openSteps}>
         <article><span className="eyebrow">01 / RUGĂCIUNE</span><h3>Roagă-te alături de noi.</h3><p>Roagă-te pentru uși deschise, îndrăzneală, înțelepciune și roade care să rămână oriunde ne conduce Dumnezeu.</p></article>
-        <article><span className="eyebrow">02 / DĂRNICIE</span><h3>Ajută-ne să mergem.</h3><p>Dacă îți dorești să ne fii alături financiar, poți dărui o singură dată sau regulat, în măsura în care poți și îți dorești.</p><Link className="blog-card-read" href="#giving">Modalități de a dărui <span aria-hidden="true">↓</span></Link></article>
+        <article><span className="eyebrow">02 / DĂRNICIE</span><h3>Ajută-ne să mergem.</h3><p>Dacă îți dorești să ne fii alături financiar, poți dărui o singură dată sau regulat, în măsura în care poți și îți dorești.</p><PartnershipTrigger className="blog-card-read">Dăruiește</PartnershipTrigger></article>
         <article><span className="eyebrow">03 / AJUTOR PRACTIC</span><h3>Împărtășește viziunea.</h3><p>Ajută-ne să intrăm în legătură cu biserici sau cu oameni care au aceeași viziune ori scrie-ne dacă îți dorești să vedem cum am putea sluji împreună.</p><Link className="blog-card-read" href="/ro/contact">Scrie-ne <span aria-hidden="true">↗</span></Link></article>
       </div>
     </section>
     <section className="partner-giving" id="giving" aria-labelledby="partner-giving-title">
       <span className="eyebrow" id="partner-giving-title">MODALITĂȚI DE A DĂRUI</span>
-      <GivingMethods locale="ro"/>
+      <p>Poți dărui direct prin oricare dintre metodele de mai jos, fără a completa formularul de parteneriat.</p><GivingMethods locale="ro"/>
     </section>
     <section className="partner-vision" aria-labelledby="partner-connected-title">
       <span className="eyebrow">RĂMÂI APROAPE</span>
