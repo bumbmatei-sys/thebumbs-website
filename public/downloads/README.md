@@ -1,12 +1,10 @@
 # Partnership presentation downloads
 
-The partnership pages contain a responsive bilingual download section that displays the approved presentations only when the corresponding PDF assets exist at build time.
-
-**Remaining release step:** Upload the exact approved PDF binaries (not regenerated copies) to this branch under `public/downloads/`:
+The approved bilingual five-page presentations are included in this branch. The December 17 correction changes the Germany ministry duration to six months in both versions, without changing the layout or links. The homepage and partnership-page summaries use the same duration; the Journal's account of the specific Teen Challenge visit remains unchanged.
 
 | File | SHA-256 |
 | --- | --- |
-| THEBUMBS_Partnership_2027_EN_Updated.pdf | 0c1b58cfa86cb688a0b6eb3071f8734cc57aac761f3787a62342e3f2898e6ea2 |
-| THEBUMBS_Partnership_2027_RO_Updated.pdf | dedb471fa4477ce6ba57aa9e4e9a4ef98d384e91941a3877075616a1d91cc0c4 |
+| THEBUMBS_Partnership_2027_EN_Updated.pdf | 3ef144daae9b32c59ab5f8bea042439c05b06c542116da45087e22822adc69ef |
+| THEBUMBS_Partnership_2027_RO_Updated.pdf | 20aa631224384c66c64a1ed0017be27ff1ff8c6630a2e5c3d7d6b0de8d0211a6 |
 
-The available GitHub connector can write text or base64 blobs but does not ingest local binary file paths, so the binary upload is not yet complete. Once uploaded, rebuild and verify both download links from both language routes. Do not publish until the approved assets are present and checked. No placeholder links appear on the public page.
+Both PDF blobs were checked against locally edited files. Rebuild and verify the download links on both language routes before publishing.

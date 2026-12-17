@@ -1697,3 +1697,17 @@ a.giving-method-card:hover{border-color:#C64F3B;transform:translateY(-3px)}
   transform: translateX(.014em); /* Balance the visible T/S side bearings. */
 }
 .footer-wordmark-last { letter-spacing: normal; }
+
+/* Olive is reserved for the two Explore buttons in the homepage ministry sections. */
+.home-page section[aria-labelledby="home-impact-title"] > .button,
+.home-page section[aria-labelledby="home-next-title"] > header > .button {
+  background:var(--olive);
+  border-color:var(--olive);
+  color:#fff;
+}
+.home-page section[aria-labelledby="home-impact-title"] > .button:hover,
+.home-page section[aria-labelledby="home-next-title"] > header > .button:hover {
+  background:#736C29;
+  border-color:#736C29;
+  color:#fff;
+}

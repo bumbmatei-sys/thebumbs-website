@@ -7,6 +7,7 @@ import { PartnerBudget } from "@/components/partner-budget";
 import { MonthlyPartnership } from "@/components/monthly-partnership";
 import { PartnershipTrigger } from "@/components/partnership-dialog";
 import { PartnerPresentation, PartnerFAQ } from "@/components/partner-resources";
+import { EvangelismBootcampLink } from "@/components/evangelism-bootcamp-link";
 
 export const metadata: Metadata = {title:"Partner With Us",description:"Discover our upcoming ministry plans, how we serve, and how to join us in prayer and giving as we share the Gospel and make disciples.",alternates:{canonical:"/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -24,8 +25,8 @@ export default function Partner(){
       <h2 id="partner-journey-title">The next chapter.</h2>
       <p>As we prepare for the next season of ministry, here is where we are headed. We hold our plans with open hands, trusting the Lord to guide us.</p>
       <ol className={layout.timeline}>
-        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations <a href="https://content.cfan.org/bootcamp/" target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline"}}>Evangelism Bootcamp</a>, beginning January 26. This intensive training equips evangelists for personal and mass evangelism around the world.</p></li>
-        <li><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete Bootcamp in May.</p></li>
+        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations <EvangelismBootcampLink />, beginning January 26. This intensive training equips evangelists for personal and mass evangelism around the world.</p></li>
+        <li><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete <EvangelismBootcampLink label="Bootcamp" /> in May.</p></li>
         <li><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Many doors for ministry are open in Asia. We are praying to discern where God wants us to serve next. Destinations and dates are not yet confirmed.</p></li>
       </ol>
     </section>
@@ -60,7 +61,7 @@ export default function Partner(){
       </div>
       <PartnerStoryCards locale="en" stories={[
         { slug: "when-jesus-is-worth-everything", eyebrow: "THAILAND · 2025", title: "When Jesus is worth everything.", description: "Our experience serving alongside evangelistic teams in Chiang Rai, where people responded to the Gospel and local churches prepared for follow-up.", action: "Read the story" },
-        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANY · 2026", title: "Redeemed by love.", description: "Two weeks at Teen Challenge, walking alongside people through everyday discipleship, prayer and practical service.", action: "Read the story" },
+        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANY · 2026", title: "Redeemed by love.", description: "During six months in Germany, we served through preaching, evangelism and personal discipleship, including at Teen Challenge.", action: "Read the story" },
         { eyebrow: "OUR JOURNAL", title: "A little from the road.", description: "Reflections, testimonies and updates from the places where we have had the privilege to serve.", action: "Explore the journal" },
       ]} />
     </section>

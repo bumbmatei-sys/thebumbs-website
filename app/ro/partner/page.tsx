@@ -7,6 +7,7 @@ import { PartnerBudget } from "@/components/partner-budget";
 import { MonthlyPartnership } from "@/components/monthly-partnership";
 import { PartnershipTrigger } from "@/components/partnership-dialog";
 import { PartnerPresentation, PartnerFAQ } from "@/components/partner-resources";
+import { EvangelismBootcampLink } from "@/components/evangelism-bootcamp-link";
 
 export const metadata: Metadata = {title:"Devino partener",description:"Află unde ne pregătim să mergem, cum slujim și cum ne poți fi alături în rugăciune și dărnicie.",alternates:{canonical:"/ro/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -24,8 +25,8 @@ export default function Partner(){
       <h2 id="partner-journey-title">Următorul capitol.</h2>
       <p>Ne pregătim pentru o nouă etapă a slujirii noastre. Iată ce avem în plan, rămânând deschiși la călăuzirea Domnului.</p>
       <ol className={layout.timeline}>
-        <li><span className="eyebrow">IANUARIE – APRILIE 2027</span><h3>Orlando, SUA</h3><p>Ne pregătim să participăm la <a href="https://content.cfan.org/bootcamp/" target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline"}}>Evangelism Bootcamp</a>, programul intensiv de pregătire al Christ for all Nations, care începe pe 26 ianuarie și echipează evangheliști pentru evanghelizare personală și de masă în întreaga lume.</p></li>
-        <li><span className="eyebrow">APRILIE – MAI 2027 · ÎN PLAN</span><h3>Tanzania</h3><p>Plănuim să mergem într-o misiune de evanghelizare, să vestim Evanghelia și să slujim alături de echipele de misiune și bisericile locale. După aceea, urmează să ne întoarcem în Orlando pentru a încheia programul Bootcamp în luna mai.</p></li>
+        <li><span className="eyebrow">IANUARIE – APRILIE 2027</span><h3>Orlando, SUA</h3><p>Ne pregătim să participăm la <EvangelismBootcampLink />, programul intensiv de pregătire al Christ for all Nations, care începe pe 26 ianuarie și echipează evangheliști pentru evanghelizare personală și de masă în întreaga lume.</p></li>
+        <li><span className="eyebrow">APRILIE – MAI 2027 · ÎN PLAN</span><h3>Tanzania</h3><p>Plănuim să mergem într-o misiune de evanghelizare, să vestim Evanghelia și să slujim alături de echipele de misiune și bisericile locale. După aceea, urmează să ne întoarcem în Orlando pentru a încheia programul <EvangelismBootcampLink label="Bootcamp" /> în luna mai.</p></li>
         <li><span className="eyebrow">DUPĂ BOOTCAMP · ÎN RUGĂCIUNE</span><h3>Asia și mai departe</h3><p>Avem multe uși deschise și oportunități de slujire în Asia. Ne rugăm să înțelegem unde dorește Dumnezeu să slujim în continuare. Destinațiile și datele nu sunt încă stabilite.</p></li>
       </ol>
     </section>
@@ -60,7 +61,7 @@ export default function Partner(){
       </div>
       <PartnerStoryCards locale="ro" stories={[
         { slug: "when-jesus-is-worth-everything", eyebrow: "THAILANDA · 2025", title: "Când Isus merită totul.", description: "Experiența noastră alături de echipele de evanghelizare din Chiang Rai, unde oamenii au răspuns la mesajul Evangheliei, iar bisericile locale s-au pregătit să-i ajute să crească în credință.", action: "Citește povestea" },
-        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANIA · 2026", title: "Răscumpărați prin dragoste.", description: "Două săptămâni la Teen Challenge, alături de oameni, prin ucenicie, rugăciune și slujire practică.", action: "Citește povestea" },
+        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANIA · 2026", title: "Răscumpărați prin dragoste.", description: "În cele șase luni petrecute în Germania, am slujit prin predicare, evanghelizare și ucenicie personală, inclusiv la Teen Challenge.", action: "Citește povestea" },
         { eyebrow: "JURNALUL NOSTRU", title: "Câte ceva de pe drum.", description: "Reflecții, mărturii și vești din locurile în care am avut privilegiul să slujim.", action: "Explorează jurnalul" },
       ]} />
     </section>
