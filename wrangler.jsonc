@@ -16,7 +16,12 @@
     "directory": "./out",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/*"
+      "/api/*",
+      "/",
+      "/admin",
+      "/admin/*",
+      "/admin.html",
+      "/admin.txt"
     ]
   },
   "d1_databases": [
