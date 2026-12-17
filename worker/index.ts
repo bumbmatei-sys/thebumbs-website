@@ -1,16 +1,11 @@
+import { adminAPI, type AdminDB } from "./ministry-admin";
+import { adminAuth, adminHost } from "./admin-auth";
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   RESEND_API_KEY?: string;
   CONTACT_RECIPIENTS?: string;
   CONTACT_FROM_EMAIL?: string;
-  NEWSLETTER_DB?: {
-    prepare(sql: string): {
-      bind(...params: (string | number | null)[]): {
-        run(): Promise<{success: boolean;meta?:{changes?:number}}>;
-        first<T>(): Promise<T|null>;
-      };
-    };
-  };
+  NEWSLETTER_DB?: AdminDB;
 }
 type ContactPayload = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown; website?: unknown };
 const topics = new Set(["General question","Ministry invitation","Prayer and encouragement","Financial partnership"]);
@@ -191,6 +186,21 @@ async function registerPartnership(request: Request, env: Env): Promise<Response
 export default {
  async fetch(request: Request, env: Env): Promise<Response> {
    const url = new URL(request.url);
+   const adminPage = /^\/admin(?:\/|\.html$|\.txt$|$)/.test(url.pathname);
+   if(url.pathname==="/api/admin/login"||url.pathname==="/api/admin/logout"||url.pathname==="/api/admin/setup")return adminAuth(request,env);
+   if(url.pathname.startsWith("/api/admin/"))return adminAPI(request,env);
+   if(url.hostname==="admin.thebumbs.com"){
+     if(url.pathname==="/")return Response.redirect(url.origin+"/admin",302);
+     if(!adminPage&&!url.pathname.startsWith("/_next/")&&!url.pathname.startsWith("/cdn-cgi/"))return new Response("Not found",{status:404});
+   }
+   if(adminPage){
+     if(!adminHost(request))return new Response("Not found",{status:404});
+     const page=await env.ASSETS.fetch(request);
+     const headers=new Headers(page.headers);
+     headers.set("cache-control","private, no-store");
+     headers.set("x-robots-tag","noindex, nofollow");
+     return new Response(page.body,{status:page.status,statusText:page.statusText,headers});
+   }
    if(url.pathname === "/api/partnership") return registerPartnership(request, env);
    if(url.pathname === "/api/newsletter") return subscribeNewsletter(request, env);
    if(url.pathname === "/api/newsletter/unsubscribe") return unsubscribeNewsletter(request, env);
