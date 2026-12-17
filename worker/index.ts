@@ -130,24 +130,49 @@ async function registerPartnership(request: Request, env: Env): Promise<Response
   let welcomeSent=false;
   let newsletterSaved:boolean|undefined;
   try {
-    const recent=await db.prepare("SELECT COUNT(*) AS count FROM partnership_intentions WHERE email=? AND created_at>=datetime('now','-1 day')").bind(email).first<{count:number}>();
-    if((recent?.count??0)>=5)return json({error:"Too many submissions. Please use direct giving or try again later."},429);
     const id=crypto.randomUUID();
-    const result=await db.prepare("INSERT OR IGNORE INTO partnership_intentions (id,full_name,email,amount_cents,frequency,payment_method,locale,newsletter_requested,submission_day) VALUES (?,?,?,?,?,?,?,?,date('now'))").bind(id,name,email,amount,frequency,method,locale,fields.updates===true?1:0).run();
+    // Bound accepted writes in D1, atomically across all Worker instances.
+    const result=await db.prepare(`INSERT OR IGNORE INTO partnership_intentions
+      (id,full_name,email,amount_cents,frequency,payment_method,locale,newsletter_requested,submission_day)
+      SELECT ?,?,?,?,?,?,?,?,date('now')
+      WHERE (SELECT COUNT(*) FROM partnership_intentions WHERE email=? AND created_at>=datetime('now','-1 day'))<5
+      AND (SELECT COUNT(*) FROM partnership_intentions WHERE created_at>=datetime('now','-1 minute'))<30`)
+      .bind(id,name,email,amount,frequency,method,locale,fields.updates===true?1:0,email).run();
     if(!result.success)return json({error:"Could not save partnership intention"},502);
-    // Duplicate submissions do not send another welcome email or reset newsletter tokens.
-    if(!result.meta?.changes)return json({ok:true,welcomeSent:false});
+    if(!result.meta?.changes){
+      const duplicate=await db.prepare(`SELECT 1 AS found FROM partnership_intentions
+        WHERE email=? AND amount_cents=? AND frequency=? AND payment_method=? AND submission_day=date('now')`)
+        .bind(email,amount,frequency,method).first<{found:number}>();
+      if(duplicate)return json({ok:true,welcomeSent:false});
+      return json({error:"Too many submissions. Please use direct giving or try again later."},429);
+    }
     if(fields.updates===true){
       try{
-        const subscription=await subscribeNewsletter(new Request(url.origin+"/api/newsletter",{method:"POST",headers:{"content-type":"application/json","origin":url.origin},body:JSON.stringify({name,email,consent:true})}),env);
-        const data=await subscription.json() as {ok?:boolean;unsubscribeUrl?:string};
-        newsletterSaved=subscription.ok&&data.ok===true;
-        unsubscribeUrl=newsletterSaved?data.unsubscribeUrl:undefined;
+        // Never rotate another subscriber's token or undo an existing unsubscribe.
+        const token=makeUnsubscribeToken();
+        const tokenHash=await hashToken(token);
+        const sub=await db.prepare(`INSERT INTO newsletter_subscribers (full_name,email,unsubscribe_token_hash)
+          VALUES (?,?,?) ON CONFLICT(email) DO NOTHING`).bind(name,email,tokenHash).run();
+        const status=sub.meta?.changes?null:await db.prepare("SELECT unsubscribed_at IS NULL AS active FROM newsletter_subscribers WHERE email=?").bind(email).first<{active:number}>();
+        newsletterSaved=sub.success&&(!!sub.meta?.changes||status?.active===1);
+        if(sub.success&&sub.meta?.changes)unsubscribeUrl="/unsubscribe?token="+token;
       }catch{newsletterSaved=false;}
     }
-    // A public form must not become an unrestricted email relay. Limit welcome
-    // emails to the first recorded intention per address per 24 hours.
-    if((recent?.count??0)===0&&env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL){
+    let welcomeReserved=false;
+    if(env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL){
+      try{
+        // Limit welcome attempts to one per recipient and 25 total in a rolling day.
+        const reservation=await db.prepare(`INSERT INTO partnership_welcome_reservations (intention_id)
+          SELECT ? WHERE
+          (SELECT COUNT(*) FROM partnership_welcome_reservations WHERE created_at>=datetime('now','-1 day'))<25
+          AND NOT EXISTS (
+            SELECT 1 FROM partnership_welcome_reservations AS r JOIN partnership_intentions AS p ON p.id=r.intention_id
+            WHERE r.created_at>=datetime('now','-1 day') AND p.email=?
+          )`).bind(id,email).run();
+        welcomeReserved=reservation.success&&reservation.meta?.changes===1;
+      }catch{/* Save the intention even if the welcome limit store is unavailable. */}
+    }
+    if(welcomeReserved){
       const ro=locale==="ro";
       const chosen=new Intl.NumberFormat(ro?"ro-RO":"en-US",{style:"currency",currency:"USD"}).format(amount/100);
       const text=ro

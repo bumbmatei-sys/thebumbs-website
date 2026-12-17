@@ -4,7 +4,7 @@ The approved bilingual five-page presentations are included in this branch. The 
 
 | File | SHA-256 |
 | --- | --- |
-| THEBUMBS_Partnership_2027_EN_Updated.pdf | 3ef144daae9b32c59ab5f8bea042439c05b06c542116da45087e22822adc69ef |
-| THEBUMBS_Partnership_2027_RO_Updated.pdf | 20aa631224384c66c64a1ed0017be27ff1ff8c6630a2e5c3d7d6b0de8d0211a6 |
+| THEBUMBS_Partnership_2027_EN_Updated.pdf | 96adefcb17872f1bf2f559b2780ef9cbff94067a4cb29e1f84427fea4a59e073 |
+| THEBUMBS_Partnership_2027_RO_Updated.pdf | b7739d43340c9d072ec32f95138cdd5cb1f98ee990cc15d7567c5abe0724708b |
 
 Both PDF blobs were checked against locally edited files. Rebuild and verify the download links on both language routes before publishing.
