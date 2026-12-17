@@ -23,25 +23,33 @@ async function derive(password:string,salt:string,count:number){
 function equal(a:string,b:string){let diff=a.length^b.length;for(let i=0;i<64;i++)diff|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return diff===0;}
 const accessIssuer="https://rough-hat-bc2b.cloudflareaccess.com";
 const accessAudience="f89c6ab2feb618facb3683e0b108e917b114bb063c06e32817b5b31c6dd10541";
-const mateiEmailDigest="fdf74f5851b988f14fa7b181ae08fbda2b8bc70e3304a20afb4d17df6870fa15";
+// The inbox verified by Cloudflare selects the account; setup never trusts a client-supplied username.
+const setupAccounts=[
+ {emailDigest:"fdf74f5851b988f14fa7b181ae08fbda2b8bc70e3304a20afb4d17df6870fa15",username:"matei",displayName:"Matei"},
+ {emailDigest:"9878f91fe124e62a66c4bbbea69d29922da723ab3e237b1da1f392e0896175a8",username:"larisa",displayName:"Larisa"},
+] as const;
 const decode=(v:string)=>Uint8Array.from(atob(v.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
-async function verifiedSetupIdentity(request:Request){
- if(new URL(request.url).hostname!=="admin.thebumbs.com")return false;
+async function verifiedSetupAccount(request:Request){
+ if(new URL(request.url).hostname!=="admin.thebumbs.com")return null;
  const assertion=request.headers.get("Cf-Access-Jwt-Assertion");
- if(!assertion||assertion.length>10000)return false;
+ if(!assertion||assertion.length>10000)return null;
  try{
-  const parts=assertion.split(".");if(parts.length!==3)return false;
+  const parts=assertion.split(".");if(parts.length!==3)return null;
   const [h,p,sig]=parts,parse=(v:string)=>JSON.parse(new TextDecoder().decode(decode(v)));
   const header=parse(h),payload=parse(p),now=Math.floor(Date.now()/1000);
-  if(header.alg!=="RS256"||typeof header.kid!=="string"||payload.iss!==accessIssuer||!Array.isArray(payload.aud)||!payload.aud.includes(accessAudience)||typeof payload.exp!=="number"||payload.exp<=now||typeof payload.iat!=="number"||payload.iat>now+60||(typeof payload.nbf==="number"&&payload.nbf>now+60)||typeof payload.email!=="string"||await digest(payload.email.trim().toLowerCase())!==mateiEmailDigest)return false;
+  if(header.alg!=="RS256"||typeof header.kid!=="string"||payload.iss!==accessIssuer||!Array.isArray(payload.aud)||!payload.aud.includes(accessAudience)||typeof payload.exp!=="number"||payload.exp<=now||typeof payload.iat!=="number"||payload.iat>now+60||(typeof payload.nbf==="number"&&payload.nbf>now+60)||typeof payload.email!=="string")return null;
+  const emailDigest=await digest(payload.email.trim().toLowerCase());
+  const account=setupAccounts.find(a=>a.emailDigest===emailDigest);
+  if(!account)return null;
   const certs=await fetch(accessIssuer+"/cdn-cgi/access/certs",{signal:AbortSignal.timeout(6000)});
-  if(!certs.ok)return false;
+  if(!certs.ok)return null;
   const {keys}=await certs.json() as {keys:Array<JsonWebKey & {kid?:string}>};
   const jwk=keys.find(k=>k.kid===header.kid&&k.kty==="RSA");
-  if(!jwk)return false;
+  if(!jwk)return null;
   const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
-  return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(sig).buffer as ArrayBuffer,enc.encode(h+"."+p));
- }catch{return false;}
+  const valid=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(sig).buffer as ArrayBuffer,enc.encode(h+"."+p));
+  return valid?account:null;
+ }catch{return null;}
 }
 export async function adminAuth(request:Request,env:AdminEnv){
  if(!adminHost(request))return response({error:"Not found"},404);
@@ -54,18 +62,19 @@ export async function adminAuth(request:Request,env:AdminEnv){
    return response({ok:true},200,cookie("",0));
   }
   if(url.pathname==="/api/admin/setup"){
-   if(!await verifiedSetupIdentity(request))return response({error:"First-time setup requires your verified Cloudflare email session."},403);
+   const account=await verifiedSetupAccount(request);
+   if(!account)return response({error:"First-time setup requires your verified Cloudflare email session."},403);
    if(Number(request.headers.get("content-length")||0)>2048)return response({error:"Invalid request"},400);
    const raw=await request.text();if(raw.length>2048)return response({error:"Invalid request"},400);
    let data:unknown;try{data=JSON.parse(raw);}catch{return response({error:"Invalid request"},400);}
    const password=data&&typeof data==="object"&&"password" in data?data.password:null;
    if(typeof password!=="string"||password.length<16||password.length>256)return response({error:"Choose a new password of at least 16 characters."},400);
-   if(await db.prepare("SELECT 1 FROM ministry_admin_users WHERE username=?").bind("matei").first())return response({error:"Your account is already set up. Use Sign in instead."},409);
+   if(await db.prepare("SELECT 1 FROM ministry_admin_users WHERE username=?").bind(account.username).first())return response({error:"Your account is already set up. Use Sign in instead."},409);
    const salt=hex(crypto.getRandomValues(new Uint8Array(32)));
-   const result=await db.prepare("INSERT OR IGNORE INTO ministry_admin_users(username,display_name,password_salt,password_hash,iterations) VALUES(?,?,?,?,?)").bind("matei","Matei",salt,await derive(password,salt,iterations),iterations).run();
+   const result=await db.prepare("INSERT OR IGNORE INTO ministry_admin_users(username,display_name,password_salt,password_hash,iterations) VALUES(?,?,?,?,?)").bind(account.username,account.displayName,salt,await derive(password,salt,iterations),iterations).run();
    if(!result.success)return response({error:"Could not set your password."},503);
    if(!result.meta?.changes)return response({error:"Your account is already set up. Use Sign in instead."},409);
-   return response({ok:true});
+   return response({ok:true,username:account.displayName});
   }
   if(url.pathname!=="/api/admin/login")return response({error:"Not found"},404);
   if(Number(request.headers.get("content-length")||0)>2048)return response({error:"Invalid request"},400);
