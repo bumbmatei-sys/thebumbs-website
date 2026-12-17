@@ -6,7 +6,8 @@ interface Env {
   NEWSLETTER_DB?: {
     prepare(sql: string): {
       bind(...params: (string | number | null)[]): {
-        run(): Promise<{success: boolean}>;
+        run(): Promise<{success: boolean;meta?:{changes?:number}}>;
+        first<T>(): Promise<T|null>;
       };
     };
   };
@@ -100,9 +101,97 @@ async function unsubscribeNewsletter(request: Request, env: Env): Promise<Respon
   } catch{return json({error:"Could not update subscription. Please try again."},502);}
 }
 
+
+async function registerPartnership(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  if (request.method !== "POST") return json({error:"Method not allowed"},405);
+  if (request.headers.get("origin") !== url.origin) return json({error:"Invalid origin"},403);
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return json({error:"Expected JSON"},415);
+  if (Number(request.headers.get("content-length")||0)>3000) return json({error:"Message too large"},413);
+  let fields: Record<string,unknown>;
+  try {
+    const raw=await request.text();
+    if(raw.length>3000) return json({error:"Message too large"},413);
+    const parsed:unknown=JSON.parse(raw);
+    if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)) return json({error:"Invalid request"},400);
+    fields=parsed as Record<string,unknown>;
+  }catch{return json({error:"Invalid request"},400);}
+  if(fields.website) return json({ok:true});
+  const name=typeof fields.name==="string"?fields.name.trim().replace(/\s+/g," "):"";
+  const email=typeof fields.email==="string"?fields.email.trim().toLowerCase():"";
+  const amount=fields.amountCents;
+  const frequency=fields.frequency;
+  const method=fields.method;
+  const locale=fields.locale==="ro"?"ro":"en";
+  if(fields.consent!==true||name.length<2||name.length>120||email.length>254||!emailPattern.test(email)||typeof amount!=="number"||!Number.isInteger(amount)||amount<1||amount>10000000||(frequency!=="monthly"&&frequency!=="once")||typeof method!=="string"||!["paypal","wise","revolut","cashapp","bank"].includes(method))return json({error:"Invalid partnership details"},400);
+  const db=env.NEWSLETTER_DB;
+  if(!db)return json({error:"Partnership registration unavailable"},503);
+  let unsubscribeUrl:string|undefined;
+  let welcomeSent=false;
+  let newsletterSaved:boolean|undefined;
+  try {
+    const id=crypto.randomUUID();
+    // Bound accepted writes in D1, atomically across all Worker instances.
+    const result=await db.prepare(`INSERT OR IGNORE INTO partnership_intentions
+      (id,full_name,email,amount_cents,frequency,payment_method,locale,newsletter_requested,submission_day)
+      SELECT ?,?,?,?,?,?,?,?,date('now')
+      WHERE (SELECT COUNT(*) FROM partnership_intentions WHERE email=? AND created_at>=datetime('now','-1 day'))<5
+      AND (SELECT COUNT(*) FROM partnership_intentions WHERE created_at>=datetime('now','-1 minute'))<30`)
+      .bind(id,name,email,amount,frequency,method,locale,fields.updates===true?1:0,email).run();
+    if(!result.success)return json({error:"Could not save partnership intention"},502);
+    if(!result.meta?.changes){
+      const duplicate=await db.prepare(`SELECT 1 AS found FROM partnership_intentions
+        WHERE email=? AND amount_cents=? AND frequency=? AND payment_method=? AND submission_day=date('now')`)
+        .bind(email,amount,frequency,method).first<{found:number}>();
+      if(duplicate)return json({ok:true,welcomeSent:false});
+      return json({error:"Too many submissions. Please use direct giving or try again later."},429);
+    }
+    if(fields.updates===true){
+      try{
+        // Never rotate another subscriber's token or undo an existing unsubscribe.
+        const token=makeUnsubscribeToken();
+        const tokenHash=await hashToken(token);
+        const sub=await db.prepare(`INSERT INTO newsletter_subscribers (full_name,email,unsubscribe_token_hash)
+          VALUES (?,?,?) ON CONFLICT(email) DO NOTHING`).bind(name,email,tokenHash).run();
+        const status=sub.meta?.changes?null:await db.prepare("SELECT unsubscribed_at IS NULL AS active FROM newsletter_subscribers WHERE email=?").bind(email).first<{active:number}>();
+        newsletterSaved=sub.success&&(!!sub.meta?.changes||status?.active===1);
+        if(sub.success&&sub.meta?.changes)unsubscribeUrl="/unsubscribe?token="+token;
+      }catch{newsletterSaved=false;}
+    }
+    let welcomeReserved=false;
+    if(env.RESEND_API_KEY&&env.CONTACT_FROM_EMAIL){
+      try{
+        // Limit welcome attempts to one per recipient and 25 total in a rolling day.
+        const reservation=await db.prepare(`INSERT INTO partnership_welcome_reservations (intention_id)
+          SELECT ? WHERE
+          (SELECT COUNT(*) FROM partnership_welcome_reservations WHERE created_at>=datetime('now','-1 day'))<25
+          AND NOT EXISTS (
+            SELECT 1 FROM partnership_welcome_reservations AS r JOIN partnership_intentions AS p ON p.id=r.intention_id
+            WHERE r.created_at>=datetime('now','-1 day') AND p.email=?
+          )`).bind(id,email).run();
+        welcomeReserved=reservation.success&&reservation.meta?.changes===1;
+      }catch{/* Save the intention even if the welcome limit store is unavailable. */}
+    }
+    if(welcomeReserved){
+      const ro=locale==="ro";
+      const chosen=new Intl.NumberFormat(ro?"ro-RO":"en-US",{style:"currency",currency:"USD"}).format(amount/100);
+      const text=ro
+        ? "Îți mulțumim pentru dorința de a lua parte la misiune. Am înregistrat intenția ta de a dărui "+chosen+(frequency==="monthly"?" lunar. Momentan, site-ul nu permite donații recurente automate; te rugăm să dăruiești manual în fiecare lună.":".")+" Nu am încasat nicio plată. Poți dărui prin https://thebumbs.com/ro/partner#giving. Cu drag, Matei și Larisa."
+        : "Thank you for your desire to share in the mission. We recorded your intention to give "+chosen+(frequency==="monthly"?" monthly. At the moment, our website does not support automatic recurring donations; please give manually each month.":".")+" No payment has been received through this form. You can give at https://thebumbs.com/partner#giving. With love, Matei and Larisa.";
+      const message=text+(unsubscribeUrl?"\n\n"+(ro?"Gestionează abonamentul: ":"Manage newsletter subscription: ")+url.origin+unsubscribeUrl:"");
+      try{
+        const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"authorization":"Bearer "+env.RESEND_API_KEY,"content-type":"application/json","Idempotency-Key":"partnership-"+id},body:JSON.stringify({from:env.CONTACT_FROM_EMAIL,to:[email],subject:ro?"Îți mulțumim pentru parteneriat":"Thank you for your partnership intention",text:message})});
+        welcomeSent=response.ok;
+      }catch{welcomeSent=false;}
+    }
+    return json({ok:true,welcomeSent,newsletterSaved,unsubscribeUrl});
+  }catch{return json({error:"Could not save partnership intention"},502);}
+}
+
 export default {
  async fetch(request: Request, env: Env): Promise<Response> {
    const url = new URL(request.url);
+   if(url.pathname === "/api/partnership") return registerPartnership(request, env);
    if(url.pathname === "/api/newsletter") return subscribeNewsletter(request, env);
    if(url.pathname === "/api/newsletter/unsubscribe") return unsubscribeNewsletter(request, env);
    if(url.pathname !== "/api/contact") return env.ASSETS.fetch(request);

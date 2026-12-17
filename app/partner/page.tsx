@@ -1,9 +1,13 @@
-import { EvangelismBootcampLink } from "@/components/evangelism-bootcamp-link";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PartnerStoryCards } from "@/components/partner-story-cards";
 import layout from "@/components/partner-layout.module.css";
 import { GivingMethods } from "@/components/giving-methods";
+import { PartnerBudget } from "@/components/partner-budget";
+import { MonthlyPartnership } from "@/components/monthly-partnership";
+import { PartnershipTrigger } from "@/components/partnership-dialog";
+import { PartnerPresentation, PartnerFAQ } from "@/components/partner-resources";
+import { EvangelismBootcampLink } from "@/components/evangelism-bootcamp-link";
 
 export const metadata: Metadata = {title:"Partner With Us",description:"Discover our upcoming ministry plans, how we serve, and how to join us in prayer and giving as we share the Gospel and make disciples.",alternates:{canonical:"/partner",languages:{en:"/partner",ro:"/ro/partner"}}};
 
@@ -14,16 +18,16 @@ export default function Partner(){
       <h1><span className="partner-headline-first">We're not looking for donors,</span><br/><em>but for partners.</em></h1>
       <p className="partner-hero-lead">Different roles. One mission. A shared reward.</p>
       <p className="partner-hero-body">We believe the Great Commission was never meant to be carried alone. Our desire is to go wherever God leads us, preach the Gospel, reveal the Father's love and make disciples of Jesus. We invite you to share in that mission through prayer, generosity and practical support. <Link style={{textDecoration:"underline",textUnderlineOffset:".18em"}} href="/journal/why-partners-not-donors">Why Partners, Not Donors?</Link></p>
-      <Link href="#giving" className="button partner-hero-action">Ways to give <span aria-hidden="true">↓</span></Link>
+      <PartnershipTrigger className="button partner-hero-action">Give</PartnershipTrigger>
     </section>
     <section className="partner-vision" aria-labelledby="partner-journey-title">
       <span className="eyebrow">WHERE WE'RE GOING</span>
       <h2 id="partner-journey-title">The next chapter.</h2>
       <p>As we prepare for the next season of ministry, here is where we are headed. We hold our plans with open hands, trusting the Lord to guide us.</p>
       <ol className={layout.timeline}>
-        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations <EvangelismBootcampLink />, beginning January 26, with training in evangelism, ministry and preparation for the mission in Africa.</p></li>
+        <li><span className="eyebrow">JANUARY – APRIL 2027</span><h3>Orlando, USA</h3><p>We plan to attend the Christ for all Nations <EvangelismBootcampLink />, beginning January 26. This intensive training equips evangelists for personal and mass evangelism around the world.</p></li>
         <li><span className="eyebrow">APRIL – MAY 2027 · PLANNED</span><h3>Tanzania</h3><p>We plan to serve on an evangelistic mission, sharing the Gospel and working alongside ministry teams and local churches. After the mission, we expect to return to Orlando to complete <EvangelismBootcampLink label="Bootcamp" /> in May.</p></li>
-        <li><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Our hearts are also drawn toward Asia, especially places where people have had little opportunity to hear the Gospel. We are praying about future doors and partnerships; destinations and dates are not yet confirmed.</p></li>
+        <li><span className="eyebrow">BEYOND BOOTCAMP · IN PRAYER</span><h3>Asia and beyond</h3><p>Many doors for ministry are open in Asia. We are praying to discern where God wants us to serve next. Destinations and dates are not yet confirmed.</p></li>
       </ol>
     </section>
     <section className="partner-vision" aria-labelledby="partner-heart-title">
@@ -46,7 +50,8 @@ export default function Partner(){
         <article><div><span className="eyebrow">02 / TRAVEL &amp; OUTREACH</span><h3>Getting there and serving.</h3></div><div><p>Flights, local transportation, mission-related travel costs, outreach resources and discipleship materials where needed.</p></div></article>
         <article><div><span className="eyebrow">03 / DAILY NEEDS</span><h3>Life along the way.</h3></div><div><p>Accommodation, meals, insurance and other essential living expenses during training and ministry travel.</p></div></article>
       </div>
-      <p>Actual costs vary from one trip to another. These categories are not a fixed budget or an allocation of every gift. If you would like to understand the needs of a particular mission before giving, <Link href="/contact" style={{textDecoration:"underline",textUnderlineOffset:".18em"}}>we would be glad to talk with you</Link>.</p>
+      <PartnerBudget locale="en"/>
+      <MonthlyPartnership locale="en"/>
     </section>
     <section className={`partner-vision ${layout.stories}`} aria-labelledby="partner-stories-title">
       <div>
@@ -56,7 +61,7 @@ export default function Partner(){
       </div>
       <PartnerStoryCards locale="en" stories={[
         { slug: "when-jesus-is-worth-everything", eyebrow: "THAILAND · 2025", title: "When Jesus is worth everything.", description: "Our experience serving alongside evangelistic teams in Chiang Rai, where people responded to the Gospel and local churches prepared for follow-up.", action: "Read the story" },
-        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANY · 2026", title: "Redeemed by love.", description: "Two weeks at Teen Challenge, walking alongside people through everyday discipleship, prayer and practical service.", action: "Read the story" },
+        { slug: "beyond-the-past-redeemed-by-love", eyebrow: "GERMANY · 2026", title: "Redeemed by love.", description: "During six months in Germany, we served through preaching, evangelism and personal discipleship, including at Teen Challenge.", action: "Read the story" },
         { eyebrow: "OUR JOURNAL", title: "A little from the road.", description: "Reflections, testimonies and updates from the places where we have had the privilege to serve.", action: "Explore the journal" },
       ]} />
     </section>
@@ -64,14 +69,14 @@ export default function Partner(){
       <span className="eyebrow">THREE WAYS TO PARTNER</span>
       <h2 id="partner-vision-title">Let's carry the Gospel together.</h2>
       <div className={layout.openSteps}>
-        <article><span className="eyebrow">01 / PRAYER</span><h3>Pray with us.</h3><p>Stand with us in prayer for open doors, boldness, wisdom and lasting fruit wherever God leads.</p></article>
-        <article><span className="eyebrow">02 / GIVING</span><h3>Help us go.</h3><p>If you would like to support the work financially, you can give once or regularly, according to what you are able and willing to give.</p><Link className="blog-card-read" href="#giving">Ways to give <span aria-hidden="true">↓</span></Link></article>
+        <article><span className="eyebrow">01 / PRAYER</span><h3>Pray with us.</h3><p>We believe prayer is an essential part of this mission. We invite you to pray alongside us for the guidance of the Holy Spirit, boldness in preaching the Gospel, the hearts of the people we meet and disciples who follow Jesus for a lifetime. We look forward to sharing more about prayer partnership as the journey unfolds.</p></article>
+        <article><span className="eyebrow">02 / GIVING</span><h3>Help us go.</h3><p>If you would like to support the work financially, you can give once or regularly, according to what you are able and willing to give.</p><PartnershipTrigger className="blog-card-read">Give</PartnershipTrigger></article>
         <article><span className="eyebrow">03 / PRACTICAL SUPPORT</span><h3>Share the vision.</h3><p>Connect us with churches or others who share this vision, or get in touch if you would like to explore serving together.</p><Link className="blog-card-read" href="/contact">Get in touch <span aria-hidden="true">↗</span></Link></article>
       </div>
     </section>
     <section className="partner-giving" id="giving" aria-labelledby="partner-giving-title">
       <span className="eyebrow" id="partner-giving-title">WAYS TO GIVE</span>
-      <GivingMethods/>
+      <p>You can give directly through any of the methods below without completing the partnership form.</p><GivingMethods/>
     </section>
     <section className="partner-vision" aria-labelledby="partner-connected-title">
       <span className="eyebrow">STAY CONNECTED</span>
@@ -83,6 +88,8 @@ export default function Partner(){
         <article><div><span className="eyebrow">03 / PERSONAL CONTACT</span><h3>Let's talk.</h3></div><div><p>We would love to hear from you, answer questions about our plans and pray together.</p><Link className="blog-card-read" href="/contact">Contact us <span aria-hidden="true">↗</span></Link></div></article>
       </div>
     </section>
+    <PartnerPresentation locale="en"/>
+    <PartnerFAQ locale="en"/>
     <section className="partner-closing">
       <span className="eyebrow">TOGETHER, FOR HIS GLORY</span>
       <h2>Because Jesus is worthy, and people need to know Him.</h2>

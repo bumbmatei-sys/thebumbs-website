@@ -117,3 +117,6 @@
   font-size: clamp(17px, 1.5vw, 21px);
   line-height: 1.65;
 }
+
+/* The preceding monthly partnership section already supplies the divider. */
+.stories:global(.partner-vision) { border-top: 0; }
