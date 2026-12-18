@@ -13,7 +13,7 @@ export function PartnerPresentation({locale="en"}:{locale?:"en"|"ro"}){
  const ro=locale==="ro";
  // Never render broken download links if the approved binary assets are not present.
  if(!available.length)return null;
- return <section className="partner-vision" aria-labelledby="partner-presentation-title">
+ return <section className="partner-vision" aria-labelledby="partner-presentation-title" style={{borderTop:0}}>
   <span className="eyebrow">{ro?"ÎMPĂRTĂȘEȘTE VIZIUNEA":"SHARE THE VISION"}</span>
   <h2 id="partner-presentation-title">{ro?"Unele călătorii sunt menite să fie împărtășite.":"Some journeys are meant to be shared."}</h2>
   <p>{ro?"Am pregătit o prezentare despre viziunea noastră, misiunile care urmează și nevoile financiare. O poți trimite bisericii tale, prietenilor sau oricui are pe inimă răspândirea Evangheliei.":"Discover our vision, upcoming missions and financial needs in one presentation. Feel free to share it with your church, friends or anyone who shares a heart for the Gospel."}</p>
@@ -25,11 +25,11 @@ export function PartnerPresentation({locale="en"}:{locale?:"en"|"ro"}){
 }
 const questions={
  en:[
- {q:"Why does it cost so much?",a:"The $27,400 budget covers both of us from January through May 2027: training in Orlando, the mission in Tanzania, flights, housing, local transport, basic living expenses and equipment. Travel and accommodation add up over several months. The estimate doesn’t include future missions in Asia."},
+ {q:"Why does it cost so much?",a:"The $27,400 budget covers both of us from January through May 22, 2027: training in Orlando, the mission in Tanzania, flights, housing, local transport, basic living expenses and equipment. Travel and accommodation add up over several months. The estimate doesn’t include future missions in Asia."},
  {q:"What do you mean by partnership?",a:"We believe those who go and those who help them go share in the work of the Gospel. Partnership is not simply a financial transaction: it is an invitation to carry the same mission through prayer, giving and practical support.",href:"/journal/why-partners-not-donors",link:"Why Partners, Not Donors?"},
  {q:"What is the Evangelism Bootcamp?",a:"Christ for all Nations' Evangelism Bootcamp is intensive training designed to equip evangelists for personal and mass evangelism around the world. The upcoming Tanzania mission is a practical part of our training, not its only purpose.",href:"https://content.cfan.org/bootcamp/",link:"Official Bootcamp website"},
  {q:"What are your plans after Bootcamp?",a:"We have many open doors and opportunities for ministry in Asia. We are praying to discern where God wants us to serve next. Destinations and dates are not yet confirmed."},
- {q:"Why is your monthly partnership goal $6,000?",a:"We are seeking a stable monthly foundation to help us cover the practical costs of training, travel and ministry. The goal is a planning target, not a statement of money already received."},
+ {q:"Why is your monthly partnership goal $6,000?",a:"The $6,000 monthly goal is for ongoing needs after May 22, including future mission trips, outreach and basic living expenses while we serve. It’s separate from the $27,400 budget for Orlando and Tanzania."},
  {q:"Can I give a one-time gift or choose a different amount?",a:"Absolutely. The suggested monthly amounts are simply options. You can choose a different amount, give once or give when you are able. There is no minimum partnership requirement."},
  {q:"Are monthly gifts charged automatically?",a:"No. Our website does not currently support automatic recurring donations. If you choose monthly partnership, please make your gift manually each month through your preferred payment method. You can change or stop your giving at any time."},
  {q:"Do I need to complete the partnership form?",a:"No. You can give directly through the listed payment methods without completing the optional form. Submitting a partnership intention does not charge you or confirm that a payment has been received."},
@@ -39,11 +39,11 @@ const questions={
  {q:"Can our church or business get involved?",a:"Yes. We would love to have a conversation about the vision, share the partnership presentation and explore how we might serve together. You can also help by introducing us to others who share a heart for the Gospel.",href:"/contact",link:"Arrange a conversation"},
  ],
  ro:[
- {q:"De ce este nevoie de o sumă atât de mare?",a:"Bugetul de 27.400 USD acoperă cheltuielile pentru amândoi, din ianuarie până în mai 2027: pregătirea din Orlando, misiunea din Tanzania, zborurile, cazarea, transportul local, cheltuielile de trai și echipamentele. Costurile de transport și cazare se adună pe parcursul acestor luni. Misiunile viitoare din Asia nu sunt incluse."},
+ {q:"De ce este nevoie de o sumă atât de mare?",a:"Bugetul de 27.400 USD acoperă cheltuielile pentru amândoi, din ianuarie până pe 22 mai 2027: pregătirea din Orlando, misiunea din Tanzania, zborurile, cazarea, transportul local, cheltuielile de trai și echipamentele. Costurile de transport și cazare se adună pe parcursul acestor luni. Misiunile viitoare din Asia nu sunt incluse."},
  {q:"Ce înțelegeți prin parteneriat?",a:"Credem că atât cei care merg, cât și cei care îi ajută să meargă iau parte la lucrarea Evangheliei. Parteneriatul înseamnă mai mult decât sprijin financiar: este o invitație la aceeași misiune prin rugăciune, dărnicie și ajutor practic.",href:"/ro/journal/why-partners-not-donors",link:"De ce parteneri, nu susținători?"},
  {q:"Ce este Evangelism Bootcamp?",a:"Evangelism Bootcamp, programul intensiv de pregătire al Christ for all Nations, echipează evangheliști pentru evanghelizare personală și de masă în întreaga lume. Misiunea din Tanzania face parte din pregătirea practică, dar nu este singurul scop al programului.",href:"https://content.cfan.org/bootcamp/",link:"Site-ul oficial Bootcamp"},
  {q:"Ce urmează după Bootcamp?",a:"Avem multe uși deschise și oportunități de slujire în Asia. Ne rugăm să înțelegem unde dorește Dumnezeu să slujim în continuare. Destinațiile și datele nu sunt încă stabilite."},
- {q:"De ce este obiectivul lunar de 6.000 USD?",a:"Ne dorim o bază financiară stabilă, lunară, pentru cheltuielile de pregătire, călătorie și slujire. Această sumă reprezintă un obiectiv de planificare, nu bani deja primiți."},
+ {q:"De ce este obiectivul lunar de 6.000 USD?",a:"Obiectivul de 6.000 USD pe lună acoperă nevoile de după 22 mai: viitoarele călătorii misionare, evanghelizarea și cheltuielile de trai de bază. Este separat de bugetul de 27.400 USD pentru Orlando și Tanzania."},
  {q:"Pot dărui o singură dată sau o altă sumă?",a:"Desigur. Sumele lunare sugerate sunt doar opțiuni. Poți alege o altă sumă, poți dărui o singură dată sau atunci când ai posibilitatea. Nu există o sumă minimă obligatorie."},
  {q:"Donațiile lunare sunt automate?",a:"Nu. Momentan, site-ul nostru nu permite donații recurente automate. Dacă alegi parteneriatul lunar, te rugăm să dăruiești manual în fiecare lună, prin metoda preferată. Poți schimba sau opri dărnicia oricând."},
  {q:"Trebuie să completez formularul de parteneriat?",a:"Nu. Poți dărui direct prin metodele afișate, fără să completezi formularul opțional. Trimiterea formularului nu inițiază o plată și nu confirmă primirea banilor."},
