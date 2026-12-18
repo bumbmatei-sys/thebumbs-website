@@ -13,7 +13,7 @@ export function PartnerPresentation({locale="en"}:{locale?:"en"|"ro"}){
  const ro=locale==="ro";
  // Never render broken download links if the approved binary assets are not present.
  if(!available.length)return null;
- return <section className="partner-vision" aria-labelledby="partner-presentation-title">
+ return <section className="partner-vision" aria-labelledby="partner-presentation-title" style={{borderTop:0}}>
   <span className="eyebrow">{ro?"ÎMPĂRTĂȘEȘTE VIZIUNEA":"SHARE THE VISION"}</span>
   <h2 id="partner-presentation-title">{ro?"Unele călătorii sunt menite să fie împărtășite.":"Some journeys are meant to be shared."}</h2>
   <p>{ro?"Am pregătit o prezentare despre viziunea noastră, misiunile care urmează și nevoile financiare. O poți trimite bisericii tale, prietenilor sau oricui are pe inimă răspândirea Evangheliei.":"Discover our vision, upcoming missions and financial needs in one presentation. Feel free to share it with your church, friends or anyone who shares a heart for the Gospel."}</p>
