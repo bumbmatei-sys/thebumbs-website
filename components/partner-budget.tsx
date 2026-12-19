@@ -13,7 +13,7 @@ const copy = {
   en: {
     period: "ORLANDO & TANZANIA · JAN–MAY 2027",
     heading: "Our estimated budget",
-    intro: "This budget covers both of us from January through May 22, 2027, for our training in Orlando and the mission in Tanzania. The Bootcamp and Tanzania allowance includes travel and living costs during the Africa mission.",
+    intro: "This budget covers both of us from January through May 22, 2027, for our training in Orlando and the mission in Tanzania. All financial contributions during this period count toward this goal, including monthly gifts. The Bootcamp and Tanzania allowance includes travel and living costs during the Africa mission.",
     total: "Estimated total",
     category: "Expense",
     amount: "USD",
@@ -23,7 +23,7 @@ const copy = {
   ro: {
     period: "ORLANDO ȘI TANZANIA · IAN–MAI 2027",
     heading: "Bugetul nostru estimativ",
-    intro: "Bugetul acoperă cheltuielile pentru amândoi, din ianuarie până pe 22 mai 2027, pentru pregătirea din Orlando și misiunea din Tanzania. Suma pentru Bootcamp și Tanzania include transportul și cheltuielile de trai din timpul misiunii în Africa.",
+    intro: "Bugetul acoperă cheltuielile pentru amândoi, din ianuarie până pe 22 mai 2027, pentru pregătirea din Orlando și misiunea din Tanzania. Toate contribuțiile financiare din această perioadă, inclusiv cele lunare, susțin acest obiectiv. Suma pentru Bootcamp și Tanzania include transportul și cheltuielile de trai din timpul misiunii în Africa.",
     total: "Total estimat",
     category: "Cheltuială",
     amount: "USD",
