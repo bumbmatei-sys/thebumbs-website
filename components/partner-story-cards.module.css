@@ -26,3 +26,9 @@
   font-size: clamp(.85rem, 2vw, .95rem);
   line-height: 1.5;
 }
+
+.list > li {border-top:1px solid var(--line)}
+.list > li:last-child {border-bottom:1px solid var(--line)}
+.list .card {border:0;border-radius:0;padding:1rem 0;background:transparent}
+.list .card:hover .title {text-decoration:underline;text-underline-offset:.2em}
+.eyebrow {letter-spacing:.025em;font-size:.8rem}

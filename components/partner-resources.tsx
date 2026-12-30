@@ -14,11 +14,11 @@ export function PartnerPresentation({locale="en"}:{locale?:"en"|"ro"}){
  // Never render broken download links if the approved binary assets are not present.
  if(!available.length)return null;
  return <section className="partner-vision" aria-labelledby="partner-presentation-title" style={{borderTop:0}}>
-  <span className="eyebrow">{ro?"ÎMPĂRTĂȘEȘTE VIZIUNEA":"SHARE THE VISION"}</span>
-  <h2 id="partner-presentation-title">{ro?"Unele călătorii sunt menite să fie împărtășite.":"Some journeys are meant to be shared."}</h2>
+  
+  <h2 id="partner-presentation-title">{ro?"Prezentarea viziunii noastre":"Share our vision"}</h2>
   <p>{ro?"Am pregătit o prezentare despre viziunea noastră, misiunile care urmează și nevoile financiare. O poți trimite bisericii tale, prietenilor sau oricui are pe inimă răspândirea Evangheliei.":"Discover our vision, upcoming missions and financial needs in one presentation. Feel free to share it with your church, friends or anyone who shares a heart for the Gospel."}</p>
   <div className={styles.downloads}>
-   <div className={styles.fileHeading}><FileText aria-hidden="true" size={30}/><div><h3>{ro?"Prezentarea parteneriatului":"Partnership presentation"}</h3><span>{ro?"PDF · 5 pagini":"PDF · 5 pages"}</span></div></div>
+   <div className={styles.fileHeading}><FileText aria-hidden="true" size={30}/><div><h3>{ro?"Prezentarea parteneriatului":"Partnership presentation"}</h3><span>{ro?"PDF, 5 pagini":"PDF · 5 pages"}</span></div></div>
    <div className={styles.actions}>{[...available].sort((a,b)=>a.lang===locale?-1:b.lang===locale?1:0).map(item=><a key={item.lang} className={styles.download} href={"/downloads/"+item.file} download hrefLang={item.lang} aria-label={(ro?"Descarcă prezentarea în ":"Download presentation in ")+item.name}><Download size={17} aria-hidden="true"/>{item.name}</a>)}</div>
   </div>
  </section>;
@@ -56,7 +56,7 @@ const questions={
 export function PartnerFAQ({locale="en"}:{locale?:"en"|"ro"}){
  const ro=locale==="ro";
  return <section className="partner-vision" id="faq" aria-labelledby="partner-faq-title">
-  <span className="eyebrow">FAQ</span><h2 id="partner-faq-title">{ro?"Întrebări frecvente.":"Frequently asked questions."}</h2>
+  <h2 id="partner-faq-title">{ro?"Întrebări frecvente.":"Frequently asked questions."}</h2>
   <p>{ro?"Vrem să știi ce înseamnă să mergem împreună. Dacă mai ai întrebări, ne-am bucura să vorbim personal.":"We want you to know what it means to walk together. If you have other questions, we would love to talk personally."}</p>
   <div className={styles.faq}>{questions[locale].map(item=><details key={item.q}><summary>{item.q}<Plus size={20} aria-hidden="true"/></summary><div className={styles.answer}><p>{item.a}</p>{"href" in item&&(item.href.startsWith("https:")?<a href={item.href} target="_blank" rel="noopener noreferrer">{item.link}</a>:<Link href={item.href}>{item.link}</Link>)}</div></details>)}</div>
   <Link href={ro?"/ro/contact":"/contact"} className="blog-card-read">{ro?"Mai ai întrebări? Scrie-ne.":"Still have questions? Get in touch."}</Link>

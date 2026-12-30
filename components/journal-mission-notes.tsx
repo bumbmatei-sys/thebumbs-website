@@ -2,8 +2,7 @@ import styles from "./journal-mission-notes.module.css";
 
 const copy = {
   en: {
-    eyebrow: "Mission notes",
-    heading: "Where the Holy Spirit leads.",
+    heading: "Mission notes",
     intro: "Every journey has a purpose: to share Jesus, serve people, and strengthen the work of the local church.",
     items: [
       { title: "Training & preparation", place: "Orlando, United States", text: "A season of ministry training with Christ for All Nations, preparing for evangelism and outreach." },
@@ -12,8 +11,7 @@ const copy = {
     ],
   },
   ro: {
-    eyebrow: "Din misiune",
-    heading: "Unde ne poartă Duhul Sfânt.",
+    heading: "Din misiune",
     intro: "Fiecare călătorie are un scop: să-L vestim pe Isus, să-i conducem pe oameni la El și să facem ucenici.",
     items: [
       { title: "Formare și pregătire", place: "Orlando, Statele Unite", text: "Suntem într-o perioadă de doi ani de pregătire pentru slujire, evanghelizare și misiune la Christ for All Nations School of Ministry." },
@@ -27,7 +25,7 @@ export function JournalMissionNotes({ locale = "en" }: { locale?: keyof typeof c
   const notes = copy[locale];
   return (
     <section className={styles.section} aria-labelledby="mission-notes-title">
-      <span className="eyebrow">{notes.eyebrow}</span>
+      
       <h2 id="mission-notes-title">{notes.heading}</h2>
       <p className="lead">{notes.intro}</p>
       <div className={styles.grid}>

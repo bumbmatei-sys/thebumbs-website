@@ -120,3 +120,29 @@
 
 /* The preceding monthly partnership section already supplies the divider. */
 .stories:global(.partner-vision) { border-top: 0; }
+
+/* Documentary photo with an editorial list, rather than a third repeated grid. */
+.ministryEditorial {
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(1.5rem,5vw,4.5rem);
+  margin-top:clamp(1.5rem,4vw,3rem);
+  align-items:start;
+}
+.ministryEditorial > img {
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:8px;
+}
+.ministryEditorial .openSteps {
+  grid-template-columns:minmax(0,1fr);
+  margin:0;
+  gap:1.15rem;
+}
+.ministryEditorial .openSteps > article:first-child {border-top:0;padding-top:0}
+@media (max-width:760px) {
+  .ministryEditorial {grid-template-columns:1fr}
+  .ministryEditorial > img {aspect-ratio:16/10}
+}

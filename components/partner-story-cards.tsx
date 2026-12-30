@@ -22,7 +22,7 @@ export function PartnerStoryCards({ locale, stories }: { locale: JournalLocale; 
               {image?.cover && <img className={article.readingThumb} src={image.cover} alt="" width={76} height={64}
                 loading="lazy" decoding="async" style={image.coverPosition ? { objectPosition: image.coverPosition } : undefined} />}
               <div className={article.readingCopy}>
-                <span className={styles.eyebrow}>{eyebrow}</span>
+                {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
                 <h3 className={`${article.readingTitle} ${styles.title}`}>{title}</h3>
                 <p className={styles.description}>{description}</p>
                 <span className={article.readingLabel}>{action}</span>
